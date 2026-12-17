@@ -491,7 +491,7 @@ star:'...KKKKK.../..K.....K../.K.......K./K..K...K..K/K.h.KKK.h.K/.K.......K./..
 bolt:'.....KKKKK.../....K.....K../...K.......K./..KK.K...K.K./...K.......K./..KK..KKK.K../...K.....K.../K.KK...KK..../KK.....KKK.../.K.....K...../..K.K.KK...../..KK.KK......',
 peng:'...KKKKK.../..KKKKKKK../.KKK...KKK./.KK.....KK./.KK.K.K.KK./.KKh.K.hKK./KKK.....KKK/K.K.....K.K/..K.....K../...KKKKK.../..KK...KK..',
 boo:'...KKKK.../..K....K../.K......K./.K.K..K.K./.Kh....hK./KK..KK..KK/K........K/.K......K./.K.KK.K.K./..K..K.K..',
-frog:'..KK....KK../.K..K..K..K./.K.K.KK.K.K./K..........K/K.h......h.K/K...KKKK...K/.K........K./..KKKKKKKK../.KK..KK..KK.',
+frog:'..KK...KK../.K..KKK..K./.K.......K./K..K...K..K/K.h.....h.K/K...KKK...K/.KK.....KK./.K.......K./K.K.....K.K/.K...K...K./.KKKK.KKKK.',
 capy:'.KK....KK../.KKKKKKKK../K........K./K.K....K.K./K.h.KK.h.K./K..K..K..K./K........K./.KKKKKKKK../.KK....KK..',
 x1:'..KKKKKKK../.K.......K./K.........K/K..K...K..K/K.h.KKK.h.K/K.........K/.KKKKKKKKK./K.K.K.K.K.K/K.K.K.K.K.K',
 x2:'.....K...../..KKKKKKK../..K.....K../KKK.K.K.KKK/..K.....K../..K.KKK.K../..KKKKKKK../...K...K.../..KKKKKKK../..K.....K../..KK...KK..',
@@ -507,7 +507,7 @@ star:'....KKKKK...../..KK.....KK.../.K.........K../K...........K./K..K.....K..K.
 bolt:'...........KKKKKK.../..........K......KK./........KK.........K/.........K..K...K..K/.......KKK.........K/........K.hh.KKK.hK./.....KKKK........K../......K......KKKK.../K..KKK.......K....../KK..K......KKKK...../K.KK.........K....../K............K....../.K..........K......./..KK........K......./....KK.KKK.K......../....K..K.K..K......./....KKKK.KKKK.......',
 peng:'.....KKKKK...../...KKKKKKKKK.../..KKKKKKKKKKK../..KKK..K..KKK../..KK.......KK../..KK.K...K.KK../..KKh.KKK.hKK../..KKK..K..KKK../.KKKK.....KKKK./KKKK.......KKKK/KKKK.......KKKK/KK.K.......K.KK/K..K.......K..K/...KK.....KK.../....KKKKKKK..../...KKK...KKK...',
 boo:'.....KKKKK...../...KK.....KK.../..K.........K../.K...........K./.K..K.....K..K./.K.hh.....hh.K./.K....KKK....K./KK...........KK/K.K.........K.K/.KK.........KK./..K.........K../..K.........K../..K..K...K..K../..K.K.K.K.K.K../...K...K...K...',
-frog:'..KKK.......KKK../.K...K.....K...K./.K.K.K.....K.K.K./.K...KKKKKKK...K./K...............K/K..h.........h..K/K....K.....K....K/K.....KKKKK.....K/.K.............K./..K...........K../.K.KKKKKKKKKKK.K./K..K.........K..K/KKKK.KKK.KKK.KKKK',
+frog:'...KKK...KKK.../..K...KKK...K../..K.........K../.K...........K./.K.K.......K.K./K.hh.K...K.hh.K/K.....KKK.....K/K.............K/.KK.........KK./..K.........K../.KK..h.h.h..KK./K.K...h.h...K.K/..K.........K../..K...KKK...K../.KKKKKK.KKKKKK.',
 capy:'...........KK/..........KKKK/...........KK/........KK.....KK/.......KKKKKKKKKKK/.KKKKKK...........K/K........K.....K..K/K.........KKK...h.K/K........K...K....K/K.................K/K...........KKKKKK/K...........K/.KK.KKKKKK.KK/..KKK.....KK',
 x1:'.....KKKKKKK...../...KK.......KK.../..K...........K../.K.............K./.K.............K./.K...K.....K...K./.K..hh..K..hh..K./.K.....K.K.....K./.K......K......K./..K...........K../.KKKKKKKKKKKKKKK./K..K..K.K.K..K..K/K..K..K.K.K..K..K/.KK..KK...KK..KK.',
 x2:'.......K......./......KKK....../...KKKKKKKKK.../..K.........K../..K..K...K..K../.KK.hh...hh.KK./..K...KKK...K../...KKKKKKKKK.../......K.K....../..KKKKKKKKKKK../.K.K.......K.K./K..K.KKKKK.K..K/KK.K.K.K.K.K.KK/...K.KKKKK.K.../...KKKKKKKKK.../...KKK...KKK...',
@@ -529,13 +529,13 @@ x8:['\u5c0f\u5c0f\u5927\u8c61','\u5c0f\u5927\u8c61','\u5927\u8c61','dot']};
 const RARE=Object.keys(SPE).slice(8),spOf=P=>SPE[P.sp]?P.sp:SPE[P.egg]?P.egg:'dot';
 const SKILL={dot:['幸運','比較容易掉寶物'],stripe:['連擊','連續砍中傷害更高'],star:['敏捷','線跑得慢，黑格變寬'],bolt:['蠻力','重擊特別痛']};
 // 帽子要戴在哪：[頭的中心 x, 帽緣 y]；耳朵畫在帽子前面，才不會被蓋住
-const HEAD={c_x5:[5,1],a_x5:[7,2],c_x6:[5,1],a_x6:[7,2],c_x7:[5,0],a_x7:[7,0],c_x8:[5,0],a_x8:[7,0],egg:[4,0],n:[4,0],n_star:[4,-3],c_dot:[5,2],c_stripe:[4,2],c_star:[5,-4],c_bolt:[7,0],c_peng:[5,0],c_boo:[4,0],c_frog:[5,1],c_capy:[4,1],a_dot:[7,2],a_stripe:[7,2],a_star:[6,-6],a_bolt:[14,0],a_peng:[7,1],a_boo:[7,0],a_frog:[8,3],a_capy:[12,4],c_x1:[5,0],a_x1:[8,0],c_x2:[5,1],a_x2:[7,2],c_x3:[11,2],a_x3:[16,3],c_x4:[5,2],a_x4:[13,3]};
+const HEAD={c_x5:[5,1],a_x5:[7,2],c_x6:[5,1],a_x6:[7,2],c_x7:[5,0],a_x7:[7,0],c_x8:[5,0],a_x8:[7,0],egg:[4,0],n:[4,0],n_star:[4,-3],c_dot:[5,2],c_stripe:[4,2],c_star:[5,-4],c_bolt:[7,0],c_peng:[5,0],c_boo:[4,0],c_frog:[5,1],c_capy:[4,1],a_dot:[7,2],a_stripe:[7,2],a_star:[6,-6],a_bolt:[14,0],a_peng:[7,1],a_boo:[7,0],a_frog:[7,1],a_capy:[12,4],c_x1:[5,0],a_x1:[8,0],c_x2:[5,1],a_x2:[7,2],c_x3:[11,2],a_x3:[16,3],c_x4:[5,2],a_x4:[13,3]};
 const put1=(e,s,hat,dy=0)=>{const t=s==1?'n_':s==2?'c_':'a_',m=hat.split('/'),[cx,cy]=HEAD[t+e]||HEAD.n;return comp([[(s==1?NEW:s==2?LIL:BIG)[e],0,0],[hat,cx-(m[0].length>>1),cy-m.length+1+dy],...(EARS[t+e]||[])])};
 // 眼睛在哪：[左眼 x, 右眼 x, y]
-const EYE={c_x5:[3,7,3],a_x5:[4,10,5],c_x6:[3,7,5],a_x6:[4,10,6],c_x7:[2,8,3],a_x7:[3,11,4],c_x8:[3,7,3],a_x8:[4,10,4],egg:[4,8,6],n:[2,6,3],c_dot:[3,7,5],c_stripe:[2,6,4],c_star:[3,7,3],c_bolt:[5,9,3],c_peng:[4,6,4],c_boo:[3,6,3],c_frog:[3,8,2],c_capy:[2,7,3],c_x1:[3,9,3],c_x2:[4,6,3],c_x3:[10,12,4],c_x4:[4,7,5],a_dot:[4,10,5],a_stripe:[4,12,5],a_star:[3,9,4],a_bolt:[12,16,4],a_peng:[5,9,5],a_boo:[4,10,4],a_frog:[3,13,2],a_capy:[9,15,6],a_x1:[5,11,5],a_x2:[5,9,4],a_x3:[14,17,6],a_x4:[12,15,5]};
+const EYE={c_x5:[3,7,3],a_x5:[4,10,5],c_x6:[3,7,5],a_x6:[4,10,6],c_x7:[2,8,3],a_x7:[3,11,4],c_x8:[3,7,3],a_x8:[4,10,4],egg:[4,8,6],n:[2,6,3],c_dot:[3,7,5],c_stripe:[2,6,4],c_star:[3,7,3],c_bolt:[5,9,3],c_peng:[4,6,4],c_boo:[3,6,3],c_frog:[3,7,3],c_capy:[2,7,3],c_x1:[3,9,3],c_x2:[4,6,3],c_x3:[10,12,4],c_x4:[4,7,5],a_dot:[4,10,5],a_stripe:[4,12,5],a_star:[3,9,4],a_bolt:[12,16,4],a_peng:[5,9,5],a_boo:[4,10,4],a_frog:[3,11,4],a_capy:[9,15,6],a_x1:[5,11,5],a_x2:[5,9,4],a_x3:[14,17,6],a_x4:[12,15,5]};
 // 長大的樣子：靠表情分，不戴帽子，帽子留給寶物。勇者就是本來的臉，害羞鬼偷看旁邊還臉紅
-const MOOD=(e,h,m=1,gl=0)=>{const[l,r,y]=EYE['a_'+e],c=(l+r)>>1,n=r-l<5?'KKK/.h.':'KKK/hhh',k=y+(e=='frog'?5:1),keep=e=='frog'||e=='x8',w=BIG[e].split('/')[y+2].lastIndexOf('K');
- if(h=='night')return[[n,l-1,y],[n,r-1,y]];
+const MOOD=(e,h,m=1,gl=0)=>{const[l,r,y]=EYE['a_'+e],c=(l+r)>>1,n=r-l<5?'KKK/.h.':'KKK/hhh',k=y+1,keep=e=='x8',w=BIG[e].split('/')[y+2].lastIndexOf('K');
+ if(h=='night')return[...(e=='frog'?[['ooooo',c-2,y+1]]:[]),[n,l-1,y],[n,r-1,y]];
  if(h=='messy'&&m)return e=='x8'?[['KKK/KhK/KKK',c+2,y+2]]:[['ooooo/ooooo',c-2,k],['KKK/KhK/KKK',c-1,k]];
  const B=BIG[e].split('/')[y],sh=gl?0:B[r+2]!='K'?1:B[l-2]!='K'?-1:0,up=/K/.test([y-1,y-2].map(j=>BIG[e].split('/')[j].slice(l-1,l+2)).join())?y:y-1;if(h=='doc')return[...(keep||!m?[]:[['ooooo/ooooo',c-2,y+1],['KK',c,y+2]]),...(r-l<5?[]:[...[l,r].map(x=>['ooo/ooo',x-1,up]),...[l,r].map(x=>['K/K',x+sh,up])]),['h.h/h.h',l-2,y+2],['h.h/h.h',Math.min(r,w-3),y+2]];
  return[]};
@@ -684,7 +684,7 @@ tie:['領帶','n','KKK/.K./KKK/KKK/.K.','.KKK./.KhK./..K../.KKK./.KhK./.KKK./..K
 medal:['金牌','n','K...K/.K.K./.KKK./.KoK./.KKK.','K.....K/.K...K./..K.K../.KKKKK./KKooKKK/KKKoKKK/.KKKKK.'],
 cape:['披風','c']};
 // 脖子和屁股在哪：[脖子左 x, 脖子右 x, 脖子 y]
-const NECK={c_x5:[1,9,6],a_x5:[3,11,8],c_x6:[2,8,8],a_x6:[3,11,9],c_x7:[2,8,6],a_x7:[3,11,7],c_x8:[1,9,7],a_x8:[2,12,8],egg:[2,10,9],n:[1,7,5],c_dot:[2,8,8],c_stripe:[2,6,7],c_star:[2,8,6],c_bolt:[4,9,7],c_peng:[2,8,6],c_boo:[1,8,6],c_frog:[2,9,6],c_capy:[1,8,6],c_x1:[1,9,6],c_x2:[2,8,5],c_x3:[9,14,6],c_x4:[2,8,8],a_dot:[3,13,8],a_stripe:[3,12,9],a_star:[2,10,8],a_bolt:[9,14,9],a_peng:[4,10,8],a_boo:[2,12,8],a_frog:[3,15,9],a_capy:[9,16,10],a_x1:[2,14,9],a_x2:[4,10,8],a_x3:[14,18,9],a_x4:[9,14,9]};
+const NECK={c_x5:[1,9,6],a_x5:[3,11,8],c_x6:[2,8,8],a_x6:[3,11,9],c_x7:[2,8,6],a_x7:[3,11,7],c_x8:[1,9,7],a_x8:[2,12,8],egg:[2,10,9],n:[1,7,5],c_dot:[2,8,8],c_stripe:[2,6,7],c_star:[2,8,6],c_bolt:[4,9,7],c_peng:[2,8,6],c_boo:[1,8,6],c_frog:[2,8,6],c_capy:[1,8,6],c_x1:[1,9,6],c_x2:[2,8,5],c_x3:[9,14,6],c_x4:[2,8,8],a_dot:[3,13,8],a_stripe:[3,12,9],a_star:[2,10,8],a_bolt:[9,14,9],a_peng:[4,10,8],a_boo:[2,12,8],a_frog:[3,11,8],a_capy:[9,16,10],a_x1:[2,14,9],a_x2:[4,10,8],a_x3:[14,18,9],a_x4:[9,14,9]};
 function bag(k,[a,b,y],body,big){const[,ty,S0,S1]=BAG[k],R=big?S1:S0,P=[],m=R?.split('/'),w=m?.[0].length,H=body?.length||y+(big?8:5),put=(m,x,y)=>{const l=m.split('/').slice(0,Math.max(0,H-y));if(l.length)P.push([l.join('/'),x,y])},cx=(a+b)>>1,
  ext=j=>{const q=body?.[j];return q?[q.search(/[Kh]/),Math.max(q.lastIndexOf('K'),q.lastIndexOf('h'))]:[a-1,b+1]},band=j=>put('K'.repeat(b-a+1),a,j);
  if(ty=='s'||ty=='t'){const t=Math.min(y+(big?3:1),H-m.length),x=big?ext(Math.min(H-1,t+2))[1]-w+4:ext(Math.min(H-1,t+1))[1];if(ty=='s'&&big){const n=Math.max(x-a,1),y0=y;for(let i=0;i<=n;i++)put('K',a+i,Math.round(y0+(t-y0)*i/n))}put(R,x,t)}
