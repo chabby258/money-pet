@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon/icon-192.png"><link rel="apple-touch-icon" href="icon/icon-180.png">
 <link rel="preload" href="font/cubic11.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Cubic;src:url(font/cubic11.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cubic;src:url(font/cubic11.woff2) format("woff2");font-display:block}
 :root{color-scheme:light;--paper:#FFEFD2;--teal:#6AB0AF;--coral:#F5A89A;--yellow:#FFE27A;--white:#FFFDF4;--ink:#3B3535;--soft:#6B5F5A;--green:#23605F;--lcd:#C9D3A0;--lk:#2F3527}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
@@ -30,7 +30,8 @@ img{display:block;max-width:100%;image-rendering:pixelated}
 .toy.quiet .k span{opacity:0}.toy .k:active{transform:translateY(2px)}
 </style>
 </head>
-<body data-v="day">
+<body data-v="day" class="boot">
+<script>try{if(localStorage.getItem('mp-c'))document.documentElement.classList.add('has')}catch(e){}</script>
 <style>
 .pg{background:var(--paper);min-height:100dvh}
 body:not([data-v=day]) #day.pg,body:not([data-v=adv]) #adv,body:not([data-v=cal]) #cal,body:not([data-v=stat]) #stat,body:not([data-v=set]) #set,body:not([data-v=acc]) #acc,body:not([data-v=dex]) #dex0,body:not([data-v=bag]) #bag,body:not([data-v=ranch]) #ranch,body:not([data-v=mb]) #mb{display:none}
@@ -52,7 +53,7 @@ body:not([data-v=day]) #day.pg,body:not([data-v=adv]) #adv,body:not([data-v=cal]
 .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}.two .btn{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 9px;min-height:34px;font-size:16px;border-width:2px}.two b{font-weight:400;font-size:17px;white-space:nowrap}.two span{white-space:nowrap}
 .gw{display:flex;gap:6px;align-items:center}.gw>button:first-child{flex:1;text-align:start;min-height:28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.gw .bt{font-size:15px;gap:8px;white-space:nowrap}.gw .hpb{order:-1;margin:0;height:12px}.gw .btn{min-height:30px;padding:0 10px;font-size:15px;border-width:2px}.hpb{display:block;height:14px;border:3px solid var(--ink);background:var(--white);margin-top:3px}.hpb i{display:block;height:100%;background:var(--teal)}
 .us{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;border:2px solid var(--ink);background:#FFF2A5}.us>button:first-child{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 8px;font-size:16px;text-align:start;white-space:nowrap;overflow:hidden}.us img{width:30px;height:30px;object-fit:contain}.us .btn{min-height:36px;padding:0 12px;font-size:16px;border-width:0 0 0 2px}
-#lg{position:fixed;inset:0;z-index:8;overflow:auto;background:repeating-conic-gradient(from 0deg at 50% 38%,#D3E7E3 0 11.25deg,#fff 11.25deg 22.5deg);display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;text-align:center}#lg h1{font-size:34px;line-height:1.2}#lg img{height:min(42dvh,340px);width:auto;image-rendering:pixelated}#lg .btn{font-size:22px;padding:10px 26px}#lg p{background:var(--paper);border:2px solid var(--ink);padding:4px 12px;max-width:340px}#ic{display:block;font-size:34px;letter-spacing:3px;text-align:center;background:var(--lcd);border:4px solid var(--ink);padding:8px 0;margin:10px 0;user-select:all}textarea.in{min-height:110px;resize:none;font-size:14px;word-break:break-all}
+.boot main{visibility:hidden}.has .boot{background:var(--paper)}.has .boot #lg{display:none}#lg.w8 #lgb,#lg:not(.w8) #lgz{display:none}#lg{position:fixed;inset:0;z-index:8;overflow:auto;background:repeating-conic-gradient(from 0deg at 50% 38%,#D3E7E3 0 11.25deg,#fff 11.25deg 22.5deg);display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;text-align:center}#lg h1{font-size:34px;line-height:1.2}#lg img{height:min(42dvh,340px);width:auto;image-rendering:pixelated}#lg .btn{font-size:22px;padding:10px 26px}#lg p{background:var(--paper);border:2px solid var(--ink);padding:4px 12px;max-width:340px}#ic{display:block;font-size:34px;letter-spacing:3px;text-align:center;background:var(--lcd);border:4px solid var(--ink);padding:8px 0;margin:10px 0;user-select:all}textarea.in{min-height:110px;resize:none;font-size:14px;word-break:break-all}
 #due form{display:grid;grid-template-columns:minmax(0,1fr) 92px auto auto;gap:6px;align-items:center;padding:3px 6px}#due .in{padding:2px 8px;min-height:36px}#due .btn{min-height:36px;padding:2px 10px}#due .nm{line-height:1.2;font-size:18px;overflow:hidden}#due .nm small{display:block;font-size:14px;color:var(--soft)}
 @media(min-width:860px){#day.pg{height:min(820px,calc(100dvh - 56px));min-height:620px}}
 .go3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.go3 .btn{display:flex;justify-content:center;align-items:center;gap:7px;padding:2px;min-height:42px;line-height:1.25}.go3 img{image-rendering:pixelated;width:30px;height:30px;object-fit:contain}.go3 b{font-weight:400;font-size:18px}.go3 span{font-size:14px}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 4px 10px}.tabs .btn{min-height:44px;padding:2px;background:var(--white)}.tabs [aria-current]{background:var(--teal)}.pl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.pl .btn{padding:4px 0;min-height:44px;background:var(--lcd)}.pl .y{background:var(--yellow)}#due:empty{display:none}#due form+form{margin-top:8px}#due form{background:#FFF2A5}select.in{font:inherit;min-height:48px;border-radius:0}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.three .btn{padding:4px 0}
@@ -221,9 +222,9 @@ dialog::backdrop{background:#3b3535aa}@media(min-width:600px){dialog{margin:auto
 <dialog id="jdlg" aria-label="一起養"><h2 id="jn"></h2><p style="margin:8px 0">兩個人的寵物會住在同一座牧場，月底一起打大魔王。</p><p class="sub" style="margin-bottom:12px">對方看得到：今天有沒有記帳、寵物、獎盃。<br>對方看不到：金額、買了什麼、帳戶。</p><div class="two"><button class="btn" data-a="jno" style="justify-content:center;min-height:48px">先不要</button><button class="btn c" data-a="jyes" style="justify-content:center;min-height:48px">一起養</button></div></dialog>
 <dialog id="odlg" aria-label="搬家"><form id="fo"><div class="bt"><h2>從舊記帳本搬過來</h2><button type="button" class="btn" data-a="oclose" aria-label="關閉">✕</button></div><p class="sub" style="margin:8px 0">打開舊的記帳本，到「設定」最下面按「複製搬家碼」，再貼到這裡。</p><textarea class="in" id="ob" aria-label="搬家碼"></textarea><button class="btn c w big" style="margin-top:8px">搬過來</button></form></dialog>
 <dialog id="xdlg"><h2 id="xt"></h2><div id="xb" style="margin:10px 0"></div><button class="btn c w big" id="xy" data-a="xyes"></button><button class="btn w" id="xn" data-a="xno" style="margin-top:8px"></button></dialog>
-<div id="lg" hidden><h1>錢錢雞記帳本</h1><div style="position:relative"><img src="img/case-teal.png" alt=""><img src="icon/icon-192.png" alt="" style="position:absolute;left:20.66%;top:26.05%;width:58.68%;height:37.37%;object-fit:cover"></div><p id="lgi" hidden>有人邀請你一起養電子雞！</p><p id="lgw" hidden>這裡不能登入，請按右上角選「用瀏覽器開啟」</p><button class="btn c" id="lgb" data-a="login">用 Google 登入</button></div>
+<div id="lg" class="w8"><h1>錢錢雞記帳本</h1><div style="position:relative"><img src="img/case-teal.png" alt=""><img src="icon/icon-192.png" alt="" style="position:absolute;left:20.66%;top:26.05%;width:58.68%;height:37.37%;object-fit:cover"></div><p id="lgi" hidden>有人邀請你一起養電子雞！</p><p id="lgw" hidden>這裡不能登入，請按右上角選「用瀏覽器開啟」</p><button class="btn c" id="lgb" data-a="login">用 Google 登入</button><p id="lgz">正在叫醒牠…</p></div>
 <div id="toast" role="status" hidden></div>
-<script src="vendor/fb.js"></script>
+<script src="vendor/fb.js" defer></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -848,14 +849,15 @@ function putCfg(c){cpend=mrg(cpend||{},c);const mine=cpend;render();
  chain.cfg=(chain.cfg||Promise.resolve()).then(async()=>{await isReady;await FB.update(cfgPaths(c));conf=mrg(conf,c);saveC()}).catch(()=>toast('設定沒有存成功，請再試一次')).then(()=>{if(cpend===mine)cpend=null;render()})}
 const inv=()=>{const m=location.hash.match(/i=([A-Z2-9]{8})/);if(m){jset('mp-i',m[1]);history.replaceState(null,'',location.pathname)}return jget('mp-i','')};
 function open(){
- const iv=inv(),c=jget('mp-c',null);if(c?.u){me=c.u;base=c.base||{};conf=c.conf||{};PT=c.pt;PL=c.pl;const q=jget('mp-q',null);if(q?.u==me){OQ=q.q||{};for(const k in OQ)pend[k]=OQ[k]}mode='db';build();render()}
- $('#lgi').hidden=!iv;if(!window.FB)return login();
- FB.init(FBC);FB.onUser(u=>u?start(u):login())}
+ const iv=inv(),c=jget('mp-c',null);if(c?.u){me=c.u;base=c.base||{};conf=c.conf||{};PT=c.pt;PL=c.pl;const q=jget('mp-q',null);if(q?.u==me){OQ=q.q||{};for(const k in OQ)pend[k]=OQ[k]}mode='db';build();render();show()}
+ $('#lgi').hidden=!iv;const go=()=>{if(!window.FB)return login();FB.init(FBC);FB.onUser(u=>u?start(u):login())};document.readyState=='loading'?document.addEventListener('DOMContentLoaded',go):go()}
+// 確定要給誰看、資料也到了，才把畫面打開，不會先閃一顆預設的蛋
+const show=()=>{document.body.classList.remove('boot');$('#lg').hidden=true};
 function login(){if(me){['mp-c','mp-q'].forEach(k=>jset(k,null));me='';base={};conf={};pend={};PT=PL=null;mode='wait';build();render()}
- const w=/Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(navigator.userAgent);$('#lgw').hidden=!w;$('#lg').hidden=false}
-function start(u){if(live)return;live=true;$('#lg').hidden=true;if(me&&me!=u.uid){base={};conf={};pend={};OQ={};PT=PL=null;mode='load'}me=u.uid;who=u;if(mode!='db')mode='load';render();
- const tm=setTimeout(()=>{late=true;render()},10000);let first=1;
- FB.on('users/'+me,d=>{clearTimeout(tm);late=false;base=d?.months||{};conf=d?.settings||{};mode='db';build();render();saveC();
+ const w=/Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(navigator.userAgent);$('#lgw').hidden=!w;document.documentElement.classList.remove('has');document.body.classList.add('boot');$('#lg').classList.remove('w8');$('#lg').hidden=false}
+function start(u){if(live)return;live=true;$('#lg').classList.add('w8');if(me&&me!=u.uid){base={};conf={};pend={};OQ={};PT=PL=null;mode='load'}me=u.uid;who=u;if(mode!='db')mode='load';render();
+ const tm=setTimeout(()=>{late=true;$('#lgz').textContent='連不上雲端，檢查一下網路';render()},10000);let first=1;
+ FB.on('users/'+me,d=>{clearTimeout(tm);late=false;base=d?.months||{};conf=d?.settings||{};mode='db';build();render();show();saveC();
   if(first){first=0;ready();for(const k in OQ)send(k,OQ[k]);mates();hello()}},()=>{clearTimeout(tm);late=true;render()});
  FB.on('.info/connected',ok=>{clearTimeout(start.c);if(ok){if(!first&&late){late=false;render()}}else start.c=setTimeout(()=>{late=true;render()},8000)},()=>{})}
 async function hello(){const c=inv();if(c&&!PL&&await invite(c))return;ask()}

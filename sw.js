@@ -1,5 +1,5 @@
 // 有網路就拿最新的，沒網路才用存起來的
-const C='mp1',F=['./','index.html','vendor/fb.js','font/cubic11.woff2','manifest.json','img/case-teal.png','img/case-pink.png','img/case-yellow.png','img/case-white.png'];
+const C='mp2',F=['./','index.html','vendor/fb.js','font/cubic11.woff2','manifest.json','img/case-teal.png','img/case-pink.png','img/case-yellow.png','img/case-white.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin)return;
