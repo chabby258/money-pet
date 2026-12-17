@@ -212,9 +212,9 @@ dialog::backdrop{background:#3b3535aa}@media(min-width:600px){dialog{margin:auto
  <input class="in" id="cname" maxlength="6" required placeholder="分類名稱（最多 6 個字）" aria-label="分類名稱" autocomplete="off">
  <div class="cats" id="icons" style="margin:12px 0;max-height:none"></div><button class="btn c w">加進記帳本</button></form></dialog>
 <dialog id="adlg" aria-label="帳戶"><form id="fa"><div class="bt"><h2 id="at"></h2><button type="button" class="btn" data-a="aclose" aria-label="關閉">✕</button></div>
- <div class="chips" id="ak"></div><label class="sub" for="an">名字</label><input class="in" id="an" maxlength="8" required autocomplete="off">
+ <div class="chips" id="ak"></div><p id="ahi" style="margin:8px 0">看券商 App 上的「總市值」，填一個數字就好，不用一支一支加。</p><label class="sub" for="an" id="anl">名字</label><input class="in" id="an" maxlength="8" required autocomplete="off">
  <label class="sub" for="ab" id="abl"></label><input class="in" id="ab" inputmode="numeric" autocomplete="off">
- <div id="acw"><label class="sub" for="ac">當初花多少錢買的（成本）</label><input class="in" id="ac" inputmode="numeric" autocomplete="off"></div>
+ <div id="acw"><label class="sub" for="ac">總共投入多少錢（不填的話，從今天開始算賺賠）</label><input class="in" id="ac" inputmode="numeric" autocomplete="off"></div>
  <button class="btn c w" style="margin-top:12px">存起來</button><button type="button" class="btn w" id="aoff" data-a="offacc" style="margin-top:8px">收起這個帳戶</button></form><div id="ah2"></div></dialog>
 <dialog id="rdlg" aria-label="固定帳"><form id="fr"><div class="bt"><h2 id="rt"></h2><button type="button" class="btn" data-a="rclose" aria-label="關閉">✕</button></div>
  <div class="three" style="grid-template-columns:1fr 1fr;margin:8px 0 4px"><button type="button" class="btn" data-a="rty" data-t="e">支出</button><button type="button" class="btn" data-a="rty" data-t="i">收入</button></div><label class="sub" for="rc2">分類</label><select class="in" id="rc2"></select><label class="sub" for="rnm">名字（可以不填）</label><input class="in" id="rnm" maxlength="10" placeholder="例如 手機費" autocomplete="off">
@@ -1166,9 +1166,9 @@ function tick(){T++;if(eat)eat--;if(hop)hop--;if(act&&at<1e9&&--at<=0){actEnd();
  drawPet();if(!B||B.done)drawAdv();const w=document.body.dataset.v;if(w=='acc')drawAcc();if(w=='ranch')drawRanch();if(w=='mb')drawMB()}
 /* ---------- 帳戶 ---------- */
 const KIND={cash:['現金','cash'],bank:['銀行存款','bank'],card:['信用卡','card'],stock:['股票','stock']};
-const ACC0={cash:{n:'現金',k:'cash'},bank:{n:'存款',k:'bank'},card:{n:'信用卡',k:'card'},stock:{n:'股票',k:'stock'},owe:{n:'他先付',k:'owe',off:1}};
+const ACC0={cash:{n:'現金',k:'cash'},bank:{n:'存款',k:'bank'},card:{n:'信用卡',k:'card'},stock:{n:'股票總資產',k:'stock'},owe:{n:'他先付',k:'owe',off:1}};
 const debt=a=>a.k=='card';
-const accs=all=>{const c=cfg().accs||{},o=Object.keys({...ACC0,...c}).map(id=>({id,...ACC0[id],...c[id]})).filter(a=>a.k&&(all||!a.off)),r=Object.keys(KIND);return o.sort((a,b)=>r.indexOf(a.k)-r.indexOf(b.k))};
+const accs=all=>{const c=cfg().accs||{},o=Object.keys({...ACC0,...c}).map(id=>({id,...ACC0[id],...c[id]})).filter(a=>a.k&&(all||!a.off)).map(a=>a.k=='stock'&&a.n=='股票'?{...a,n:'股票總資產'}:a),r=Object.keys(KIND);return o.sort((a,b)=>r.indexOf(a.k)-r.indexOf(b.k))};
 const accN=id=>accs(1).find(a=>a.id==id)?.n||'';
 const flow=(id,since=0)=>S.reduce((s,e)=>(e.at||0)<=since&&since||e.d>today()?s:s+(e.ac==id?(e.t=='i'?e.a:-e.a):0)+(e.t=='t'&&e.to==id?e.a:0),0);
 const vals=id=>VV.filter(v=>v.ac==id).sort((a,b)=>b.d.localeCompare(a.d)),val=id=>vals(id)[0];
@@ -1243,9 +1243,9 @@ function render(){
  /* 帳戶 */
  const A=accs(),own=A.filter(a=>!debt(a)&&isSet(a)).reduce((s,a)=>s+bal(a),0),owe=A.filter(debt).reduce((s,a)=>s-bal(a),0);
  $('#sum').innerHTML=`<div>我有<b>${A.some(a=>!debt(a)&&isSet(a))?$$$(own):'還沒設定'}</b></div><div>卡費<b>${$$$(owe)}</b></div><div>總資產<b>${A.some(a=>!debt(a)&&isSet(a))?$$$(own-owe):'還沒設定'}</b></div>`;
- $('#accs').innerHTML=A.map(a=>{const b=bal(a),g=gain(a),up=val(a.id)?.d==t;return`<button class="ent" data-a="acc" data-id="${h(a.id)}"><img src="${ic(KIND[a.k][1])}" alt=""><span><b>${h(a.n)}</b><span class="sub">${!isSet(a)?(a.k=='card'?'點我填現在欠多少':'點我填現在有多少'):a.k=='stock'?`${g>=0?'賺':'賠'} ${$$$(Math.abs(g))}・${up?'已更新':'上次 '+val(a.id).d.slice(5).replace('-','/')}`:a.k=='card'?(b<0?'還沒繳的卡費':'沒有欠款'):KIND[a.k][0]}</span></span><i${!debt(a)&&!isSet(a)?' class="ns">還沒設定':'>'+(debt(a)?$$$(b>0?b:-b||0):$$$(b))}</i></button>`}).join('');
+ $('#accs').innerHTML=A.map(a=>{const b=bal(a),g=gain(a),up=val(a.id)?.d==t;return`<button class="ent" data-a="acc" data-id="${h(a.id)}"><img src="${ic(KIND[a.k][1])}" alt=""><span><b>${h(a.n)}</b><span class="sub">${!isSet(a)?(a.k=='card'?'點我填現在欠多少':a.k=='stock'?'點我填總共值多少':'點我填現在有多少'):a.k=='stock'?`${g>=0?'賺':'賠'} ${$$$(Math.abs(g))}・${up?'已更新':'上次 '+val(a.id).d.slice(5).replace('-','/')}`:a.k=='card'?(b<0?'還沒繳的卡費':'沒有欠款'):KIND[a.k][0]}</span></span><i${!debt(a)&&!isSet(a)?' class="ns">還沒設定':'>'+(debt(a)?$$$(b>0?b:-b||0):$$$(b))}</i></button>`}).join('');
  const sk=A.filter(a=>a.k=='stock').map(a=>a.id+a.n+isSet(a)).join();
- if($('#stk').dataset.k!=sk){$('#stk').dataset.k=sk;$('#stk').innerHTML=A.filter(a=>a.k=='stock'&&isSet(a)).map(a=>`<form class="box stf" data-id="${h(a.id)}"><label for="sv-${h(a.id)}">${h(a.n)}今天的市值</label><div class="ln"><input class="in" id="sv-${h(a.id)}" inputmode="numeric" autocomplete="off"><button class="btn c">更新</button></div><div class="tr"></div><p class="sub"></p></form>`).join('')}
+ if($('#stk').dataset.k!=sk){$('#stk').dataset.k=sk;$('#stk').innerHTML=A.filter(a=>a.k=='stock'&&isSet(a)).map(a=>`<form class="box stf" data-id="${h(a.id)}"><label for="sv-${h(a.id)}">今天股票總共值多少</label><div class="ln"><input class="in" id="sv-${h(a.id)}" inputmode="numeric" autocomplete="off"><button class="btn c">更新</button></div><div class="tr"></div><p class="sub"></p></form>`).join('')}
  $$('.stf').forEach(f=>{const H=vals(f.dataset.id).slice(0,20).reverse(),lo=Math.min(...H.map(x=>x.a)),hi=Math.max(...H.map(x=>x.a)),i=f.querySelector('input');i.placeholder=String(H.at(-1)?.a??'');
   f.querySelector('.tr').innerHTML=H.length>1?H.map((x,q)=>`<i class="${q&&x.a<H[q-1].a?'dn':''}" style="height:${hi==lo?50:12+88*(x.a-lo)/(hi-lo)}%" title="${x.d} ${$$$(x.a)}"></i>`).join(''):'';
   const z=H.length>1?H.at(-1).a-H.at(-2).a:0;f.querySelector('p').textContent=H.length>1?`比上次${z>0?'多':z<0?'少':'一樣，差'} ${$$$(Math.abs(z))}`:'每天填一個數字，就會畫出漲跌'});
@@ -1313,7 +1313,7 @@ const num=s=>Math.round(Number(String(s).replace(/[^\d.-]/g,''))||0);let Q={};
 const setVal=(id,a)=>{const d=today();put(`v${id}-${d}`,{d,t:'v',ac:id,a,at:Date.now()})};
 function accDlg(a){Q=a?{...a}:{k:'bank',fresh:1};paintA();$('#an').value=a?.n||'';const b=a&&isSet(a)?bal(a):null;$('#ab').value=b==null?'':debt(a)?-b||0:b;$('#ac').value=a?.k=='stock'&&isSet(a)?(a.cost||0)+flow(a.id):'';
  $('#at').textContent=a?a.n:'新增帳戶';$('#aoff').hidden=!a;const L=a?S.filter(e=>e.ac==a.id||e.to==a.id).slice(0,12):[];$('#ah2').innerHTML=L.length?'<h3>最近的進出</h3>'+L.map(e=>entry(e,1)).join(''):'';$('#adlg').showModal();$('#adlg').scrollTop=0}
-function paintA(){$('#ak').innerHTML=Q.fresh?Object.keys(KIND).map(k=>`<button type="button" data-a="akind" data-k="${k}" aria-pressed="${k==Q.k}">${KIND[k][0]}</button>`).join(''):'';$('#abl').textContent=Q.k=='card'?'現在欠多少卡費':Q.k=='stock'?'現在值多少（市值）':'現在有多少';$('#acw').hidden=Q.k!='stock'}
+function paintA(){$('#ak').innerHTML=Q.fresh?Object.keys(KIND).filter(k=>k!='stock'||!accs().some(a=>a.k=='stock')).map(k=>`<button type="button" data-a="akind" data-k="${k}" aria-pressed="${k==Q.k}">${KIND[k][0]}</button>`).join(''):'';$('#abl').textContent=Q.k=='card'?'現在欠多少卡費':Q.k=='stock'?'股票現在總共值多少':'現在有多少';$('#acw').hidden=$('#ahi').hidden=Q.k!='stock';$('#an').hidden=$('#anl').hidden=Q.k=='stock';if(Q.k=='stock'&&!$('#an').value)$('#an').value='股票總資產'}
 $('#fa').addEventListener('submit',e=>{e.preventDefault();const id=Q.id||'a'+Date.now().toString(36),n=$('#an').value.trim(),b=$('#ab').value.trim(),c=$('#ac').value.trim();if(!n)return;const o={n,k:Q.k,off:false};
  if(Q.k=='stock'){if(c)o.cost=num(c)-flow(id);else if(b&&Q.cost==null)o.cost=num(b)-flow(id)}else if(b)o.open=(debt(Q)?-num(b):num(b))-flow(id);
  $('#adlg').close();putCfg({accs:{[id]:o}});if(Q.k=='stock'&&b&&(!val(id)||num(b)!=bal({id,...o})))setVal(id,num(b));toast('帳戶存好了')});
