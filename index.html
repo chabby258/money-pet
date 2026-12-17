@@ -880,7 +880,7 @@ async function invite(c){const r=await FB.get('codes/'+c).catch(()=>null);jset('
  J={c,u:r.u};$('#jn').textContent=`和${r.n}一起養？`;$('#jdlg').showModal();return true}
 let J={};
 const share=async()=>{const A=accs().filter(isSet);if(!A.length)return;const v=Math.round(A.reduce((s,a)=>s+bal(a),0));if(v!==share.v){share.v=v;await FB.update({[`aux/${me}/v`]:v}).catch(()=>share.v=null)}};
-async function extra(){if(!PL||cfg().x0||extra.b||$('dialog[open]'))return;extra.b=1;await new Promise(r=>setTimeout(r,2500));const t=await FB.get('ex0').catch(()=>null);if(!t||B&&!B.done||$('dialog[open]')){extra.b=0;return}
+async function extra(){if(!PL||cfg().x0||extra.b||$('dialog[open]'))return;extra.b=1;await new Promise(r=>setTimeout(r,2500));let t=await FB.get('ex0').catch(()=>null);if(typeof t=='string')try{t=JSON.parse(t)}catch(e){t=null}if(!t||B&&!B.done||$('dialog[open]')){extra.b=0;return}
  const mine=await FB.get('aux/'+me).catch(()=>null),o=await FB.get('aux/'+PL).catch(()=>null),f=(s,n,a)=>String(s).replace('{n}',n).replace('{a}',$$$(a||0));
  $('#xt').textContent=t.t;$('#xb').innerHTML=`<p>${h(t.b)}</p>`+(o?.ok&&mine?.ok?`<p class="huge">${h(f(t.r,mate(),o.v))}</p><p>${h(f(t.m,'',mine.v))}</p>`:mine?.ok?`<p>${h(t.w)}</p>`:'');$('#xy').textContent=t.y;$('#xn').textContent=o?.ok&&mine?.ok?t.k:t.n;$('#xy').hidden=!!mine?.ok;$('#xdlg').dataset.f=o?.ok&&mine?.ok?1:'';$('#xdlg').showModal()}
 const CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',mk8=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(x=>CH[x%32]).join('');
