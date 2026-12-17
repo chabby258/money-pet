@@ -276,7 +276,8 @@ loss:'KK........../KWK........./KWRK......../KWKRK...KK../KWWKRK.KRRK./KWWWKRKRK
 card:'KKKKKKKKKKKK/KCCCCCCCCCCK/KKKKKKKKKKKK/KKKKKKKKKKKK/KCCCCCCCCCCK/KCYYCCCCCCCK/KCYYCCCWWWCK/KCCCCCCCCCCK/KKKKKKKKKKKK',
 cash:'....KK..KK../...KYYKKYYK./...KYYYYYYK./....KKKKKK../...KBBBBBBK./..KBBBYYBBBK/..KBBYYYYBBK/..KBBBYYBBBK/..KBBBBBBBBK/...KKKKKKKK.',
 bank:'.....KK...../...KKTTKK.../.KKTTTTTTKK./KTTTTTTTTTTK/KKKKKKKKKKKK/.KWWKWWKWWK./.KWWKWWKWWK./.KWWKWWKWWK./.KWWKWWKWWK./KKKKKKKKKKKK/KTTTTTTTTTTK/KKKKKKKKKKKK',
-stock:'......RR..../.....KKKK..../.....KWKWYY../KK...KWWWK.../KWK..KWWWK.../KWWKKWWWWK.../KWWWWWWWWK.../.KWWWWWWK..../..KKKKKK...../...Y..Y...../..YY.YY.....',
+bull:'KK........KK/KWK......KWK/KWWKKKKKKWWK/.KKBBBBBBKK./KKBBBBBBBBKK/KBKBKBBKBKBK/.KKBKBBKBKK./..KBBBBBBK../..KQQQQQQK../..KQKQQKQK../..KQQQQQQK../...KKKKKK...',
+stock:'...KKKKKK.../..KTTTYYTK../.KTYYTYYTTK./KTTYYTTTTTTK/KTTTTTTTYYTK/KTYYTTTTYYTK/KTYYTTYYTTTK/.KTTTTYYTTK./..KKKBBKKK../....KBBK..../...KBBBBK.../...KKKKKK...',
 swap:'.......KK.../.......KTK../KKKKKKKKTTK./KTTTTTTTTTTK/KKKKKKKKTTK./...KK..KTK../..KCK..KK.../.KCCKKKKKKKK/KCCCCCCCCCCK/.KCCKKKKKKKK/..KCK......./...KK.......',
 pay:'KKKKKKKKKKKK/KKWWWWWWWWKK/KCKWWWWWWKCK/KCCKWWWWKCCK/KCCCKWWKCCCK/KCCCCKKCCCCK/KCCCCCCCCCCK/KCCCCCCCCCCK/KKKKKKKKKKKK',
 coin:'...KKKKKK.../.KKYYYYYYKK./.KYYYKKYYYK./KYYYKKKKYYYK/KYYKYKKYYYYK/KYYYKKKKYYYK/KYYYYKKYKYYK/KYYYKKKKYYYK/.KYYYKKYYYK./.KKYYYYYYKK./...KKKKKK...',
@@ -752,6 +753,31 @@ fix:['漏水龍頭','shake','shelf','two','drop'],home:['長腳房子','stomp','
 med:['苦苦藥罐','hop','cross','heal','drop'],beauty:['照妖鏡','float','star','shrink','spark'],abroad:['迷航飛機','float','cloud','roll','m_bag'],insure:['雨傘保鑣','sway','rain','armor','drop'],tax:['稅單惡鬼','stomp','bills','again','m_bill'],loss:['熊市大熊','stomp','chart','fall','coin'],book:['咬人課本','flap','notes','two','note'],filial:['紅包吞吞怪','hop','bills','nar','m_bill'],fan:['尖叫應援棒','boing','stage','again','note'],sub:['自動續訂機','shake','wave','auto','m_zap'],star:['謎之軟泥','hop','cloud','','drop'],card:['帳單卡卡','chomp','bills','again','m_bill']};
 const GM={nar:'越包越大包，每砍一刀黑格就變小',auto:'每 3 秒自動續訂，補 1 格血','':'線跑到黑格時，點螢幕砍下去',fog:'熱氣會蓋住黑格，記住位置再砍',drift:'黑格會左右飄，看準再砍',beat:'黑格跟著心跳變大變小',jaw:'牠嘴巴一開一合，黑格忽大忽小',rand:'黑格大小看運氣，每次都不同',swap:'牠一直換裝，黑格會換位置',heal:'揮空的話，牠會補血',two:'有兩個黑格，砍哪個都可以',stop:'線會靠站停一下，別急',rush:'線會突然暴衝',roll:'黑格一直往右滾',armor:'先砍一刀打破防護',dark:'牠會跳電，畫面忽明忽暗',hide:'收訊不好，線會突然不見',again:'打倒之後還會再來一次',lag:'線會當機，一格一格跳',fast:'線跑超快，不過黑格比較大',shrink:'黑格越縮越小，快砍',fall:'黑格跟股票一樣一直跌'};
 const AG={fan:'安可！安可！又出場了',tax:'補稅單來了！又站起來了',gift:'打開還有一個！又彈起來了',card:'還有下一期！又站起來了'};
+Object.assign(SP,{tree1:['.KK.KK.','KhhKhhK','.KKKKK.','...K...','...K...','..KKK..'],tree2:`...KKKKKK...
+.KK......KK.
+K..KK......K
+K.KhhK..KK.K
+K..KK..KhhKK
+K.......KK.K
+.KK......KK.
+...KKKKKK...
+....K..K....
+....K..K....
+...KK..KK...`.split('\n'),tree3:`.....KKKKKKKK.....
+...KK........KK...
+..K...KK.......K..
+.K...KhhK...KK..K.
+.K...KhhK..KhhK.K.
+K.....KK...KhhK..K
+K...........KK...K
+K..KK............K
+K.KhhK....KK....K.
+.KKhhK...KhhK...K.
+..KKK....KhhK.KK..
+....KKKKKKKKKK....
+.......K..K.......
+.......K..K.......
+......KK..KK......`.split('\n')});
 SP.m_fix=`...KKKKKKKKK....
 ...KKKKKKKKK....
 ......KKK.......
@@ -827,7 +853,7 @@ const $$$=n=>(n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US');
 const WK='日一二三四五六';
 /* ---------- 分類 ---------- */
 const CATS=[['food','飲食','food'],['lip','美妝美髮','lip'],['furni','家具家電','sofa'],['play','娛樂','gacha'],['trip','國旅','trip'],['cloth','服飾','shop'],['daily','生活購物','bagg'],['bus','交通','bus'],['car','汽機車','car'],['home','房租雜費','home'],['power','水電網路','power'],['gift','交際','gift'],['game','線上遊戲','play'],['sport','運動','sport'],['med','醫療保健','med'],['beauty','醫美','beauty'],['abroad','出國','plane'],['insure','保險','insure'],['tax','稅金','tax'],['loss','投資賠錢','loss'],['book','學習','book'],['filial','孝親紅包','redbag'],['fan','追星','fan'],['sub','訂閱','sub'],['star','其他','star'],['love','約會','heart',1],['snack','點心','snack',1],['shop','購物','bagg',1],['phone','電話網路','phone',1]].map(([id,n,i,off])=>({id,i,n,t:'e',off}))
-.concat([['pay','薪水'],['coin','獎金'],['pencil','兼差'],['stock','投資賺錢'],['star','其他收入']].map(([i,n])=>({id:'in-'+i,i,n,t:'i'})));
+.concat([['pay','薪水'],['coin','獎金'],['pencil','兼差'],['bull','投資賺錢','in-stock'],['star','其他收入']].map(([i,n,id])=>({id:id||'in-'+i,i,n,t:'i'})));
 const PAYS=['現金','信用卡','行動支付','悠遊卡','轉帳'];
 const TONE=['c','t','y'];
 /* 舊分類併進新分類，原本的名字留在備註 */
@@ -1096,7 +1122,7 @@ function drawAcc(){const L=L4,fr=still?0:T%2,p=petState(),A=accs(),g=A.filter(a=
  L.line(0,27,56,27);for(let x=1;x<57;x+=4)L.dot(x,29);
  const rows=[3,3,3,3];let c=0;for(let r=0;r<4&&c<lv;r++)for(let i=0;i<rows[r]&&c<lv;i++,c++)L.sp('coin',(r*2)+i*5,24-r*4);
  {const k=look(p);L.sp(k,16,27-SP[k].length-(p.s?0:fr))};
- const st=A.filter(a=>a.k=='stock');if(st.some(a=>val(a.id)||bal(a))){let d=0;st.forEach(a=>{const h=vals(a.id);if(h.length>1)d+=h[0].a-h[1].a});L.sp('hen',37,11);if(d>0){L.sp('note',33,fr?5:7);L.line(52,7,52,3);L.line(50,5,52,3);L.line(54,5,52,3)}else if(d<0&&fr)L.sp('drop',37,8)}
+ const st=A.filter(a=>a.k=='stock');if(st.some(a=>val(a.id)||bal(a))){let d=0;st.forEach(a=>{const h=vals(a.id);if(h.length>1)d+=h[0].a-h[1].a});const tv=st.reduce((q,a)=>q+bal(a),0),tk=tv>=1e6?'tree3':tv>=1e5?'tree2':'tree1',tw=[0,7,12,18][tk[4]];L.sp(tk,47-(tw>>1),27-SP[tk].length);if(d>0){L.sp('note',33,fr?5:7);L.line(52,7,52,3);L.line(50,5,52,3);L.line(54,5,52,3)}else if(d<0&&fr)L.sp('drop',37,8)}
  L.show()}
 /* ---------- 牧場：畢業的全部出來跑 ---------- */
 let R={},rmax=99;
