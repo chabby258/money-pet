@@ -744,11 +744,26 @@ const MB={1:['\u7206\u7af9\u70b8\u70b8\u602a','shake','star','rush','spark'],2:[
 // [名字, 怎麼動, 場景, 打法, 丟什麼]
 const MO={food:['燙嘴飯糰','hop','steam','fog','drop'],lip:['口紅女王','sway','star','drift','heart'],love:['撲通撲通心','beat','love','beat','heart'],play:['扭蛋魔人','shake','star','rand','m_ring'],trip:['暴走行李箱','dash','hill','drift','m_bag'],
 furni:['吃人沙發','chomp','room','jaw','spark'],cloth:['洋裝幽靈','float','rack','swap','m_ring'],shop:['貪吃購物袋','chomp','shelf','heal','m_bag'],snack:['蛋糕疊疊怪','sway','love','two','spark'],bus:['脫班公車','dash','city','stop','spark'],car:['暴走跑車','dash','road','rush','drop'],daily:['滾滾衛生紙','roll','shelf','roll','m_bill'],
-home:['長腳房子','stomp','city','armor','m_bill'],power:['跳電燈泡','shake','dark','dark','m_zap'],phone:['沒訊號手機','shake','wave','hide','m_zap'],gift:['驚嚇禮物盒','boing','star','again','heart'],game:['當機手把','lagm','grid','lag','spark'],sport:['槓鈴猛男','lift','grid','fast','m_ring'],
+fix:['漏水龍頭','shake','shelf','two','drop'],home:['長腳房子','stomp','city','armor','m_bill'],power:['跳電燈泡','shake','dark','dark','m_zap'],phone:['沒訊號手機','shake','wave','hide','m_zap'],gift:['驚嚇禮物盒','boing','star','again','heart'],game:['當機手把','lagm','grid','lag','spark'],sport:['槓鈴猛男','lift','grid','fast','m_ring'],
 med:['苦苦藥罐','hop','cross','heal','drop'],beauty:['照妖鏡','float','star','shrink','spark'],abroad:['迷航飛機','float','cloud','roll','m_bag'],insure:['雨傘保鑣','sway','rain','armor','drop'],tax:['稅單惡鬼','stomp','bills','again','m_bill'],loss:['熊市大熊','stomp','chart','fall','coin'],book:['咬人課本','flap','notes','two','note'],filial:['紅包吞吞怪','hop','bills','nar','m_bill'],fan:['尖叫應援棒','boing','stage','again','note'],sub:['自動續訂機','shake','wave','auto','m_zap'],star:['謎之軟泥','hop','cloud','','drop'],card:['帳單卡卡','chomp','bills','again','m_bill']};
 const GM={nar:'越包越大包，每砍一刀黑格就變小',auto:'每 3 秒自動續訂，補 1 格血','':'線跑到黑格時，點螢幕砍下去',fog:'熱氣會蓋住黑格，記住位置再砍',drift:'黑格會左右飄，看準再砍',beat:'黑格跟著心跳變大變小',jaw:'牠嘴巴一開一合，黑格忽大忽小',rand:'黑格大小看運氣，每次都不同',swap:'牠一直換裝，黑格會換位置',heal:'揮空的話，牠會補血',two:'有兩個黑格，砍哪個都可以',stop:'線會靠站停一下，別急',rush:'線會突然暴衝',roll:'黑格一直往右滾',armor:'先砍一刀打破防護',dark:'牠會跳電，畫面忽明忽暗',hide:'收訊不好，線會突然不見',again:'打倒之後還會再來一次',lag:'線會當機，一格一格跳',fast:'線跑超快，不過黑格比較大',shrink:'黑格越縮越小，快砍',fall:'黑格跟股票一樣一直跌'};
 const AG={fan:'安可！安可！又出場了',tax:'補稅單來了！又站起來了',gift:'打開還有一個！又彈起來了',card:'還有下一期！又站起來了'};
-const moOf=e=>e.c=='food'&&/點心|甜點|甜食|蛋糕|零食|下午茶|冰淇淋|布丁|餅乾/.test(e.n||'')?'snack':e.c=='daily'&&e.a%2?'shop':e.c=='power'&&/電話|網路|手機|話費|wifi|光纖|第四台/i.test(e.n||'')?'phone':e.t=='t'?'card':MO[e.c]?e.c:'star';
+SP.m_fix=`...KKKKKKKKK....
+...KKKKKKKKK....
+......KKK.......
+...KKKKKKKKKKKK.
+..K..........K.K
+.K..KK...KK..K.K
+.K...K...K...K.K
+.K.....K.....K.K
+.K....KKK....K.K
+.K...KKKKKKKKKK.
+.K...K..........
+.KKKKK..........
+...K............
+..KKK...........
+..KKK...........`.split('\n');
+const moOf=e=>e.c=='home'&&/管理|修|清潔|打掃|水管|馬桶|漏水|除蟲|鎖|燈/.test(e.n||'')?'fix':e.c=='food'&&/點心|甜點|甜食|蛋糕|零食|下午茶|冰淇淋|布丁|餅乾/.test(e.n||'')?'snack':e.c=='daily'&&e.a%2?'shop':e.c=='power'&&/電話|網路|手機|話費|wifi|光纖|第四台/i.test(e.n||'')?'phone':e.t=='t'?'card':MO[e.c]?e.c:'star';
 // 場景：淡淡畫在後面
 function scene(L,k,t,v=.3){const ln=(a,b,c,d)=>L.line(a,b,c,d,v),lp=(x,w)=>((x%w)+w)%w,S=(n,x,y)=>L.sp(n,x,y,{v});
  if(k=='city'||k=='road'){const o=t*(k=='road'?14:5);if(k=='city')for(const[a,w,h]of[[0,9,12],[11,7,18],[20,10,9],[32,8,15],[42,9,20],[53,7,11]]){const x=lp(a-o,66)-8|0;ln(x,40-h,x+w,40-h);ln(x,40-h,x,40);ln(x+w,40-h,x+w,40);for(let y=43-h;y<38;y+=4)for(let i=2;i<w-1;i+=3)L.dot(x+i,y,v)}
@@ -807,7 +822,7 @@ const shift=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)},shiftM=
 const $$$=n=>(n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US');
 const WK='日一二三四五六';
 /* ---------- 分類 ---------- */
-const CATS=[['food','飲食','food'],['lip','美妝美髮','lip'],['furni','家具家電','sofa'],['play','娛樂','gacha'],['trip','國旅','trip'],['cloth','服飾','shop'],['daily','生活購物','bagg'],['bus','交通','bus'],['car','汽機車','car'],['home','房租','home'],['power','水電網路','power'],['gift','交際','gift'],['game','線上遊戲','play'],['sport','運動','sport'],['med','醫療保健','med'],['beauty','醫美','beauty'],['abroad','出國','plane'],['insure','保險','insure'],['tax','稅金','tax'],['loss','投資賠錢','loss'],['book','學習','book'],['filial','孝親紅包','redbag'],['fan','追星','fan'],['sub','訂閱','sub'],['star','其他','star'],['love','約會','heart',1],['snack','點心','snack',1],['shop','購物','bagg',1],['phone','電話網路','phone',1]].map(([id,n,i,off])=>({id,i,n,t:'e',off}))
+const CATS=[['food','飲食','food'],['lip','美妝美髮','lip'],['furni','家具家電','sofa'],['play','娛樂','gacha'],['trip','國旅','trip'],['cloth','服飾','shop'],['daily','生活購物','bagg'],['bus','交通','bus'],['car','汽機車','car'],['home','房租雜費','home'],['power','水電網路','power'],['gift','交際','gift'],['game','線上遊戲','play'],['sport','運動','sport'],['med','醫療保健','med'],['beauty','醫美','beauty'],['abroad','出國','plane'],['insure','保險','insure'],['tax','稅金','tax'],['loss','投資賠錢','loss'],['book','學習','book'],['filial','孝親紅包','redbag'],['fan','追星','fan'],['sub','訂閱','sub'],['star','其他','star'],['love','約會','heart',1],['snack','點心','snack',1],['shop','購物','bagg',1],['phone','電話網路','phone',1]].map(([id,n,i,off])=>({id,i,n,t:'e',off}))
 .concat([['pay','薪水'],['coin','獎金'],['pencil','兼差'],['star','其他收入']].map(([i,n])=>({id:'in-'+i,i,n,t:'i'})));
 const PAYS=['現金','信用卡','行動支付','悠遊卡','轉帳'];
 const TONE=['c','t','y'];
