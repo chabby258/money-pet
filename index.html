@@ -537,7 +537,7 @@ const EYE={c_x5:[3,7,3],a_x5:[4,10,5],c_x6:[3,7,5],a_x6:[4,10,6],c_x7:[2,8,3],a_
 const MOOD=(e,h,m=1,gl=0)=>{const[l,r,y]=EYE['a_'+e],c=(l+r)>>1,n=r-l<5?'KKK/.h.':'KKK/hhh',k=y+1,keep=e=='x8',w=BIG[e].split('/')[y+2].lastIndexOf('K');
  if(h=='night')return[...(e=='frog'?[['o',l,y-1],['o',r,y-1]]:[]),[n,l-1,y],[n,r-1,y]];
  if(h=='messy'&&m)return e=='x8'?[['KKK/KhK/KKK',c+2,y+2]]:[['ooooo/ooooo',c-2,k],['KKK/KhK/KKK',c-1,k]];
- const B=BIG[e].split('/')[y],sh=gl?0:B[r+2]!='K'?1:B[l-2]!='K'?-1:0,up=/K/.test([y-1,y-2].map(j=>BIG[e].split('/')[j].slice(l-1,l+2)).join())?y:y-1;if(h=='doc')return[...(keep||!m?[]:[['ooooo/ooooo',c-2,y+1],['KK',c,y+2]]),...(r-l<5?[]:[...[l,r].map(x=>['ooo/ooo',x-1,up]),...[l,r].map(x=>['K/K',x+sh,up])]),['h.h/h.h',l-2,y+2],['h.h/h.h',Math.min(r,w-3),y+2]];
+ const B=BIG[e].split('/')[y],sh=gl?0:B[r+2]!='K'?1:B[l-2]!='K'?-1:0,up=e!='frog'&&/K/.test([y-1,y-2].map(j=>BIG[e].split('/')[j].slice(l-1,l+2)).join())?y:y-1;if(h=='doc')return[...(keep||!m?[]:[['ooooo/ooooo',c-2,y+1],['KK',c,y+2]]),...(r-l<5?[]:[...[l,r].map(x=>['ooo/ooo',x-1,up]),...[l,r].map(x=>['K/K',x+sh,up])]),['h.h/h.h',l-2,y+2],['h.h/h.h',Math.min(r,w-3),y+2]];
  return[]};
 const grown=(e,mid)=>comp([[BIG[e],0,0],...mid,...(EARS['a_'+e]||[])]);
 for(const e in SPE){SP['n_'+e]=comp([[NEW[e],0,0],...(EARS['n_'+e]||[])]);SP['c_'+e]=comp([[LIL[e],0,0],...(EARS['c_'+e]||[])]);SP['big_'+e]=comp([[BIG[e],0,0],...(EARS['a_'+e]||[])]);for(const q in HAB)SP[`big_${e}_${q}`]=grown(e,MOOD(e,q))}
