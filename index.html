@@ -1076,7 +1076,7 @@ const SND={tap:[[1480,22]],num:[[1760,20]],ok:[[1319,45],[1760,70]],no:[[330,80]
  pat:[[1047,45],[1319,45],[1568,45],[2093,80]],egg:[[523,35],[0,40],[523,35],[0,40],[659,50]],eat:[[880,30],[0,45],[740,30],[0,45],[880,30],[0,45],[1319,60]],bath:[[700,35,1100],[0,35],[900,35,1400],[0,35],[780,35,1250],[0,35],[1050,45,1700]],
  ask:[[988,50],[0,30],[988,50],[0,30],[1319,70]],yes:[[1319,55],[1568,55],[2093,110]],bad:[[392,90],[311,150]],call:[[2093,60],[0,50],[2093,60],[0,50],[2093,60],[0,160],[2093,60],[0,50],[2093,60],[0,50],[2093,60]],
  see0:[[392,60],[330,60],[262,110]],see1:[[262,90],[0,30],[262,90],[0,30],[196,180]],see2:[[147,130],[0,40],[147,130],[0,40],[139,130],[131,320,98]],find:[[784,60],[988,60],[1175,60],[1568,120]],
- step:[[260,18]],jump:[[420,90,980]],duck:[[520,70,300]],miss:[[620,120,170]],hit:[[240,26],[150,26],[200,22],[110,36]],crit:[[1568,22],[300,24],[180,24],[240,22],[120,50]],clang:[[2349,26],[1760,26],[2349,26],[1865,80]],
+ poke:[[1568,40],[0,45],[1568,40],[0,45],[2093,90]],step:[[587,20]],jump:[[420,90,980]],duck:[[520,70,300]],miss:[[620,120,170]],hit:[[523,22],[294,26],[392,20],[196,40]],crit:[[1568,22],[300,24],[180,24],[240,22],[120,50]],clang:[[2349,26],[1760,26],[2349,26],[1865,80]],
  super:[[300,170,1900],[0,20],[180,30],[2093,24],[150,30],[1568,24],[120,90]],full:[[1047,45],[1319,45],[1760,90]],grow:[[110,60],[123,60],[139,60],[156,60],[175,160,90]],
  win:[[523,75],[659,75],[784,75],[1047,150],[0,25],[784,70],[1047,230]],loot:[[1319,55],[1568,55],[2093,55],[2637,150]],chest:[[659,50],[880,50],[1109,50],[1319,50],[1760,180]],lose:[[392,130],[370,130],[349,130],[330,340,290]],
  grad:[[784,110],[784,55],[784,55],[1047,220],[988,110],[1047,110],[1175,220],[1047,110],[1319,360]],coin:[[1976,45],[2637,150]],
@@ -1084,7 +1084,7 @@ const SND={tap:[[1480,22]],num:[[1760,20]],ok:[[1319,45],[1760,70]],no:[[330,80]
  v_dot:[[1760,45,2489],[0,25],[1760,45,2489],[0,25],[2093,60,2794]],v_stripe:[[784,70,1175],[1175,170,698]],v_star:[[1319,35,1760],[0,60],[1319,35,1760],[0,60],[1568,50,2093]],v_bolt:[[196,90,262],[262,220,110]],v_peng:[[587,70,440],[0,30],[587,70,440]],v_boo:[[523,170,784],[784,240,392]],v_frog:[[147,45],[175,45],[147,45],[0,60],[147,45],[175,60]],v_capy:[[294,130,262],[0,30],[262,180,220]],
  swg:[[900,50,420],[500,90,180]],roar:[[110,90,175],[175,240,92],[0,30],[123,60,160],[147,260,78]],
  pig:[[330,40,262],[0,20],[330,40,262],[0,40],[1976,35],[2637,45],[0,20],[1976,35],[2637,90]],leaf:[[1400,18],[0,22],[1100,18],[0,22],[1300,18],[0,22],[900,18],[0,30],[1568,40],[2093,80]],
- stk:[[190,14],[0,10],[150,12]],mot:[[98,26],[110,26]],dwn:[[880,420,294]],grb:[[392,22],[0,18],[294,30]],upp:[[330,60,440],[0,20],[440,60,587],[0,20],[587,90,880]]};
+ stk:[[190,14],[0,10],[150,12]],mot:[[220,26],[247,26]],dwn:[[880,420,294]],grb:[[392,22],[0,18],[294,30]],upp:[[330,60,440],[0,20],[440,60,587],[0,20],[587,90,880]]};
 let AC=null,sv=(()=>{try{return localStorage.getItem('mp-sd')??'1'}catch(e){return'1'}})(),sEnd=0,sN=[];
 // iPhone 要使用者碰過畫面才准出聲；靜音鍵開著就不響，也不會打斷正在聽的音樂
 function wake(){if(sv=='0')return;try{if(!AC){if(navigator.audioSession)navigator.audioSession.type='ambient';AC=new(window.AudioContext||window.webkitAudioContext)()}if(AC.state!='running')AC.resume().catch(()=>{})}catch(e){}}
@@ -1166,7 +1166,7 @@ Object.assign(LATE,{sv(b){sv=b.dataset.v;try{localStorage.setItem('mp-sd',sv)}ca
  iclose(){$('#idlg').close()},jno(){$('#jdlg').close();ask()},
  async jyes(){try{await FB.update({['link/'+J.u]:{p:me,c:J.c},['link/'+me]:{p:J.u,c:J.c}});$('#jdlg').close();ask()}catch(e){toast('沒有連上，請對方再給一次邀請碼')}},
  async unlink(){const b=$('#ulb');if(b.dataset.s!='1'){b.dataset.s='1';b.textContent='確定分開養？再按一次';setTimeout(()=>{b.dataset.s='';b.textContent='分開養'},4000);return}const p=PL;b.dataset.s='';b.textContent='分開養';await FB.update({['link/'+me]:null,['link/'+p]:null,['pub/'+me]:null}).catch(()=>FB.update({['link/'+me]:null,['pub/'+me]:null}));toast('分開養了，你的帳和寵物都還在')},
- poke(){if(!PT)return toast('對方還沒打開過');const t=jget('mp-p',0);if(Date.now()-t<6e5)return toast('剛剛才戳過，等一下再來');jset('mp-p',Date.now());const k=fed2()?'clap':'poke';FB.update({['poke/'+PL]:{at:Date.now(),k}}).then(()=>toast(k=='clap'?`摸了摸${mate()}的${PT?.pet?.name||'寵物'}`:`戳了${mate()}一下，對方打開就會看到`)).catch(()=>toast('沒有戳到，再試一次'))},
+ poke(){if(!PT){snd('no');return toast('對方還沒打開過')}const t=jget('mp-p',0);if(Date.now()-t<6e5){snd('no');return toast('剛剛才戳過，等一下再來')}jset('mp-p',Date.now());const k=fed2()?'clap':'poke';snd(k=='clap'?'pat':'poke');FB.update({['poke/'+PL]:{at:Date.now(),k}}).then(()=>toast(k=='clap'?`摸了摸${mate()}的${PT?.pet?.name||'寵物'}`:`戳了${mate()}一下，對方打開就會看到`)).catch(()=>toast('沒有戳到，再試一次'))},
  oldbook(){if($('#pdlg').open)$('#pdlg').close();$('#ob').value='';$('#odlg').showModal()},oclose(){$('#odlg').close();ask()},
  xagain(){playX(cfg().xz)}
 });
@@ -1682,7 +1682,7 @@ hit(b,e){if(B&&!B.done)strike();else if(!B?.lost&&!koing())hiAdv(e)},
  async csv(){if(!S.length)return toast('還沒有帳目');await saveFile(`記帳_${today()}.csv`,'\ufeff'+table(','),'text/csv')},
  async copy(){if(!S.length)return toast('還沒有帳目');try{await navigator.clipboard.writeText(table('\t'));toast('複製好了，可以貼到試算表')}catch(e){toast('這個瀏覽器不讓我複製')}}
 };
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){const a=b.dataset.a;if(a=='key')snd(b.dataset.k=='好'?'tap':'num');else if(!/^(btnA|btnG|hit|tap|poke|sv|dol|cash|drw|zout)$/.test(a)&&!(B&&!B.done&&/^(prev|next|up|dn)$/.test(a)))snd('tap');A[a](b,e)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){const a=b.dataset.a;if(a=='key')snd(b.dataset.k=='好'?'tap':'num');else if(!/^(btnA|btnG|hit|tap|poke|sv|dol|cash|drw|zout)$/.test(a)&&!(B&&!B.done&&/^(prev|next|up|dn)$/.test(a))||/^btn[AG]$/.test(a)&&(!B||B.done))snd('tap');A[a](b,e)}});
 addEventListener('keydown',e=>{if(e.key=='Tab')document.body.classList.add('kbd')},true);addEventListener('pointerdown',()=>document.body.classList.remove('kbd'),true);
 document.addEventListener('keydown',e=>{if(e.key==' '&&B&&!B.done&&!$('dialog[open]')){e.preventDefault();if(!e.repeat)strike();return}if(!$('#dlg').open||$('#zdlg').open||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
  if(e.target.id=='note'){if(e.key=='Enter'){e.preventDefault();save()}return}
