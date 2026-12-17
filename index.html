@@ -748,7 +748,7 @@ home:['長腳房子','stomp','city','armor','m_bill'],power:['跳電燈泡','sha
 med:['苦苦藥罐','hop','cross','heal','drop'],beauty:['照妖鏡','float','star','shrink','spark'],abroad:['迷航飛機','float','cloud','roll','m_bag'],insure:['雨傘保鑣','sway','rain','armor','drop'],tax:['稅單惡鬼','stomp','bills','again','m_bill'],loss:['熊市大熊','stomp','chart','fall','coin'],book:['咬人課本','flap','notes','two','note'],filial:['紅包吞吞怪','hop','bills','nar','m_bill'],fan:['尖叫應援棒','boing','stage','again','note'],sub:['自動續訂機','shake','wave','auto','m_zap'],star:['謎之軟泥','hop','cloud','','drop'],card:['帳單卡卡','chomp','bills','again','m_bill']};
 const GM={nar:'越包越大包，每砍一刀黑格就變小',auto:'每 3 秒自動續訂，補 1 格血','':'線跑到黑格時，點螢幕砍下去',fog:'熱氣會蓋住黑格，記住位置再砍',drift:'黑格會左右飄，看準再砍',beat:'黑格跟著心跳變大變小',jaw:'牠嘴巴一開一合，黑格忽大忽小',rand:'黑格大小看運氣，每次都不同',swap:'牠一直換裝，黑格會換位置',heal:'揮空的話，牠會補血',two:'有兩個黑格，砍哪個都可以',stop:'線會靠站停一下，別急',rush:'線會突然暴衝',roll:'黑格一直往右滾',armor:'先砍一刀打破防護',dark:'牠會跳電，畫面忽明忽暗',hide:'收訊不好，線會突然不見',again:'打倒之後還會再來一次',lag:'線會當機，一格一格跳',fast:'線跑超快，不過黑格比較大',shrink:'黑格越縮越小，快砍',fall:'黑格跟股票一樣一直跌'};
 const AG={fan:'安可！安可！又出場了',tax:'補稅單來了！又站起來了',gift:'打開還有一個！又彈起來了',card:'還有下一期！又站起來了'};
-const moOf=e=>e.c=='food'&&/點心|甜點|甜食|蛋糕|零食|下午茶|冰淇淋|布丁|餅乾/.test(e.n||'')?'snack':e.t=='t'?'card':MO[e.c]?e.c:'star';
+const moOf=e=>e.c=='food'&&/點心|甜點|甜食|蛋糕|零食|下午茶|冰淇淋|布丁|餅乾/.test(e.n||'')?'snack':e.c=='daily'&&e.a%2?'shop':e.c=='power'&&/電話|網路|手機|話費|wifi|光纖|第四台/i.test(e.n||'')?'phone':e.t=='t'?'card':MO[e.c]?e.c:'star';
 // 場景：淡淡畫在後面
 function scene(L,k,t,v=.3){const ln=(a,b,c,d)=>L.line(a,b,c,d,v),lp=(x,w)=>((x%w)+w)%w,S=(n,x,y)=>L.sp(n,x,y,{v});
  if(k=='city'||k=='road'){const o=t*(k=='road'?14:5);if(k=='city')for(const[a,w,h]of[[0,9,12],[11,7,18],[20,10,9],[32,8,15],[42,9,20],[53,7,11]]){const x=lp(a-o,66)-8|0;ln(x,40-h,x+w,40-h);ln(x,40-h,x,40);ln(x+w,40-h,x+w,40);for(let y=43-h;y<38;y+=4)for(let i=2;i<w-1;i+=3)L.dot(x+i,y,v)}
@@ -807,12 +807,12 @@ const shift=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)},shiftM=
 const $$$=n=>(n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US');
 const WK='日一二三四五六';
 /* ---------- 分類 ---------- */
-const CATS=[['food','飲食','food'],['lip','美妝美髮','lip'],['furni','家具家電','sofa'],['play','娛樂','gacha'],['trip','國旅','trip'],['cloth','服飾','shop'],['shop','購物','bagg'],['bus','交通','bus'],['car','汽車','car'],['daily','日用品','daily'],['home','房租','home'],['power','水電','power'],['phone','電話網路','phone'],['gift','交際','gift'],['game','線上遊戲','play'],['sport','運動','sport'],['med','醫療保健','med'],['beauty','醫美','beauty'],['abroad','出國','plane'],['insure','保險','insure'],['tax','稅金','tax'],['loss','投資賠錢','loss'],['book','學習','book'],['filial','孝親紅包','redbag'],['fan','追星','fan'],['sub','訂閱','sub'],['star','其他','star'],['love','約會','heart',1],['snack','點心','snack',1]].map(([id,n,i,off])=>({id,i,n,t:'e',off}))
+const CATS=[['food','飲食','food'],['lip','美妝美髮','lip'],['furni','家具家電','sofa'],['play','娛樂','gacha'],['trip','國旅','trip'],['cloth','服飾','shop'],['daily','生活購物','bagg'],['bus','交通','bus'],['car','汽機車','car'],['home','房租','home'],['power','水電網路','power'],['gift','交際','gift'],['game','線上遊戲','play'],['sport','運動','sport'],['med','醫療保健','med'],['beauty','醫美','beauty'],['abroad','出國','plane'],['insure','保險','insure'],['tax','稅金','tax'],['loss','投資賠錢','loss'],['book','學習','book'],['filial','孝親紅包','redbag'],['fan','追星','fan'],['sub','訂閱','sub'],['star','其他','star'],['love','約會','heart',1],['snack','點心','snack',1],['shop','購物','bagg',1],['phone','電話網路','phone',1]].map(([id,n,i,off])=>({id,i,n,t:'e',off}))
 .concat([['pay','薪水'],['coin','獎金'],['pencil','兼差'],['star','其他收入']].map(([i,n])=>({id:'in-'+i,i,n,t:'i'})));
 const PAYS=['現金','信用卡','行動支付','悠遊卡','轉帳'];
 const TONE=['c','t','y'];
 /* 舊分類併進新分類，原本的名字留在備註 */
-const OLD={gacha:['play','扭蛋'],doll:['play','娃娃'],drink:['food','飲料'],snack:['food','點心']};
+const OLD={gacha:['play','扭蛋'],doll:['play','娃娃'],drink:['food','飲料'],snack:['food','點心'],shop:['daily','購物'],phone:['power','電話網路']};
 /* ---------- 資料：一個月一份，逐筆合併，不會互相蓋掉 ---------- */
 let base={},pend={},conf={},cpend=null,S=[],zero={},mode='wait',col=null,cfgRef=null,late=false;
 const LS='doodle-ledger-v1',chain={};
@@ -1259,7 +1259,7 @@ function paint(){
  $('#pl').textContent=tr?'從哪裡':F.t=='i'?'放進哪裡':'用什麼付';$('#pays').innerHTML=al.map(a=>chip(a,a.id==F.ac,'pay')).join('');
  $('#tos').hidden=$('#tl2').hidden=!tr;$('#tos').innerHTML=tr?accs().filter(a=>a.id!=F.ac).map(a=>chip(a,a.id==F.to,'to')).join(''):'';$('#cats').hidden=tr;if(tr){$('#quick').hidden=true;return}
  const cs=allCats().filter(c=>c.t==F.t&&(!c.off||c.id==F.c));if(!cs.some(c=>c.id==F.c))F.c=cs[0].id;
- const uc={};S.forEach(e=>{if(e.t==F.t&&e.d>=shift(today(),-90))uc[e.c]=(uc[e.c]||0)+1});const DEF=['food','bus','daily','shop','play','lip','cloth','home','med'],rk=c=>(uc[c.id]||0)*100+(DEF.indexOf(c.id)>=0?20-DEF.indexOf(c.id):c.mine?5:0);let sh=cs;if(cs.length>10&&!F.more){sh=[...cs].sort((a,b)=>rk(b)-rk(a)).slice(0,9);if(!sh.some(c=>c.id==F.c))sh[8]=cs.find(c=>c.id==F.c)}$('#mo')?.remove();
+ const uc={};S.forEach(e=>{if(e.t==F.t&&e.d>=shift(today(),-90))uc[e.c]=(uc[e.c]||0)+1});const DEF=['food','bus','daily','play','lip','cloth','home','med','power'],rk=c=>(uc[c.id]||0)*100+(DEF.indexOf(c.id)>=0?20-DEF.indexOf(c.id):c.mine?5:0);let sh=cs;if(cs.length>10&&!F.more){sh=[...cs].sort((a,b)=>rk(b)-rk(a)).slice(0,9);if(!sh.some(c=>c.id==F.c))sh[8]=cs.find(c=>c.id==F.c)}$('#mo')?.remove();
  $('#cats').innerHTML=sh.map(c=>`<button data-a="cat" data-id="${h(c.id)}" aria-pressed="${c.id==F.c}"${c.n.length>3?' class="l"':""}><img src="${ic(c.i)}" alt="">${h(c.n)}</button>`).join('')+(cs.length>10?`<button data-a="more"><img src="${ic('more')}" alt="">${F.more?'收起':'更多'}</button>`:'');
  const cnt={};if(!F.id)S.slice(0,300).forEach(e=>{if(e.t==F.t&&e.n&&!e.ig){const k=JSON.stringify([e.c,e.n,e.a,e.ac||'']);cnt[k]=(cnt[k]||0)+1}});
  const q=Object.entries(cnt).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,5);
