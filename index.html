@@ -515,7 +515,12 @@ const SKILL={dot:['幸運','比較容易掉寶物'],stripe:['連擊','連續砍�
 // 帽子要戴在哪：[頭的中心 x, 帽緣 y]；耳朵畫在帽子前面，才不會被蓋住
 const HEAD={egg:[4,0],n:[4,0],n_star:[4,-3],c_dot:[5,2],c_stripe:[4,2],c_star:[5,-4],c_bolt:[7,0],c_peng:[5,0],c_boo:[4,0],c_frog:[5,1],c_capy:[4,1],a_dot:[7,2],a_stripe:[7,2],a_star:[6,-6],a_bolt:[14,0],a_peng:[7,1],a_boo:[7,0],a_frog:[8,3],a_capy:[12,4],c_x1:[5,0],a_x1:[8,0],c_x2:[5,1],a_x2:[7,2],c_x3:[11,2],a_x3:[16,3],c_x4:[5,2],a_x4:[13,3]};
 const put1=(e,s,hat,dy=0)=>{const t=s==1?'n_':s==2?'c_':'a_',m=hat.split('/'),[cx,cy]=HEAD[t+e]||HEAD.n;return comp([[(s==1?NEW:s==2?LIL:BIG)[e],0,0],[hat,cx-(m[0].length>>1),cy-m.length+1+dy],...(EARS[t+e]||[])])};
-for(const e in SPE){SP['n_'+e]=comp([[NEW[e],0,0],...(EARS['n_'+e]||[])]);SP['c_'+e]=comp([[LIL[e],0,0],...(EARS['c_'+e]||[])]);SP['big_'+e]=comp([[BIG[e],0,0],...(EARS['a_'+e]||[])]);for(const q in HAB)SP[`big_${e}_${q}`]=put1(e,3,HAB[q][2])}
+// 眼睛在哪：[左眼 x, 右眼 x, y]
+const EYE={egg:[4,8,6],n:[2,6,3],c_dot:[3,7,5],c_stripe:[2,6,4],c_star:[3,7,3],c_bolt:[5,9,3],c_peng:[4,6,4],c_boo:[3,6,3],c_frog:[3,8,2],c_capy:[2,7,3],c_x1:[3,9,3],c_x2:[4,6,3],c_x3:[10,12,4],c_x4:[4,7,5],a_dot:[4,10,5],a_stripe:[4,12,5],a_star:[3,9,4],a_bolt:[12,16,4],a_peng:[5,9,5],a_boo:[4,10,4],a_frog:[3,13,2],a_capy:[9,15,6],a_x1:[5,11,5],a_x2:[5,9,4],a_x3:[14,17,6],a_x4:[12,15,5]};
+// 長大的樣子：靠表情分，不戴帽子，帽子留給寶物。勇者就是本來的臉；小博士還沒想好，先戴原本的帽子
+const MOOD=(e,h)=>{const[l,r,y]=EYE['a_'+e],c=(l+r)>>1,n=r-l<5?'KKK/.h.':'KKK/hhh',k=y+(e=='frog'?5:1);return h=='night'?[[n,l-1,y],[n,r-1,y]]:h=='messy'?[['ooooo/ooooo',c-2,k],['KKK/KhK/KKK',c-1,k]]:[]},HHAT=h=>h=='doc'?HAB.doc[2]:'';
+const grown=(e,h,hat,dy=0,mid=[])=>{const t='a_'+e,[cx,cy]=HEAD[t]||HEAD.n,m=hat?hat.split('/'):0;return comp([[BIG[e],0,0],...mid,...(m?[[hat,cx-(m[0].length>>1),cy-m.length+1+dy]]:[]),...(EARS[t]||[])])};
+for(const e in SPE){SP['n_'+e]=comp([[NEW[e],0,0],...(EARS['n_'+e]||[])]);SP['c_'+e]=comp([[LIL[e],0,0],...(EARS['c_'+e]||[])]);SP['big_'+e]=comp([[BIG[e],0,0],...(EARS['a_'+e]||[])]);for(const q in HAB)SP[`big_${e}_${q}`]=grown(e,q,HHAT(q),0,MOOD(e,q))}
 /* ---------- 寶物：帽子、武器、牆上擺飾 ---------- */
 const LOOT={
 crown:['皇冠','h','K....K....K/KK..KKK..KK/KoKKoKoKKoK/KoooooooooK/KKKKKKKKKKK'],straw:['草帽','h','....KKKKKKK..../...KoKoKoKoK.../...KKKKKKKKK.../KKKKKKKKKKKKKKK'],party:['派對帽','h','.....K...../....KKK..../....KoK..../...KoKoK.../..KooKooK../..KoKoKoK../.KKKKKKKKK.'],
@@ -668,8 +673,6 @@ function bag(k,[a,b,y],body,big){const[,ty,S0,S1]=BAG[k],R=big?S1:S0,P=[],m=R?.s
  else if(ty=='c'){band(y);put(big?'KKK/KKK':'KK',cx-(big?1:0),y);const n=H-y;for(let i=1;i<n;i++){const[e,g]=ext(y+i),d=1+Math.round(i*(big?4:3)/n);const q=i==n-1?'K'.repeat(d):'K'+'h'.repeat(d-1);put(q,e-d,y+i);put([...q].reverse().join(''),g+1,y+i)}}
  else put(R,cx-(w>>1),y);
  return P}
-// 眼睛在哪：[左眼 x, 右眼 x, y]
-const EYE={egg:[4,8,6],n:[2,6,3],c_dot:[3,7,5],c_stripe:[2,6,4],c_star:[3,7,3],c_bolt:[5,9,3],c_peng:[4,6,4],c_boo:[3,6,3],c_frog:[3,8,2],c_capy:[2,7,3],c_x1:[3,9,3],c_x2:[4,6,3],c_x3:[10,12,4],c_x4:[4,7,5],a_dot:[4,10,5],a_stripe:[4,12,5],a_star:[3,9,4],a_bolt:[12,16,4],a_peng:[5,9,5],a_boo:[4,10,4],a_frog:[3,13,2],a_capy:[9,15,6],a_x1:[5,11,5],a_x2:[5,9,4],a_x3:[14,17,6],a_x4:[12,15,5]};
 // 眼鏡鬍子照眼睛的位置擺。body 是臉的圖，帶子才知道要拉到哪裡；回傳要疊上去的圖
 function face(k,[l,r,y],body,big=r-l>4){const[,ty,S0,S1]=FCE[k],R=big&&S1?S1:S0,P=[],put=(m,x,y)=>P.push([m,x,y]),cx=(l+r)>>1,rev=m=>m.split('/').map(q=>[...q].reverse().join('')).join('/'),
  ext=j=>{const q=body?.[j];return q?[q.search(/[Kh]/),Math.max(q.lastIndexOf('K'),q.lastIndexOf('h'))]:[l-5,r+5]},strap=(j,a,b)=>{const[x0,x1]=ext(j);if(a>x0)put('K'.repeat(a-x0),x0,j);if(x1>b)put('K'.repeat(x1-b),b+1,j)},
@@ -698,8 +701,8 @@ for(const k in EGG)SP['egg_'+k]=SP['EG_'+k];HEAD.egg[0]=6;
 const FH={prop:'KKKK.KKKK/....K..../..KKKKK../.KoKoKoK./KoKoKoKoK/KKKKKKKKK',cap:'....K..../..KKKKK../.KKKKKKK./KKKKKKKKK/KoooooooK/KKKKKKKKK',zong:'....K..../...KoK.../..KoooK../.KKKKKKK./.KoooooK./KKKKKKKKK',pom:'....KK.../....K..../..KKKKK../.KoooooK./KooKoKooK/KoooooooK',helm:'....KKK..../..KKoKoKK../.KooKoKooK./KoooKoKoooK/KKKKKKKKKKK',grad:'....K..../..KKKKK../KKKKKKKKK/..KKKKK.K/..KoooK.K',top:'..KKKKK../..KKKKK../..KoooK../..KKKKK../KKKKKKKKK'};
 for(const k in FH)FH[k]=['','h',FH[k]];
 function dress(spr,egg,s,hab,hat,fc,bd){const L=LOOT[hat]||FH[hat],F=fc&&FCE[fc.slice(3)]?fc.slice(3):'',G=bd&&BAG[bd.slice(3)]?bd.slice(3):'';if(!(hat&&L)&&!F&&!G)return spr;const n=spr+'+'+(L?hat:'')+(F||G?'+'+F:'')+(G?'+'+G:'');
- SP[n]??=(()=>{const t=(s==1?'n_':s==2?'c_':'a_')+egg,b=s?(s==1?NEW:s==2?LIL:BIG)[egg]:SP[spr].join('/'),H=L?[L[2],L[3]||0]:s>2&&HAB[hab]?[HAB[hab][2],0]:null,f=F?face(F,s?s==1?EYE.n:EYE[t]||EYE.n:EYE.egg,b.split('/')):[];
-  const P=[[b,0,0],...(G?bag(G,s?s==1?NECK.n:NECK[t]||NECK.n:NECK.egg,b.split('/'),s>2||!s):[]),...f];if(H){const m=H[0].split('/'),[cx,cy]=s?HEAD[t]||HEAD.n:HEAD.egg;P.push([H[0],cx-(m[0].length>>1),cy-m.length+1+H[1]])}return comp([...P,...(s&&EARS[t]||[])])})();return n}
+ SP[n]??=(()=>{const t=(s==1?'n_':s==2?'c_':'a_')+egg,b=s?(s==1?NEW:s==2?LIL:BIG)[egg]:SP[spr].join('/'),H=L?[L[2],L[3]||0]:s>2&&HHAT(hab)?[HHAT(hab),0]:null,f=F?face(F,s?s==1?EYE.n:EYE[t]||EYE.n:EYE.egg,b.split('/')):[];
+  const P=[[b,0,0],...(s>2?MOOD(egg,hab=='messy'&&/^[mnr]$/.test(FCE[F]?.[1])?'':hab):[]),...(G?bag(G,s?s==1?NECK.n:NECK[t]||NECK.n:NECK.egg,b.split('/'),s>2||!s):[]),...f];if(H){const m=H[0].split('/'),[cx,cy]=s?HEAD[t]||HEAD.n:HEAD.egg;P.push([H[0],cx-(m[0].length>>1),cy-m.length+1+H[1]])}return comp([...P,...(s&&EARS[t]||[])])})();return n}
 // 坐騎：cx 是寵物中間，g 是地面
 const mnt=(L,k,cx,g)=>{const R=SP[k];if(!R)return;const x=Math.round(cx-wd(k)/2),y=g-R.length;R.forEach((l,j)=>[...l].forEach((c,i)=>{if(c!='.')L.dot(x+i,y+j,c=='K'?1:c=='h'?.35:0)}))},mup=k=>MNT[k?.slice(3)]?.[2]||0;
 const x2=k=>{const n='x2'+k;SP[n]??=SP[k].flatMap(l=>{const r=[...l].map(c=>c+c).join('');return[r,r]});return n};
@@ -1425,6 +1428,7 @@ function drawPet(){let L=L1;const p=petState(),k=look(p),hh=new Date().getHours(
  L.sp(k,x,y);if(mk)mnt(L,mk,x+w/2,29-(hop&&fr?3:0));
  if(!p.s&&p.n)[[4,0],[5,1],[4,2],[5,3],[6,2],[7,3]].slice(0,p.n*3).forEach(([a,b])=>L.dot(x+a,y+b));
  if(wear('r')&&!sleep&&!hop)L.sp('l_'+wear('r'),30,7,{v:.8});
+ if(!sleep&&!eat&&!hop&&p.s>2&&p.hab=='night'&&!wear('r'))L.sp('zz',Math.min(35,x+w+2),Math.max(5,y-(fr?2:0)),{v:.7});
  if(sleep)L.sp('zz',Math.min(35,x+w+2),fr?9:11);
  else if(eat){const q=wear('s');if(q)L.sp('l_'+q,Math.max(29,x+w+1),29-SP['l_'+q].length,{mask:1});else L.sp('meal',27,20);if(!q)L.dot(fr?24:25,fr?18:16)}
  else if(hop){L.sp('note',Math.min(30,x+w+1),fr?9:12);L.sp('heart',Math.min(35,x+w+6),fr?14:11)}
