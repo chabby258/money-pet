@@ -617,7 +617,7 @@ rose:['咬玫瑰','r','......KK/KKKKKKKK/..K...KK','........KKK/.......KKoKK/KKK
 gum:['泡泡糖','r','..KKKK/.KoohoK/KKoooK/.KooooK/..KKKK','...KKKK./..KooooK/.KooohoK/KKoooooK/.KoooooK/..KooooK/...KKKK.'],
 clown:['小丑鼻子','n','KKK/KKK/KKK','.KKK./KKoKK/KKKKK/.KKK.'],
 paci:['奶嘴','m','KKKKK/.KoK./.KKK.','.KKKKK./KKKKKKK/..KoK../..KKK..'],
-fang:['吸血鬼牙','m','KKKKKKK/.KoKoK./..K.K..','KKKKKKKKK/.KooKooK./..KK.KK..']};
+fang:['吸血鬼牙','m','KKKKK/K...K','KKKKKKK/oKoooKo/oKoooKo']};
 // 背景：畫在 50×24 的格子上，第 23 列是地面；後面是明信片要拍的位置
 const bgp=f=>{const a=Array.from({length:24},()=>Array(50).fill('.')),d=(x,y,c='K')=>{x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<50&&y<24)a[y][x]=c},
  l=(x0,y0,x1,y1,c)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0),1);for(let i=0;i<=n;i++)d(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n,c)},
