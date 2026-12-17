@@ -500,10 +500,10 @@ radio:['收音機','r','........K../.......K.../KKKKKKKKKKK/K..KKK....K/K.K...K.
 cactus:['仙人掌','r','....K..../...KKK.../K..K.K..K/K..K.K..K/KKKK.KKKK/...K.K.../...KKK.../..KKKKK../..K...K../..KKKKK..'],
 bowl:['金魚缸','r','..KK...KK../.K.......K./K.........K/K..KKK.K..K/K.K.KKKK..K/K..KKK.K..K/.K.......K./..KKKKKKK..'],
 cal:['日曆','r','..K...K../KKKKKKKKK/KKKKKKKKK/K.......K/K.K.K.K.K/K.......K/K.K.K.K.K/K.......K/KKKKKKKKK'],
-cuckoo:['咕咕鐘','r','....K..../...K.K.../..K...K../.K.....K./KKK.K.KKK/.K..KK.K./.K.....K./.KKKKKKK./...K.K.../...K.KK../..KK.....'],
+cuckoo:['咕咕鐘','r','.....K...../....K.K..../...K...K.../..K.KKK.K../KKKKKKKKKKK/.K..KKK..K./.K.K.K.K.K./.K.K.KKK.K./.K..KKK..K./.KKKKKKKKK./...K...K.../...K..KKK../..KKK......'],
 shoot:['流星','r','..........K../.........KKK./........KKKKK/.......K.KKK./.....K..K.K../...K..K....../.K..K......../...K.........'],
 cloud:['雲朵','r','....KKKK...../...K....KKK../.KK........K./K...........K/K...........K/.KKKKKKKKKKK.'],
-lucky:['招財貓','r','K...K..KK/KKKKK..KK/K...K..K./K.K.KKKK./K...KKK../KKKKK..../K.K.K..../K...K..../K...K..../KKKKK....']});
+lucky:['招財貓','r','K.....K..KKK./KK...KK.K.K.K/K.KKK.K.K.K.K/K.....K.K...K/K.K.K.K..K.K./K..K..K..K.K./.K...K...K.K./KKKKKKKKKK.K./K...K......K./K..K.K....K../K..KKK...K.../KKKKKKKKKK...']});
 const SLOT={h:'帽子',w:'武器',r:'擺飾'};
 for(const k in LOOT){SP['l_'+k]=LOOT[k][2].replace(/o/g,'.').split('/');if(LOOT[k][1]=='w'){const r=SP['l_'+k],H=r.length;SP['lr_'+k]=Array.from({length:7},(_,j)=>Array.from({length:H},(_,i)=>r[H-1-i][j]).join(''))}}
 // 換帽子：蛋、幼年、長大後都能戴，長大後會換掉原本的帽子
