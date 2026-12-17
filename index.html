@@ -824,7 +824,7 @@ let VV=[];function build(){S=[];VV=[];zero={};const seen={};
  for(const id in seen){const v=seen[id];if(typeof v.d!='string'||!/^\d{4}-\d\d-\d\d$/.test(v.d))continue;if(v.z)zero[v.d]=id;else if(v.t=='v')VV.push({...v,id,a:Number(v.a)||0});else{const o=OLD[v.c];S.push({...v,id,a:Number(v.a)||0,...(o?{c:o[0],n:v.n||o[1]}:{})})}}
  S.sort((a,b)=>b.d.localeCompare(a.d)||(b.at||0)-(a.at||0))}
 let ready;const isReady=new Promise(r=>ready=r);
-const LATE={},FBC={
+const GID='80189298047-ot2gc568s2d8i22bgh9qq2c93omd7nrh.apps.googleusercontent.com',LATE={},FBC={
   apiKey: "AIzaSyB0OpcYCXtPYDNj6dNy4ieO_9mBOzRIlhc",
   authDomain: "money-pet-e4e0d.firebaseapp.com",
   databaseURL: "https://money-pet-e4e0d-default-rtdb.asia-southeast1.firebasedatabase.app",
@@ -846,13 +846,14 @@ function send(k,v){const m=k.slice(0,7),fin=()=>{if(OQ[k]===v){delete OQ[k];save
  return chain[m]=(chain[m]||Promise.resolve()).then(async()=>{await isReady;await FB.update({[U('months/'+k)]:clean(v)});(base[m]??={})[k.slice(8)]=v;fin();saveC()}).catch(()=>{fin();build();render();toast('這筆沒有存成功，請再試一次')})}
 function putCfg(c){cpend=mrg(cpend||{},c);const mine=cpend;render();
  chain.cfg=(chain.cfg||Promise.resolve()).then(async()=>{await isReady;await FB.update(cfgPaths(c));conf=mrg(conf,c);saveC()}).catch(()=>toast('設定沒有存成功，請再試一次')).then(()=>{if(cpend===mine)cpend=null;render()})}
-const inv=()=>{const m=location.hash.match(/i=([A-Z2-9]{8})/);if(m){jset('mp-i',m[1]);history.replaceState(null,'',location.pathname)}return jget('mp-i','')};
-function open(){
+const inv=()=>{const m=location.hash.match(/^#i=([A-Z2-9]{8})$/);if(m){jset('mp-i',m[1]);history.replaceState(null,'',location.pathname)}return jget('mp-i','')};
+const back=()=>{const q=new URLSearchParams(location.hash.slice(1));if(!q.get('state'))return null;const ok=q.get('state')==jget('mp-s','');jset('mp-s',null);history.replaceState(null,'',location.pathname);return ok&&q.get('access_token')?{t:q.get('access_token')}:{e:ok&&q.get('error')=='access_denied'?'':'登入沒有成功，再試一次'}};
+function open(){const bk=back();
  const iv=inv(),c=jget('mp-c',null);if(c?.u){me=c.u;base=c.base||{};conf=c.conf||{};PT=c.pt;PL=c.pl;const q=jget('mp-q',null);if(q?.u==me){OQ=q.q||{};for(const k in OQ)pend[k]=OQ[k]}mode='db';build();render();show()}
- $('#lgi').hidden=!iv;const go=()=>{if(!window.FB)return login();FB.init(FBC);FB.onUser(u=>u?start(u):login())};document.readyState=='loading'?document.addEventListener('DOMContentLoaded',go):go()}
+ $('#lgi').hidden=!iv;const go=()=>{if(!window.FB)return login();FB.init(FBC);let w=bk?.t;const on=()=>FB.onUser(u=>u?start(u):w?0:login(bk?.e));if(!w)return on();FB.login(w).catch(()=>{bk.e='登入沒有成功，再試一次'}).then(()=>{w='';on()})};document.readyState=='loading'?document.addEventListener('DOMContentLoaded',go):go()}
 // 確定要給誰看、資料也到了，才把畫面打開，不會先閃一顆預設的蛋
 const show=()=>{document.body.classList.remove('boot');$('#lg').hidden=true};
-function login(){if(me){['mp-c','mp-q'].forEach(k=>jset(k,null));me='';base={};conf={};pend={};PT=PL=null;mode='wait';build();render()}
+function login(er){if(er)setTimeout(()=>toast(er),300);if(me){['mp-c','mp-q'].forEach(k=>jset(k,null));me='';base={};conf={};pend={};PT=PL=null;mode='wait';build();render()}
  const w=/Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(navigator.userAgent);$('#lgw').hidden=!w;document.documentElement.classList.remove('has');document.body.classList.add('boot');$('#lg').classList.remove('w8');$('#lg').hidden=false}
 function start(u){if(live)return;live=true;$('#lg').classList.add('w8');if(me&&me!=u.uid){base={};conf={};pend={};OQ={};PT=PL=null;mode='load'}me=u.uid;who=u;if(mode!='db')mode='load';render();
  const tm=setTimeout(()=>{late=true;$('#lgz').textContent='連不上雲端，檢查一下網路';render()},10000);let first=1;
@@ -889,7 +890,8 @@ const ilink=c=>`${location.origin}${location.pathname}?openExternalBrowser=1#i=$
 function paintUs(){const b=$('#us');if(!b)return;b.hidden=!PL;if(PL){const f=fed2();$('#usn').textContent=PT?`${mate()}${f?'今天餵過了':'今天還沒餵'}`:'等對方打開記帳本';const k=look2(PT?.pet);$('#usi').hidden=!k;if(k){const s=spu(k);if($('#usi').getAttribute('src')!=s)$('#usi').src=s}$('#usb').textContent=f?'摸摸牠':'戳一下'}
  $('#u0').hidden=!!PL;$('#u1').hidden=!PL;if(PL)$('#u1n').textContent=`正在和${mate()}一起養`;if(document.activeElement!=$('#nk'))$('#nk').value=nick();$('#ml').textContent=who.mail||''}
 Object.assign(LATE,{
- login(){const b=$('#lgb');b.disabled=true;FB.login().catch(e=>{const c=e?.code||'';if(!/closed-by-user|cancelled/.test(c))toast(/blocked/.test(c)?'登入視窗被擋住了，請允許彈出視窗':/network/.test(c)?'網路不太順，再試一次':'登入沒有成功，再試一次')}).then(()=>b.disabled=false)},
+ // 直接換頁到 Google，選好帳號再回來，不開跳出視窗
+ login(){const st=mk8()+mk8();jset('mp-s',st);$('#lg').classList.add('w8');$('#lgz').textContent='正在打開 Google…';location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:GID,redirect_uri:location.origin+location.pathname.replace(/index\.html$/,''),response_type:'token',scope:'openid email profile',prompt:'select_account',state:st})},
  async logout(){if(Object.keys(OQ).length)return toast('還有帳沒傳完，等網路順了再登出');await FB.logout();['mp-c','mp-q'].forEach(k=>jset(k,null));location.reload()},
  async invite(){let c=mk8();if(cfg().code)FB.update({['codes/'+cfg().code]:null}).catch(()=>{});try{await FB.update({['codes/'+c]:{u:me,n:nick().slice(0,20),at:Date.now()}})}catch(e){return toast('沒有產生成功，再試一次')}putCfg({code:c});$('#ic').textContent=c;$('#idlg').showModal()},
  async isend(){const c=$('#ic').textContent,t=`來跟我一起養電子雞記帳！`,url=ilink(c);try{if(navigator.share){await navigator.share({title:'錢錢雞記帳本',text:t,url});return}}catch(e){if(e?.name=='AbortError')return}try{await navigator.clipboard.writeText(t+' '+url);toast('連結複製好了')}catch(e){toast('複製不了，請把邀請碼念給對方')}},
@@ -1350,7 +1352,7 @@ $('#fo').addEventListener('submit',async e=>{e.preventDefault();let o;try{o=JSON
 $('#fc').addEventListener('submit',e=>{e.preventDefault();const n=$('#cname').value.trim();if(!n)return;$('#cdlg').close();putCfg({cats:{['my-'+Date.now().toString(36)]:{n,i:N.i,t:N.t}}});toast('新分類加好了')});
 const roll=()=>{const t=today();if(t!=last){B=null;if(day==last){day=t;ym=t.slice(0,7)}last=t;render()}};
 document.addEventListener('visibilitychange',roll);setInterval(roll,60000);
-render();open();if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();open();addEventListener('pageshow',e=>{if(e.persisted&&!me)login()});if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
