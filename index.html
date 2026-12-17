@@ -1176,7 +1176,8 @@ const tot=(a,t)=>a.reduce((s,e)=>s+(e.t==t?e.a:0),0),inM=m=>S.filter(e=>e.d.star
 const logged=()=>new Set(S.map(e=>e.d).concat(Object.keys(zero)).filter(d=>d<=today()));
 const DAYS=[0,3,10,21,28];
 // 孵出什麼完全隨機，偶爾會有隱藏版
-const roll1=()=>{const a=Math.random()<.2?RARE:Object.keys(SPE).slice(0,8),own=new Set(Object.values(cfg().pets||{}).filter(Boolean).map(g=>spOf(g))),f=a.filter(k=>!own.has(k)),b=f.length?f:a;return b[Math.random()*b.length|0]};
+// 孵出誰：先給沒養過的；全都養過了，就給養過最少次的。剛畢業的那種一定不會馬上又來
+const roll1=()=>{const now=cfg().pet?.sp,n={};Object.values(cfg().pets||{}).filter(Boolean).forEach(g=>{const k=spOf(g);n[k]=(n[k]||0)+1});if(now)n[now]=(n[now]||0)+1;const all=Object.keys(SPE),com=all.slice(0,8),[a,b]=Math.random()<.2?[RARE,com]:[com,RARE],no=l=>l.filter(k=>!n[k]),m=Math.min(...all.filter(k=>k!=now).map(k=>n[k]||0)),f=[no(a),no(b),all.filter(k=>k!=now&&(n[k]||0)==m)].find(l=>l.length);return f[Math.random()*f.length|0]};
 const petOf=()=>cfg().pet||{egg:'dot',shell:'teal',start:'',none:1};
 function habit(st){const a=S.filter(e=>e.d>=st&&e.at),n=a.length||1,r=f=>a.filter(f).length/n;
  if(r(e=>iso(new Date(e.at))>e.d)>.3)return'messy';if(r(e=>{const h=new Date(e.at).getHours();return h>=21||h<5})>.5)return'night';if(r(e=>e.n)>.6)return'doc';return'brave'}
