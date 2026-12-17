@@ -758,7 +758,27 @@ fix:['漏水龍頭','shake','shelf','two','drop'],home:['長腳房子','stomp','
 med:['苦苦藥罐','hop','cross','heal','drop'],beauty:['照妖鏡','float','star','shrink','spark'],abroad:['迷航飛機','float','cloud','roll','m_bag'],insure:['雨傘保鑣','sway','rain','armor','drop'],tax:['稅單惡鬼','stomp','bills','again','m_bill'],loss:['熊市大熊','stomp','chart','fall','coin'],book:['咬人課本','flap','notes','two','note'],filial:['紅包吞吞怪','hop','bills','nar','m_bill'],fan:['尖叫應援棒','boing','stage','again','note'],sub:['自動續訂機','shake','wave','auto','m_zap'],star:['謎之軟泥','hop','cloud','','drop'],card:['帳單卡卡','chomp','bills','again','m_bill']};
 const GM={nar:'越包越大包，每砍一刀黑格就變小',auto:'每 3 秒自動續訂，補 1 格血','':'線跑到黑格時，點螢幕砍下去',fog:'熱氣會蓋住黑格，記住位置再砍',drift:'黑格會左右飄，看準再砍',beat:'黑格跟著心跳變大變小',jaw:'牠嘴巴一開一合，黑格忽大忽小',rand:'黑格大小看運氣，每次都不同',swap:'牠一直換裝，黑格會換位置',heal:'揮空的話，牠會補血',two:'有兩個黑格，砍哪個都可以',stop:'線會靠站停一下，別急',rush:'線會突然暴衝',roll:'黑格一直往右滾',armor:'先砍一刀打破防護',dark:'牠會跳電，畫面忽明忽暗',hide:'收訊不好，線會突然不見',again:'打倒之後還會再來一次',lag:'線會當機，一格一格跳',fast:'線跑超快，不過黑格比較大',shrink:'黑格越縮越小，快砍',fall:'黑格跟股票一樣一直跌'};
 const AG={fan:'安可！安可！又出場了',tax:'補稅單來了！又站起來了',gift:'打開還有一個！又彈起來了',card:'還有下一期！又站起來了'};
-Object.assign(SP,{tree1:['.KK.KK.','KhhKhhK','.KKKKK.','...K...','...K...','..KKK..'],tree2:`...KKKKKK...
+Object.assign(SP,{coin2:['.KKK.','KK.KK','K.K.K','KK.KK','.KKK.'],pig1:['KK...KK','KKKKKKK','K.K.K.K','K.KKK.K','.K...K.','.KKKKK.'],pig2:`.KK.....KK.
+.KhKKKKKhK.
+.K.......K.
+K.K.....K.K
+K...KKK...K
+K...K.K...K
+.K..KKK..K.
+..KKKKKKK..
+..KK...KK..`.split('\n'),pig3:`..KK.......KK..
+.KhhKKKKKKKhhK.
+.KhK..KKK..KhK.
+.K...........K.
+K..KK.....KK..K
+K..KK.....KK..K
+K....KKKKK....K
+Khh..K.K.K..hhK
+K....KKKKK....K
+.K...........K.
+..KK.......KK..
+...KKKKKKKKK...
+...KK.....KK...`.split('\n'),tree1:['.KK.KK.','KhhKhhK','.KKKKK.','...K...','...K...','..KKK..'],tree2:`...KKKKKK...
 .KK......KK.
 K..KK......K
 K.KhhK..KK.K
@@ -1123,11 +1143,11 @@ function drawAdv(){const p=petState(),k=look(p),L=L3,fr=still?0:T%2,w=wear('w');
  if(hit&&B.crit&&B.st>3||bt&&!B.done&&!still&&(B.g=='dark'&&t%2.4<.7||B.lv==2&&t<1&&t%.34<.17))if(!calm)L.inv();
  L.show()}
 /* 雞窩：左邊金幣堆（存款＋現金）、中間寵物、右邊母雞（股票） */
-function drawAcc(){const L=L4,fr=still?0:T%2,p=petState(),A=accs(),g=A.filter(a=>a.k=='cash'||a.k=='bank').reduce((s,a)=>s+Math.max(0,bal(a)),0),lv=g<=0?0:Math.max(1,Math.min(12,Math.round(Math.log10(g)*3-7)));L.clear();
+function drawAcc(){const L=L4,fr=still?0:T%2,p=petState(),A=accs(),g=A.filter(a=>a.k=='cash'||a.k=='bank').reduce((s,a)=>s+Math.max(0,bal(a)),0);L.clear();
  L.line(0,27,56,27);for(let x=1;x<57;x+=4)L.dot(x,29);
- const rows=[3,3,3,3];let c=0;for(let r=0;r<4&&c<lv;r++)for(let i=0;i<rows[r]&&c<lv;i++,c++)L.sp('coin',(r*2)+i*5,24-r*4);
- {const k=look(p);L.sp(k,16,27-SP[k].length-(p.s?0:fr))};
- const st=A.filter(a=>a.k=='stock');if(st.some(a=>val(a.id)||bal(a))){let d=0;st.forEach(a=>d+=chg(a.id));const tv=st.reduce((q,a)=>q+bal(a),0),tk=tv>=1e6?'tree3':tv>=1e5?'tree2':'tree1',tw=[0,7,12,18][tk[4]];L.sp(tk,47-(tw>>1),27-SP[tk].length);if(d>0){L.sp('note',33,fr?5:7);L.line(52,7,52,3);L.line(50,5,52,3);L.line(54,5,52,3)}else if(d<0&&fr)L.sp('drop',37,8)}
+ if(g>0){const pk=g>=1e6?'pig3':g>=1e5?'pig2':'pig1',w=wd(pk),x=9-(w>>1),y=27-SP[pk].length;L.sp(pk,x,y);const q=still?1:T%6;if(q<4)L.sp('coin2',7,Math.max(0,y-9+q*2))}
+ {const k=look(p);L.sp(k,28-(wd(k)>>1),27-SP[k].length-(p.s?0:fr))};
+ const st=A.filter(a=>a.k=='stock');if(st.some(a=>val(a.id)||bal(a))){let d=0;st.forEach(a=>d+=chg(a.id));const tv=st.reduce((q,a)=>q+bal(a),0),tk=tv>=1e6?'tree3':tv>=1e5?'tree2':'tree1',tw=[0,7,12,18][tk[4]];L.sp(tk,48-(tw>>1),27-SP[tk].length);if(d>0){L.sp('note',33,fr?5:7);L.line(52,7,52,3);L.line(50,5,52,3);L.line(54,5,52,3)}else if(d<0&&fr)L.sp('drop',37,8)}
  L.show()}
 /* ---------- 牧場：畢業的全部出來跑 ---------- */
 let R={},rmax=99;
@@ -1199,7 +1219,8 @@ function tick(){T++;if(eat)eat--;if(hop)hop--;if(act&&at<1e9&&--at<=0){actEnd();
 const KIND={cash:['現金','cash'],bank:['銀行存款','bank'],card:['信用卡','card'],stock:['股票','stock']};
 const ACC0={cash:{n:'現金',k:'cash'},bank:{n:'存款',k:'bank'},card:{n:'信用卡',k:'card'},stock:{n:'股票總資產',k:'stock'},owe:{n:'他先付',k:'owe',off:1}};
 const debt=a=>a.k=='card';
-const accs=all=>{const c=cfg().accs||{},o=Object.keys({...ACC0,...c}).map(id=>({id,...ACC0[id],...c[id]})).filter(a=>a.k&&(all||!a.off)).map(a=>a.k=='stock'&&a.n=='股票'?{...a,n:'股票總資產'}:a),r=Object.keys(KIND);return o.sort((a,b)=>r.indexOf(a.k)-r.indexOf(b.k))};
+const bankUsed=()=>S.some(e=>e.ac=='bank'||e.to=='bank');
+const accs=all=>{const c=cfg().accs||{},o=Object.keys({...ACC0,...c}).map(id=>({id,...ACC0[id],...c[id]})).filter(a=>a.k&&(all||!a.off&&(a.id!='bank'||a.open!=null||c.bank?.n||bankUsed()))).map(a=>a.k=='stock'&&a.n=='股票'?{...a,n:'股票總資產'}:a),r=Object.keys(KIND);return o.sort((a,b)=>r.indexOf(a.k)-r.indexOf(b.k))};
 const accN=id=>accs(1).find(a=>a.id==id)?.n||'';
 const flow=(id,since=0)=>S.reduce((s,e)=>(e.at||0)<=since&&since||e.d>today()?s:s+(e.ac==id?(e.t=='i'?e.a:-e.a):0)+(e.t=='t'&&e.to==id?e.a:0),0);
 const vals=id=>VV.filter(v=>v.ac==id).sort((a,b)=>b.d.localeCompare(a.d)),val=id=>vals(id)[0];
@@ -1277,8 +1298,8 @@ function render(){
  const A=accs(),own=A.filter(a=>!debt(a)&&isSet(a)).reduce((s,a)=>s+bal(a),0),owe=A.filter(debt).reduce((s,a)=>s-bal(a),0);
  $('#sum').innerHTML=`<div>我有<b>${A.some(a=>!debt(a)&&isSet(a))?$$$(own):'還沒設定'}</b></div><div>卡費<b>${$$$(owe)}</b></div><div>總資產<b>${A.some(a=>!debt(a)&&isSet(a))?$$$(own-owe):'還沒設定'}</b></div>`;
  const rowA=a=>{const b=bal(a),g=gain(a),up=val(a.id)?.d==t;return`<button class="ent" data-a="acc" data-id="${h(a.id)}"><img src="${ic(KIND[a.k][1])}" alt=""><span><b>${h(a.n)}</b><span class="sub">${!isSet(a)?(a.k=='card'?'點我填現在欠多少':a.k=='stock'?'點我填總共值多少':'點我填現在有多少'):a.k=='stock'?`${g>=0?'賺':'賠'} ${$$$(Math.abs(g))}・${up?'已更新':'上次 '+val(a.id).d.slice(5).replace('-','/')}`:a.k=='card'?(b<0?'還沒繳的卡費':'沒有欠款'):a.k=='bank'?'點我改名字或金額':KIND[a.k][0]}</span></span><i${!debt(a)&&!isSet(a)?' class="ns">還沒設定':'>'+(debt(a)?$$$(b>0?b:-b||0):$$$(b))}</i></button>`},bk=A.filter(a=>a.k=='bank'),bt=bk.filter(isSet);
- const rowB=()=>`<button class="ent" data-a="banks"><img src="${ic('bank')}" alt=""><span><b>存款</b><span class="sub">${bk.length>1?h(bk.map(a=>a.n).join('、')):bt.length?'點我看每家銀行':'點我填每家銀行有多少'}</span></span><i${bt.length?'>'+$$$(bt.reduce((s,a)=>s+bal(a),0)):' class="ns">還沒設定'}</i></button>`;
- $('#accs').innerHTML=A.filter(a=>a.k!='bank'||a==bk[0]).map(a=>a.k=='bank'?rowB():rowA(a)).join('');if($('#gdlg').open)$('#gl').innerHTML=bk.map(rowA).join('');$('#gt').textContent=`存款共 ${$$$(bt.reduce((s,a)=>s+bal(a),0))}`;
+ const rowB=()=>`<button class="ent" data-a="banks"><img src="${ic('bank')}" alt=""><span><b>存款</b><span class="sub">${bk.length>1?h(bk.map(a=>a.n).join('、')):bk.length?h(bk[0].n):'點我加你的銀行'}</span></span><i${bt.length?'>'+$$$(bt.reduce((s,a)=>s+bal(a),0)):' class="ns">還沒設定'}</i></button>`;
+ $('#accs').innerHTML=A.filter(a=>a.k=='cash').map(rowA).join('')+rowB()+A.filter(a=>a.k!='cash'&&a.k!='bank').map(rowA).join('');if($('#gdlg').open)$('#gl').innerHTML=bk.map(rowA).join('')||'<p class="emp">還沒有銀行，按下面加一家</p>';$('#gt').textContent=`存款共 ${$$$(bt.reduce((s,a)=>s+bal(a),0))}`;
  const sk=A.filter(a=>a.k=='stock').map(a=>a.id+a.n+isSet(a)).join();
  if($('#stk').dataset.k!=sk){$('#stk').dataset.k=sk;$('#stk').innerHTML=A.filter(a=>a.k=='stock'&&isSet(a)).map(a=>`<form class="box stf" data-id="${h(a.id)}"><p>有買賣股票</p><p class="sub" style="margin-bottom:6px">按這裡就好，市值、投入、存款會一起改，不用再更新市值。</p><div class="two"><button type="button" class="btn" data-a="trade" data-n="1" data-id="${h(a.id)}" style="justify-content:center;min-height:44px">買了股票</button><button type="button" class="btn" data-a="trade" data-n="-1" data-id="${h(a.id)}" style="justify-content:center;min-height:44px">賣了股票</button></div><label for="sv-${h(a.id)}" style="display:block;border-top:3px dotted var(--lk);padding-top:8px;margin-top:10px">更新市值</label><p class="sub" style="margin-top:0">想看現在賺賠再填就好，不用每天。看券商 App 的「股票市值」。</p><div class="ln"><input class="in" id="sv-${h(a.id)}" inputmode="numeric" autocomplete="off"><button class="btn c">更新</button></div><div class="tr"></div><p class="sub df"></p><p class="iv" style="margin:6px 0"></p></form>`).join('')}
  $$('.stf').forEach(f=>{const H=vals(f.dataset.id).slice(0,20).reverse(),lo=Math.min(...H.map(x=>x.a)),hi=Math.max(...H.map(x=>x.a)),i=f.querySelector('input');i.placeholder=String(bal(A.find(x=>x.id==f.dataset.id)));
@@ -1317,8 +1338,8 @@ function paint(){
  $$('#dlg [data-a=type]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==F.t));
  amt();dchips();
  const tr=F.t=='t',ks=F.t=='e'?['cash','bank','card']:['cash','bank'],chip=(a,on,act)=>`<button data-a="${act}" data-id="${h(a.id)}" aria-pressed="${on}">${h(a.n)}</button>`,al=accs().filter(a=>tr||ks.includes(a.k));
- if(F.t=='i'&&F.ac&&!al.some(a=>a.id==F.ac))F.ac='bank';if(tr&&(!F.to||F.to==F.ac))F.to=(accs().find(a=>a.id!=F.ac&&a.k=='card')||accs().find(a=>a.id!=F.ac))?.id;
- $('#pl').textContent=tr?'從哪裡':F.t=='i'?'放進哪裡':'用什麼付';{const bs=al.filter(a=>a.k=='bank'),g=!tr&&bs.length>1,on=bs.some(a=>a.id==F.ac);$('#pays').innerHTML=(g?al.filter(a=>a.k!='bank'||a==bs[0]):al).map(a=>g&&a.k=='bank'?`<button data-a="paybk" aria-pressed="${on}">存款</button>`:chip(a,a.id==F.ac,'pay')).join('');$('#pays2').hidden=!g||!on;$('#pays2').innerHTML=g?bs.map(a=>chip(a,a.id==F.ac,'pay')).join(''):'';if(on&&g)jset('mp-bk',F.ac)}
+ if(F.t=='i'&&F.ac&&!al.some(a=>a.id==F.ac))F.ac=al[0]?.id;if(tr&&(!F.to||F.to==F.ac))F.to=(accs().find(a=>a.id!=F.ac&&a.k=='card')||accs().find(a=>a.id!=F.ac))?.id;
+ $('#pl').textContent=tr?'從哪裡':F.t=='i'?'放進哪裡':'用什麼付';{const bs=al.filter(a=>a.k=='bank'),g=!tr&&bs.length>1,on=bs.some(a=>a.id==F.ac);$('#pays').innerHTML=(g?al.filter(a=>a.k!='bank'||a==bs[0]):!tr&&!bs.length?[...al.filter(a=>a.k=='cash'),{k:'none'},...al.filter(a=>a.k!='cash')]:al).map(a=>a.k=='none'?'<button data-a="paybk" aria-pressed="false">存款</button>':g&&a.k=='bank'?`<button data-a="paybk" aria-pressed="${on}">存款</button>`:chip(a,a.id==F.ac,'pay')).join('');$('#pays2').hidden=!g||!on;$('#pays2').innerHTML=g?bs.map(a=>chip(a,a.id==F.ac,'pay')).join(''):'';if(on&&g)jset('mp-bk',F.ac)}
  $('#tos').hidden=$('#tl2').hidden=!tr;$('#tos').innerHTML=tr?accs().filter(a=>a.id!=F.ac).map(a=>chip(a,a.id==F.to,'to')).join(''):'';$('#cats').hidden=tr;if(tr){$('#quick').hidden=true;return}
  const cs=allCats().filter(c=>c.t==F.t&&(!c.off||c.id==F.c));if(!cs.some(c=>c.id==F.c))F.c=cs[0].id;
  const uc={};S.forEach(e=>{if(e.t==F.t&&e.d>=shift(today(),-90))uc[e.c]=(uc[e.c]||0)+1});const DEF=['food','bus','daily','play','lip','cloth','home','med','power'],rk=c=>(uc[c.id]||0)*100+(DEF.indexOf(c.id)>=0?20-DEF.indexOf(c.id):c.mine?5:0);let sh=cs;if(cs.length>10&&!F.more){sh=[...cs].sort((a,b)=>rk(b)-rk(a)).slice(0,9);if(!sh.some(c=>c.id==F.c))sh[8]=cs.find(c=>c.id==F.c)}$('#mo')?.remove();$('#dlg').classList.toggle('mo',!!F.more);
@@ -1351,7 +1372,7 @@ function accDlg(a){Q=a?{...a}:{k:'bank',fresh:1};$('#an').placeholder='';paintA(
 function paintA(){$('#ak').innerHTML=Q.fresh?Object.keys(KIND).filter(k=>k!='stock'||!accs().some(a=>a.k=='stock')).map(k=>`<button type="button" data-a="akind" data-k="${k}" aria-pressed="${k==Q.k}">${KIND[k][0]}</button>`).join(''):'';$('#abl').textContent=Q.k=='card'?'現在欠多少卡費':Q.k=='stock'?'股票現在總共值多少':'現在有多少';$('#acw').hidden=$('#ahi').hidden=Q.k!='stock';$('#an').hidden=$('#anl').hidden=Q.k=='stock';if(Q.k=='stock'&&!$('#an').value)$('#an').value='股票總資產'}
 $('#fa').addEventListener('submit',e=>{e.preventDefault();const id=Q.id||'a'+Date.now().toString(36),n=$('#an').value.trim(),b=$('#ab').value.trim(),c=$('#ac').value.trim();if(!n)return;const o={n,k:Q.k,off:false};
  if(Q.k=='stock'){if(c)o.cost=num(c)-flow(id);else if(b&&Q.cost==null)o.cost=num(b)-flow(id)}else if(b)o.open=(debt(Q)?-num(b):num(b))-flow(id);
- $('#adlg').close();putCfg({accs:{[id]:o}});if(Q.k=='stock'&&b&&(!val(id)||num(b)!=bal({id,...o})))setVal(id,num(b));toast('帳戶存好了')});
+ $('#adlg').close();putCfg({accs:{[id]:o}});if($('#dlg').open&&Q.fresh){F.ac=id;paint()}if(Q.k=='stock'&&b&&(!val(id)||num(b)!=bal({id,...o})))setVal(id,num(b));toast('帳戶存好了')});
 $('#stk').addEventListener('submit',e=>{e.preventDefault();const f=e.target,i=f.querySelector('input');if(!i.value.trim())return toast('填一下今天的市值');const a=num(i.value);i.value='';i.blur();setVal(f.dataset.id,a);toast('股票更新好了')});
 /* ---------- 每月固定帳、寶箱 ---------- */
 // 買賣股票：記成一筆轉帳，投入、市值、存款一起動
@@ -1403,7 +1424,7 @@ hit(){if(B&&!B.done)strike()},
  zero(){const d=today();if(zero[d])put(zero[d],null,d.slice(0,7));else{eat=10;put('z'+d,{d,z:1});toast(cfg().name+'也吃飽了')}},
  type(b){F.t=b.dataset.t;paint()},close(){$('#dlg').close()},
  cat(b){F.c=b.dataset.id;if(F.more){F.more=0;return paint()}$$('#cats button').forEach(x=>x.setAttribute('aria-pressed',x==b))},
- paybk(){const bs=accs().filter(a=>a.k=='bank');if(!bs.some(a=>a.id==F.ac))F.ac=(bs.find(a=>a.id==jget('mp-bk',''))||bs[0]).id;paint()},
+ paybk(){const bs=accs().filter(a=>a.k=='bank');if(!bs.length)return A.newbank();if(!bs.some(a=>a.id==F.ac))F.ac=(bs.find(a=>a.id==jget('mp-bk',''))||bs[0]).id;paint()},
  pay(b){F.ac=b.dataset.id;paint()},to(b){F.to=b.dataset.id;paint()},
  move(){sheet();F.t='t';F.ac=accs().find(a=>a.k=='bank')?.id||'cash';paint()},newacc(){accDlg()},banks(){$('#gdlg').showModal();render();$('#gdlg').scrollTop=0},gclose(){$('#gdlg').close()},newbank(){accDlg();$('#ak').innerHTML='';$('#at').textContent='新增銀行';$('#an').placeholder='例如 郵局、台新'},acc(b){accDlg(accs().find(a=>a.id==b.dataset.id))},aclose(){$('#adlg').close()},akind(b){Q.k=b.dataset.k;paintA()},
  offacc(){const id=Q.id;$('#adlg').close();putCfg({accs:{[id]:{off:true}}});toast('帳戶收起來了',()=>putCfg({accs:{[id]:{off:false}}}))},
