@@ -177,7 +177,7 @@ body:not([data-v=day]) #day.pg,body:not([data-v=adv]) #adv,body:not([data-v=cal]
  <h3>動畫</h3><div class="chips" id="anx"><button data-a="anx" data-v="on">會動</button><button data-a="anx" data-v="off">不要動</button></div>
  <h3>每月預算</h3><div class="chips" id="bon"><button data-a="bon" data-v="0">不設，只記錄</button><button data-a="bon" data-v="1">開啟預算</button></div><form class="ln" id="fb"><input class="in" id="bud" inputmode="numeric" placeholder="例如 15000" aria-label="每月預算金額" autocomplete="off"><button class="btn c">存起來</button></form><p class="sub">預算跟打怪沒有關係，隨時可以開關。</p>
  <h3>怪獸大小</h3><p class="sub">看「一筆」花多少，不是累計。</p><form id="fm"><div class="ln"><label for="m1" style="flex:1">巨大怪，一筆滿</label><input class="in" id="m1" inputmode="numeric" autocomplete="off" style="width:120px"></div><div class="ln"><label for="m2" style="flex:1">大魔王，一筆滿</label><input class="in" id="m2" inputmode="numeric" autocomplete="off" style="width:120px"></div><button class="btn y">存起來</button></form>
- <h3>每月固定帳</h3><p class="sub">到了那天首頁會問你，按一下就記好，金額也可以當場改。</p><p id="recsum"></p><div id="recl"></div><button class="btn y" data-a="recnew">＋ 新增固定帳</button>
+ <h3>每月固定收支</h3><p class="sub">到了那天首頁會問你，按一下就記好，金額也可以當場改。</p><p id="recsum"></p><div id="recl"></div><button class="btn y" data-a="recnew">＋ 新增固定收支</button>
  <h3>我的分類</h3><div class="mine" id="mine"></div><button class="btn y" data-a="newcat">＋ 新增分類</button>
  <h3>備份</h3><div class="row"><button class="btn t" id="csv" data-a="csv" hidden>下載 CSV</button><button class="btn" data-a="copy">複製全部帳目</button></div><p class="sub" style="margin-top:10px" id="where"></p><h3>帳號</h3><p class="sub" id="ml"></p><div class="row" style="margin-top:6px"><button class="btn" data-a="oldbook">從舊記帳本搬過來</button><button class="btn" data-a="logout">登出</button></div></div></section>
 </main>
@@ -191,6 +191,7 @@ dialog::backdrop{background:#3b3535aa}@media(min-width:600px){dialog{margin:auto
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:4px;max-height:clamp(196px,36dvh,310px);overflow:auto;padding:3px}
 .cats button{display:grid;justify-items:center;gap:3px;padding:5px 0;font-size:15px;line-height:1.2;white-space:nowrap;border:3px solid transparent}.cats .l{font-size:14px}.cats img{width:36px;height:36px;object-fit:contain}
 .cats [aria-pressed=true]{background:var(--yellow);border-color:var(--ink)}
+#dlg.mo .keys,#dlg.mo .f,#dlg.mo .chips,#dlg.mo #pl,#dlg.mo #quick{display:none!important}#dlg.mo .cats{max-height:none}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:3px 2px 7px}.chips button{flex:none;border:2px solid var(--ink);background:var(--white);padding:3px 11px;font-size:16px}.chips [aria-pressed=true]{background:var(--teal)}
 .keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}.keys button{font-size:24px;padding:0;min-height:46px}
 .f{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:8px;margin:5px 0}.f .in{padding:6px 9px;font-size:17px;-webkit-appearance:none;appearance:none}
@@ -215,9 +216,9 @@ dialog::backdrop{background:#3b3535aa}@media(min-width:600px){dialog{margin:auto
  <div id="acw"><label class="sub" for="ac">當初花多少錢買的（成本）</label><input class="in" id="ac" inputmode="numeric" autocomplete="off"></div>
  <button class="btn c w" style="margin-top:12px">存起來</button><button type="button" class="btn w" id="aoff" data-a="offacc" style="margin-top:8px">收起這個帳戶</button></form><div id="ah2"></div></dialog>
 <dialog id="rdlg" aria-label="固定帳"><form id="fr"><div class="bt"><h2 id="rt"></h2><button type="button" class="btn" data-a="rclose" aria-label="關閉">✕</button></div>
- <label class="sub" for="rc2">分類</label><select class="in" id="rc2"></select><label class="sub" for="rnm">名字（可以不填）</label><input class="in" id="rnm" maxlength="10" placeholder="例如 手機費" autocomplete="off">
+ <div class="three" style="grid-template-columns:1fr 1fr;margin:8px 0 4px"><button type="button" class="btn" data-a="rty" data-t="e">支出</button><button type="button" class="btn" data-a="rty" data-t="i">收入</button></div><label class="sub" for="rc2">分類</label><select class="in" id="rc2"></select><label class="sub" for="rnm">名字（可以不填）</label><input class="in" id="rnm" maxlength="10" placeholder="例如 手機費" autocomplete="off">
  <div class="ln"><div style="flex:1"><label class="sub" for="ra">金額</label><input class="in" id="ra" inputmode="numeric" required autocomplete="off"></div><div style="flex:1"><label class="sub" for="rd">每月幾號</label><input class="in" id="rd" inputmode="numeric" required placeholder="1 到 31" autocomplete="off"></div></div>
- <label class="sub" for="rp">用什麼付</label><select class="in" id="rp"></select><button class="btn c w" style="margin-top:12px">存起來</button><button type="button" class="btn w" id="roff" data-a="recoff" style="margin-top:8px;color:#A83F30">刪掉這個固定帳</button></form></dialog>
+ <label class="sub" for="rp" id="rpl">用什麼付</label><select class="in" id="rp"></select><button class="btn c w" style="margin-top:12px">存起來</button><button type="button" class="btn w" id="roff" data-a="recoff" style="margin-top:8px;color:#A83F30">刪掉這個</button></form></dialog>
 <dialog id="pdlg" aria-label="選蛋"><form id="fp"><div class="bt"><h2 id="pt">選一顆蛋</h2><button type="button" class="btn" data-a="pclose" aria-label="關閉">✕</button></div>
  <div id="pg"></div><div class="stg" id="eggs" style="margin:10px 0;grid-template-columns:repeat(4,minmax(0,1fr))"></div><p class="sub">挑一顆順眼的。會孵出什麼，誰都不知道。</p><label class="sub" for="pn">幫牠取名字</label><input class="in" id="pn" maxlength="6" autocomplete="off">
  <p class="sub" style="margin-top:8px">外殼</p><div class="shs" id="shp"></div><button class="btn c w big">就是牠了</button><button type="button" id="pold" class="btn w" style="margin-top:8px" data-a="oldbook">我有舊記帳本，搬過來</button></form></dialog>
@@ -370,7 +371,7 @@ pan:['平底鍋','w','.KKKKK./K.....K/K.....K/K.....K/.KKKKK./...K.../...K.../..
 leek:['大蔥','w','K..K..K/KK.K.KK/.KKKKK./..KKK../..K.K../..K.K../..K.K../..K.K../..K.K../..KKK..'],pencil:['大鉛筆','w','...K.../..KKK../..K.K../.K...K./.K...K./.K...K./.K...K./.K...K./.KKKKK./.KKKKK.'],hammer:['大鐵鎚','w','KKKKKKK/KKKKKKK/KKKKKKK/...K.../...K.../...K.../...K.../...K.../...K.../..KKK..'],
 fish:['鹹魚','w','..KKK../.K...K./.KK..K./.K...K./.K.K.K./.K...K./..K.K../...K.../..KKK../.K.K.K.'],laser:['雷射劍','w','..KKK../..K.K../..K.K../..K.K../..K.K../..K.K../..KKK../.KKKKK./..KKK../..KKK..'],
 win:['窗戶','r','KKKKKKKKK/K...K...K/K...K...K/K...K...K/KKKKKKKKK/K...K...K/K...K...K/KKKKKKKKK'],clock:['時鐘','r','..KKKKK../.K.....K./K...K...K/K...K...K/K...KKK.K/K.......K/.K.....K./..KKKKK..'],frame:['愛心畫框','r','KKKKKKKKK/K.......K/K.KK.KK.K/K.KKKKK.K/K..KKK..K/K...K...K/K.......K/KKKKKKKKK'],
-moon:['月亮','r','...KKK.../..KK...../.KK....K./.KK...KKK/.KK....K./..KK...../...KKK...'],ball:['氣球','r','..KKKK.../.K.KK.K../.K....K../.K....K../..KKKK.../...KK..../....K..../...K...../....K....'],lamp:['燈籠','r','...K.../..KKK../.K.K.K./K..K..K/K..K..K/.K.K.K./..KKK../...K.../..KKK..']};
+moon:['月亮','r','...KKK.../..KK...../.KK....K./.KK...KKK/.KK....K./..KK...../...KKK...'],ball:['氣球','r','..KKKK.../.K.KK.K../.K....K../.K....K../..KKKK.../...KK..../....K..../...K...../....K....'],lamp:['燈籠','r','...K.../..KKK../.K.K.K./K..K..K/K..K..K/.K.K.K./..KKK../...K.../..KKK..'],chime:['風鈴','r','...K.../...K.../..KKK../.KoooK./KoooooK/KKKKKKK/...K.../.KKKKK./.KoooK./.KKKKK./...K...'],rbow:['彩虹','r','...KKKKKKK.../..K.......K../.K..KKKKK..K./K..K.....K..K/K.K..KKK..K.K/K.K.K...K.K.K/K.K.K...K.K.K']};
 const SLOT={h:'帽子',w:'武器',r:'擺飾'};
 for(const k in LOOT){SP['l_'+k]=LOOT[k][2].replace(/o/g,'.').split('/');if(LOOT[k][1]=='w'){const r=SP['l_'+k],H=r.length;SP['lr_'+k]=Array.from({length:7},(_,j)=>Array.from({length:H},(_,i)=>r[H-1-i][j]).join(''))}}
 // 換帽子：蛋、幼年、長大後都能戴，長大後會換掉原本的帽子
@@ -1215,7 +1216,7 @@ function render(){
  find();
  /* 固定帳、寶箱 */
  {const al=wait?[]:dues(),du=al.slice(0,1),key=al.map(r=>r.id+r.a+r.n).join(),m=t.slice(0,7);if($('#due').dataset.k!=key){$('#due').dataset.k=key;$('#due').innerHTML=du.map(r=>`<form class="box" data-id="${h(r.id)}"><span class="nm">${h(r.n)}<small>${r.day} 號${al.length>1?`・還有 ${al.length-1} 筆`:''}</small></span><input class="in" inputmode="numeric" autocomplete="off" aria-label="${h(r.n)}的金額" value="${r.a}"><button class="btn c">記好</button><button type="button" class="btn" data-a="recskip" data-id="${h(r.id)}">跳過</button></form>`).join('')}
- const R2=recs();$('#recsum').textContent=R2.length?`每個月固定 ${$$$(R2.reduce((s,r)=>s+r.a,0))}`:'';$('#recl').innerHTML=R2.map(r=>`<button class="ent" data-a="recedit" data-id="${h(r.id)}"><img src="${ic(catOf({c:r.c}).i)}" alt=""><span><b>${h(r.n)}</b><span class="sub">每月 ${r.day} 號・${recDone(r,m)?'這個月記好了':r.sk==m?'這個月跳過':dueOf(r,m)<=t?'等你按記好':'還沒到'}</span></span><i>${$$$(r.a)}</i></button>`).join('')||'<p class="emp">房租、電話費、訂閱，設定一次就好</p>';}
+ const R2=recs();{const q=t=>R2.filter(r=>(r.t||'e')==t).reduce((s,r)=>s+r.a,0),o=q('e'),i=q('i');$('#recsum').textContent=[i&&`每個月固定收入 ${$$$(i)}`,o&&`固定支出 ${$$$(o)}`,i&&o&&`剩 ${$$$(i-o)} 可以用`].filter(Boolean).join('，')};$('#recl').innerHTML=R2.map(r=>`<button class="ent" data-a="recedit" data-id="${h(r.id)}"><img src="${ic(catOf({c:r.c}).i)}" alt=""><span><b>${h(r.n)}</b><span class="sub">每月 ${r.day} 號・${recDone(r,m)?'這個月記好了':r.sk==m?'這個月跳過':dueOf(r,m)<=t?'等你按記好':'還沒到'}</span></span><i class="${r.t=='i'?'inc':''}">${r.t=='i'?'+':''}${$$$(r.a)}</i></button>`).join('')||'<p class="emp">薪水、房租、電話費，設定一次就好</p>';}
  /* 月底大魔王 */
  {const x=mbOf(),W=C.mb||{},go=x.open&&!x.won;$('#mbgo').hidden=wait||!go;$('#mbgo').textContent=`決戰${x.mo[0]}！`;$('#g1').src=ic('chart');$('#g2').src=ic('paw');$('#g3').src=ic('sword');
  $('#mbt').textContent=`${x.q}月大魔王`;$('#mbn').textContent=x.won?`打倒${x.mo[0]}了！`:x.mo[0];$('#mbh').innerHTML=x.won?'<span>下個月會有新的大魔王</span>':`<span>剩 ${x.hp} / ${x.mx} 格血</span><span>${x.mx>MBH?`一起記 ${x.both} 天`:`記帳 ${x.hits} 天`}</span>`;$('#mbp').textContent=x.mx>MBH?`和${mate()}一起打：你記了 ${x.hits} 天，${mate()}記了 ${x.h2} 天。兩個人同一天都有記，那天傷害加倍。誰先打倒，獎盃都一起拿。`:'';
@@ -1274,7 +1275,7 @@ function paint(){
  $('#pl').textContent=tr?'從哪裡':F.t=='i'?'放進哪裡':'用什麼付';$('#pays').innerHTML=al.map(a=>chip(a,a.id==F.ac,'pay')).join('');
  $('#tos').hidden=$('#tl2').hidden=!tr;$('#tos').innerHTML=tr?accs().filter(a=>a.id!=F.ac).map(a=>chip(a,a.id==F.to,'to')).join(''):'';$('#cats').hidden=tr;if(tr){$('#quick').hidden=true;return}
  const cs=allCats().filter(c=>c.t==F.t&&(!c.off||c.id==F.c));if(!cs.some(c=>c.id==F.c))F.c=cs[0].id;
- const uc={};S.forEach(e=>{if(e.t==F.t&&e.d>=shift(today(),-90))uc[e.c]=(uc[e.c]||0)+1});const DEF=['food','bus','daily','play','lip','cloth','home','med','power'],rk=c=>(uc[c.id]||0)*100+(DEF.indexOf(c.id)>=0?20-DEF.indexOf(c.id):c.mine?5:0);let sh=cs;if(cs.length>10&&!F.more){sh=[...cs].sort((a,b)=>rk(b)-rk(a)).slice(0,9);if(!sh.some(c=>c.id==F.c))sh[8]=cs.find(c=>c.id==F.c)}$('#mo')?.remove();
+ const uc={};S.forEach(e=>{if(e.t==F.t&&e.d>=shift(today(),-90))uc[e.c]=(uc[e.c]||0)+1});const DEF=['food','bus','daily','play','lip','cloth','home','med','power'],rk=c=>(uc[c.id]||0)*100+(DEF.indexOf(c.id)>=0?20-DEF.indexOf(c.id):c.mine?5:0);let sh=cs;if(cs.length>10&&!F.more){sh=[...cs].sort((a,b)=>rk(b)-rk(a)).slice(0,9);if(!sh.some(c=>c.id==F.c))sh[8]=cs.find(c=>c.id==F.c)}$('#mo')?.remove();$('#dlg').classList.toggle('mo',!!F.more);
  $('#cats').innerHTML=sh.map(c=>`<button data-a="cat" data-id="${h(c.id)}" aria-pressed="${c.id==F.c}"${c.n.length>3?' class="l"':""}><img src="${ic(c.i)}" alt="">${h(c.n)}</button>`).join('')+(cs.length>10?`<button data-a="more"><img src="${ic('more')}" alt="">${F.more?'收起':'更多'}</button>`:'');
  const cnt={};if(!F.id)S.slice(0,300).forEach(e=>{if(e.t==F.t&&e.n&&!e.ig){const k=JSON.stringify([e.c,e.n,e.a,e.ac||'']);cnt[k]=(cnt[k]||0)+1}});
  const q=Object.entries(cnt).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,5);
@@ -1307,9 +1308,11 @@ $('#fa').addEventListener('submit',e=>{e.preventDefault();const id=Q.id||'a'+Dat
  $('#adlg').close();putCfg({accs:{[id]:o}});if(Q.k=='stock'&&b&&(!val(id)||num(b)!=bal({id,...o})))setVal(id,num(b));toast('帳戶存好了')});
 $('#stk').addEventListener('submit',e=>{e.preventDefault();const f=e.target,i=f.querySelector('input');if(!i.value.trim())return toast('填一下今天的市值');const a=num(i.value);i.value='';i.blur();setVal(f.dataset.id,a);toast('股票更新好了')});
 /* ---------- 每月固定帳、寶箱 ---------- */
-let RQ={};function recDlg(r){RQ=r||{};$('#rt').textContent=r?'改固定帳':'新增固定帳';$("#rnm").value=r?.n||'';$('#ra').value=r?.a||'';$('#rd').value=r?.day||'';const op=(l,s)=>l.map(x=>`<option value="${h(x.id)}"${x.id==s?' selected':''}>${h(x.n)}</option>`).join('');$('#rc2').innerHTML=op(allCats().filter(c=>c.t=='e'&&(!c.off||c.id==r?.c)),r?.c||'home');$('#rp').innerHTML=op(accs().filter(a=>a.k!='stock'),r?.ac||'bank');$('#roff').hidden=!r;$('#rdlg').showModal()}
-$('#fr').addEventListener('submit',e=>{e.preventDefault();const a=num($('#ra').value),day=num($('#rd').value),c=$('#rc2').value;if(a<=0)return toast('填一下金額');if(day<1||day>31)return toast('日期填 1 到 31');$('#rdlg').close();putCfg({rec:{[RQ.id||Date.now().toString(36)]:{n:$("#rnm").value.trim()||catOf({c}).n,a,day,c,ac:$('#rp').value,off:false}}});toast('設好了，到那天會在首頁問你')});
-$('#due').addEventListener('submit',e=>{e.preventDefault();const r=recs().find(r=>r.id==e.target.dataset.id),a=num(e.target.querySelector('input').value),m=today().slice(0,7);if(!r)return;if(a<=0)return toast('填一下金額');const id=`r${r.id}-${m}`,v={d:dueOf(r,m),t:'e',a,n:r.n==catOf(r).n?'':r.n,at:Date.now(),c:r.c,p:'',ac:r.ac};eat=12;put(id,v);fight({...v,id})});
+let RQ={};function recDlg(r){RQ=r?{...r}:{};RQ.t=RQ.t||'e';$('#rt').textContent=r?'改固定收支':'新增固定收支';$("#rnm").value=r?.n||'';$('#ra').value=r?.a||'';$('#rd').value=r?.day||'';$('#roff').hidden=!r;paintR();$('#rdlg').showModal()}
+function paintR(){const i=RQ.t=='i',op=(l,s)=>l.map(x=>`<option value="${h(x.id)}"${x.id==s?' selected':''}>${h(x.n)}</option>`).join('');$$('#rdlg [data-a=rty]').forEach(b=>{const on=b.dataset.t==RQ.t;b.setAttribute('aria-pressed',on);b.style.background=on?i?'var(--teal)':'var(--coral)':''});
+ $('#rc2').innerHTML=op(allCats().filter(c=>c.t==RQ.t&&(!c.off||c.id==RQ.c)),RQ.c||(i?'in-pay':'home'));$('#rp').innerHTML=op(accs().filter(a=>i?a.k=='cash'||a.k=='bank':a.k!='stock'),RQ.ac||'bank');$('#rpl').textContent=i?'放進哪裡':'用什麼付';$('#rnm').placeholder=i?'例如 薪水':'例如 手機費'}
+$('#fr').addEventListener('submit',e=>{e.preventDefault();const a=num($('#ra').value),day=num($('#rd').value),c=$('#rc2').value;if(a<=0)return toast('填一下金額');if(day<1||day>31)return toast('日期填 1 到 31');$('#rdlg').close();putCfg({rec:{[RQ.id||Date.now().toString(36)]:{n:$("#rnm").value.trim()||catOf({c}).n,a,day,c,t:RQ.t,ac:$('#rp').value,off:false}}});toast('設好了，到那天會在首頁問你')});
+$('#due').addEventListener('submit',e=>{e.preventDefault();const r=recs().find(r=>r.id==e.target.dataset.id),a=num(e.target.querySelector('input').value),m=today().slice(0,7);if(!r)return;if(a<=0)return toast('填一下金額');const id=`r${r.id}-${m}`,v={d:dueOf(r,m),t:r.t||'e',a,n:r.n==catOf(r).n?'':r.n,at:Date.now(),c:r.c,p:'',ac:r.ac};eat=12;put(id,v);fight({...v,id})});
 /* ---------- 選蛋、畢業 ---------- */
 let K={},asked=0;function ask(){if(asked||cfg().pet||$('dialog[open]'))return;asked=1;pickDlg()}
 const paintP=()=>{$('#eggs').innerHTML=Object.keys(EGG).map(k=>`<button type="button" data-a="egg" data-e="${k}" aria-pressed="${k==K.egg}"><img src="${spu('EG_'+k)}" alt="">${EGG[k]}</button>`).join('');$('#shp').innerHTML=shells(K.shell)};
@@ -1337,7 +1340,7 @@ const A={...LATE,
  bon(b){putCfg({bon:b.dataset.v=='1'});toast(b.dataset.v=='1'?'開啟預算了':'關掉預算了，只記錄花多少')},
  inCat(b){inC=inC==b.dataset.id?'':b.dataset.id;const y=scrollY;render();scrollTo(0,y)},gom(b){ym=b.dataset.m;pk=0;inC='';render()},
  pat(b,e){tapScr(e)},kb(b){kbtn(+b.dataset.n)},
- recnew(){recDlg()},recedit(b){recDlg(recs().find(r=>r.id==b.dataset.id))},rclose(){$('#rdlg').close()},recoff(){const id=RQ.id;$('#rdlg').close();putCfg({rec:{[id]:{off:true}}});toast('刪掉了，以前記的帳還在',()=>putCfg({rec:{[id]:{off:false}}}))},
+ recnew(){recDlg()},rty(b){if(RQ.t!=b.dataset.t){RQ.t=b.dataset.t;RQ.c=RQ.ac='';paintR()}},recedit(b){recDlg(recs().find(r=>r.id==b.dataset.id))},rclose(){$('#rdlg').close()},recoff(){const id=RQ.id;$('#rdlg').close();putCfg({rec:{[id]:{off:true}}});toast('刪掉了，以前記的帳還在',()=>putCfg({rec:{[id]:{off:false}}}))},
  recskip(b){const id=b.dataset.id;putCfg({rec:{[id]:{sk:today().slice(0,7)}}});toast('這個月跳過',()=>putCfg({rec:{[id]:{sk:''}}}))},
 hit(){if(B&&!B.done)strike()},
  btnA(b){if(B&&!B.done)strike();else if(koing()){B.k0=1;say()}else if(B?.lost)fightMB();else if(B?.loot&&!B.worn){B.worn=1;putCfg({wear:{[LOOT[B.loot][1]]:{v:B.loot}}});toast('穿戴好了，去看看牠');say()}else{const x=B;B=null;sheet(null,day)}},
@@ -1347,7 +1350,7 @@ hit(){if(B&&!B.done)strike()},
  wear(b){const k=b.dataset.k,s=LOOT[k][1];putCfg({wear:{[s]:{v:wear(s)==k?'':k}}})},
  zero(){const d=today();if(zero[d])put(zero[d],null,d.slice(0,7));else{eat=10;put('z'+d,{d,z:1});toast(cfg().name+'也吃飽了')}},
  type(b){F.t=b.dataset.t;paint()},close(){$('#dlg').close()},
- cat(b){F.c=b.dataset.id;$$('#cats button').forEach(x=>x.setAttribute('aria-pressed',x==b))},
+ cat(b){F.c=b.dataset.id;if(F.more){F.more=0;return paint()}$$('#cats button').forEach(x=>x.setAttribute('aria-pressed',x==b))},
  pay(b){F.ac=b.dataset.id;paint()},to(b){F.to=b.dataset.id;paint()},
  move(){sheet();F.t='t';F.ac=accs().find(a=>a.k=='bank')?.id||'cash';paint()},newacc(){accDlg()},acc(b){accDlg(accs().find(a=>a.id==b.dataset.id))},aclose(){$('#adlg').close()},akind(b){Q.k=b.dataset.k;paintA()},
  offacc(){const id=Q.id;$('#adlg').close();putCfg({accs:{[id]:{off:true}}});toast('帳戶收起來了',()=>putCfg({accs:{[id]:{off:false}}}))},
