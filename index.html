@@ -545,6 +545,7 @@ cloud:['雲朵','r','....KKKK...../...K....KKK../.KK........K./K...........K/K..
 lucky:['招財貓','r','K.....K..KKK./KK...KK.K.K.K/K.KKK.K.K.K.K/K.....K.K...K/K.K.K.K..K.K./K..K..K..K.K./.K...K...K.K./KKKKKKKKKK.K./K...K......K./K..K.K....K../K..KKK...K.../KKKKKKKKKK...']});
 const SLOT={h:'帽子',w:'武器',r:'擺飾'};
 for(const k in LOOT){SP['l_'+k]=LOOT[k][2].replace(/o/g,'.').split('/');if(LOOT[k][1]=='w'){const r=SP['l_'+k],H=r.length;SP['lr_'+k]=Array.from({length:7},(_,j)=>Array.from({length:H},(_,i)=>r[H-1-i][j]).join(''))}}
+for(const[n,a]of[['sw1','..K../.KKK./.K.K./.K.K./.K.K./KKKKK/..K../..K..'],['sw2','...K.../..KKK../..K.K../..K.K../..K.K../..K.K../..K.K../KKKKKKK/...K.../...K.../..KKK..']]){const R=a.split('/'),H=R.length;SP['l_'+n]=R;SP['lr_'+n]=Array.from({length:R[0].length},(_,j)=>Array.from({length:H},(_,i)=>R[H-1-i][j]).join(''))}
 // 換帽子：蛋、幼年、長大後都能戴，長大後會換掉原本的帽子
 // 節日限定的打扮
 const FH={prop:'KKKK.KKKK/....K..../..KKKKK../.KoKoKoK./KoKoKoKoK/KKKKKKKKK',cap:'....K..../..KKKKK../.KKKKKKK./KKKKKKKKK/KoooooooK/KKKKKKKKK',zong:'....K..../...KoK.../..KoooK../.KKKKKKK./.KoooooK./KKKKKKKKK',pom:'....KK.../....K..../..KKKKK../.KoooooK./KooKoKooK/KoooooooK',helm:'....KKK..../..KKoKoKK../.KooKoKooK./KoooKoKoooK/KKKKKKKKKKK',grad:'....K..../..KKKKK../KKKKKKKKK/..KKKKK.K/..KoooK.K',top:'..KKKKK../..KKKKK../..KoooK../..KKKKK../KKKKKKKKK'};
@@ -1081,6 +1082,7 @@ const SND={tap:[[1480,22]],num:[[1760,20]],ok:[[1319,45],[1760,70]],no:[[330,80]
  grad:[[784,110],[784,55],[784,55],[1047,220],[988,110],[1047,110],[1175,220],[1047,110],[1319,360]],coin:[[1976,45],[2637,150]],
  ring:[[2637,50],[0,14],[2637,150],[180,20],[130,26],[0,16],[1976,40],[2637,110]],drw:[[2637,40],[0,10],[170,24],[130,24],[110,30]],shut:[[130,24],[170,24],[90,40]],bil:[[620,26,980],[0,10],[740,22]],cn:[[2349,22],[2960,46]],turn:[[700,16],[0,50],[520,16],[0,70],[920,24]],prn:Array(14).fill([[1180,12],[0,24],[990,12],[0,22]]).flat(),
  v_dot:[[1760,45,2489],[0,25],[1760,45,2489],[0,25],[2093,60,2794]],v_stripe:[[784,70,1175],[1175,170,698]],v_star:[[1319,35,1760],[0,60],[1319,35,1760],[0,60],[1568,50,2093]],v_bolt:[[196,90,262],[262,220,110]],v_peng:[[587,70,440],[0,30],[587,70,440]],v_boo:[[523,170,784],[784,240,392]],v_frog:[[147,45],[175,45],[147,45],[0,60],[147,45],[175,60]],v_capy:[[294,130,262],[0,30],[262,180,220]],
+ swg:[[900,50,420],[500,90,180]],roar:[[110,90,175],[175,240,92],[0,30],[123,60,160],[147,260,78]],
  pig:[[330,40,262],[0,20],[330,40,262],[0,40],[1976,35],[2637,45],[0,20],[1976,35],[2637,90]],leaf:[[1400,18],[0,22],[1100,18],[0,22],[1300,18],[0,22],[900,18],[0,30],[1568,40],[2093,80]],
  stk:[[190,14],[0,10],[150,12]],mot:[[98,26],[110,26]],dwn:[[880,420,294]],grb:[[392,22],[0,18],[294,30]],upp:[[330,60,440],[0,20],[440,60,587],[0,20],[587,90,880]]};
 let AC=null,sv=(()=>{try{return localStorage.getItem('mp-sd')??'1'}catch(e){return'1'}})(),sEnd=0,sN=[];
@@ -1297,12 +1299,13 @@ function drawKO(L,m,mw){const big=mw>21,H=SP[m].length,q=still?9:koT(),pre=koPre
 function drawLost(L,k){const q=still?9:(performance.now()-B.l0)/1000,big=0,[dx,an,up,sq]=fall(q,-1,0),H=SP[k].length,cx=Math.max(H/2+1,10+dx*.4),top=tilt(L,k,cx,an,up,sq);puff(L,cx,H,q-.5);if(q>1)dizzy(L,cx,Math.max(13,top-3));
  const u=Math.min(1,q/.6),sx=20+u*9,sy=39-Math.sin(u*Math.PI)*12,g=u*Math.PI*2.03;L.line(sx-Math.cos(g)*5,sy-Math.sin(g)*5,sx+Math.cos(g)*5,sy+Math.sin(g)*5);L.line(sx-Math.cos(g)*2-Math.sin(g)*2,sy-Math.sin(g)*2+Math.cos(g)*2,sx-Math.cos(g)*2+Math.sin(g)*2,sy-Math.sin(g)*2-Math.cos(g)*2)}
 let kl=0;const koLoop=ms=>{clearInterval(kl);if(still)return;const e=performance.now()+ms;let lt=0;const id=kl=setInterval(()=>go(),40),go=()=>{if(id!=kl)return false;if(!B||performance.now()>e){clearInterval(id);return false}if(performance.now()-lt>28){lt=performance.now();drawAdv()}return true},f=()=>{if(go())requestAnimationFrame(f)};requestAnimationFrame(f)};
-function drawAdv(){const p=petState(),k=look(p),L=L3,fr=still?0:T%2,w=wear('w');L.clear();const bt=B&&B.mo,t=bt?still?0:bT():0;
+function drawAdv(){const p=petState(),k=look(p),L=L3,fr=still?0:T%2,w=wear('w'),at3=performance.now()-dT.t,idle=!B||B.done&&!B.lost&&!koing(),pt=idle&&dT.k=='pet'&&at3<HOP,sw=idle&&dT.k=='sw'&&at3<SWG;L.clear();const bt=B&&B.mo,t=bt?still?0:bT():0;
  if(bt)scene(L,B.mo[2],t);else{const c=B?0:T>>2;for(const[a,b]of[[12,14],[24,17],[46,13]]){const x=((a-c)%60+60)%60-2;L.line(x,b,x+6,b,.45);L.line(x+2,b-1,x+4,b-1,.45)}}
- const hit=B&&B.st>0,ow=B&&B.ow>0,x=B?(hit?8:ow?-2:1+(B.done?0:B.px||0)):8,jq=B&&B.jt&&!B.done?(performance.now()-B.jt)/360:1,y=41-SP[k].length-(B?(hit?1:0):fr)-(jq<1?Math.round(Math.sin(jq*Math.PI)*(B.jy>0?9:-3)):0);
+ const hit=B&&B.st>0,ow=B&&B.ow>0,x=B?(hit?8:ow?-2:1+(B.done?0:B.px||0)):8,jq=B&&B.jt&&!B.done?(performance.now()-B.jt)/360:1,y=41-SP[k].length-(B?(hit?1:0):fr)-(pt?hopY(at3)>>1:0)-(jq<1?Math.round(Math.sin(jq*Math.PI)*(B.jy>0?9:-3)):0);
  const dead=B&&B.lost;if(dead){drawLost(L,k)}else L.sp(k,x,y,{mask:bt?1:0});const sx=x+wd(k)-(p.s?0:1),sy=33;
- if(dead);else if(w){if(hit)L.sp('lr_'+w,sx-1,sy-4);else L.sp('l_'+w,sx-1,sy-8-(ow?2:0))}
- else if(hit){L.line(sx,sy,sx+13,sy-1);L.line(sx,sy+1,sx+13,sy);L.line(sx+3,sy-3,sx+3,sy+4)}else{L.line(sx,sy-1,sx+8,sy-11);L.line(sx+1,sy,sx+9,sy-10);L.line(sx-1,sy-4,sx+5,sy+1)}
+ if(!dead){const q=w||(p.s<2?'sw1':'sw2'),H=SP['l_'+q].length;if(hit||sw)L.sp('lr_'+q,sx-1+(sw&&!hit?Math.round(Math.sin(at3/SWG*Math.PI)*4):0),sy-(q=='sw1'?2:4));else L.sp('l_'+q,sx+(p.s?-1:1),(p.s?35:39)-H-(ow?2:0)-(pt?hopY(at3)>>1:0))}
+ if(sw)for(const[a,b,c,d]of[[-3,-7,2,-5],[2,-5,5,-1],[5,2,2,6]]){const u=Math.round(at3/SWG*6);L.line(sx+14+u+a,sy+b,sx+14+u+c,sy+d,.8)}
+ if(pt)L.sp('heart',x-7,Math.max(20,y+4-(at3/300|0)));
  if(B){const m=B.m,mw=wd(m),up=B.done?0:still?0:(T+1)%2;
   const[ax,ay]=bt&&!still&&!hit&&!B.done?moMove(B.mo[1],t,B.lv):[0,bt||hit?0:-up],inn=bt&&!still?Math.max(0,1-t*2.5)*30:0,bob=B.n2>0&&!still?(B.n2%4<2?-2:0):0;
   const mx=Math.round(57-mw+(hit?2:ow?-5:0)+ax+inn)-(B.lv?0:3),my=Math.round(41-SP[m].length+Math.min(0,ay)+bob)-(dead&&!still?Math.abs(Math.sin(t*5))*3|0:0);
@@ -1354,6 +1357,11 @@ function drawRanch(q){const now=performance.now();if(!R.a)return;const{L,W,H}=R,
  L.show()}
 // 摸一下：跳三下、冒愛心、叫一聲。反應照真的時間畫，不等平常那個慢慢的節奏
 const HOP=1300,hopY=t=>still?3:Math.round(Math.abs(Math.sin(t/HOP*Math.PI*3))*6),CRY={dot:'啾啾！',stripe:'喵～',star:'蹦蹦！',bolt:'吼！',peng:'呱！',boo:'嗚～',frog:'呱呱！',capy:'嗯～'};
+const SWG=420;let dT={k:'',t:-9e9},mT={k:'',t:-9e9},mW=0;
+// 打怪頁沒有怪的時候：點寵物牠會跳，點旁邊會揮一下武器
+function hiAdv(e){if(!e.clientX&&!e.clientY)dT.k='pet';else{const c=$('#l3').getBoundingClientRect(),p=petState();dT.k=(e.clientX-c.left)/c.width*57<8+wd(look(p))?'pet':'sw'}dT.t=performance.now();dT.k=='pet'?cry(look(petState())):snd('swg');quick1(drawAdv,dT.k=='pet'?HOP:SWG)}
+// 大魔王：點牠會吼你，點寵物會幫你打氣
+const TAUNT=['就這樣？','有本事就天天記帳！','我等你來決戰！','你今天記帳了嗎？'];function hiMB(e){const c=$('#l6').getBoundingClientRect(),x=mbOf(),q=(e.clientX-c.left)/c.width*57<57-Math.max(26,wd('m_mb'+x.q))&&(e.clientX-c.left)/c.width<.45;mT={k:q?'pet':'boss',t:performance.now()};if(q){cry(look(petState()));$('#mbn').textContent=`${cfg().name}：${x.won?'我們贏了！':'一起打倒牠！'}`}else if(x.won){snd('win');$('#mbn').textContent='獎盃亮晶晶！'}else{snd('roar');$('#mbn').textContent=`吼！${TAUNT[Math.random()*TAUNT.length|0]}`}quick1(drawMB,HOP);clearTimeout(mW);mW=setTimeout(()=>{const y=mbOf();$('#mbn').textContent=y.won?`打倒${y.mo[0]}了！`:y.mo[0]},2600)}
 let fT=0;function quick1(draw,ms){clearInterval(fT);draw(1);const t0=performance.now();if(still){fT=setTimeout(()=>draw(1),ms+60);return}fT=setInterval(()=>{draw(1);if(performance.now()-t0>ms)clearInterval(fT)},60)}
 const spIn=k=>Object.keys(SPE).find(q=>new RegExp(`^(n|c|big)_${q}(?![a-z0-9])`).test(k)),cry=k=>{const q=spIn(k);snd(SND['v_'+q]?'v_'+q:'pat');return CRY[q]||'咿！'};
 function hiRanch(e){if(!R.a?.length)return;const c=$('#l5').getBoundingClientRect(),x=(e.clientX-c.left)/c.width*R.W,y=(e.clientY-c.top)/c.height*R.H;let b,m=1e9;for(const o of R.a){const d=Math.hypot(o.x+wd(o.k)/2-x,o.y-SP[o.k].length/2-y);if(d<m){m=d;b=o}}
@@ -1395,9 +1403,9 @@ const MBH=80,PHS=['drift','swap','two','lag','rush','hide','fog','jaw','roll','s
 function mbOf(){const t=today(),dd=+t.slice(8),lm=shiftM(t.slice(0,7),-1),has=[...logged()],n=m=>has.filter(d=>d.startsWith(m)).length,w={...(PT?.mb||{}),...(cfg().mb||{})};let m=t.slice(0,7),open=0;
  if(dd<=3&&!w[lm]&&n(lm)){m=lm;open=1}const[y,q]=m.split('-').map(Number),z=new Date(y,q,0).getDate();if(m==t.slice(0,7))open=dd>=z-2;const hits=n(m),pd=PL&&PT?PT.days?.[m]||{}:{},both=has.filter(d=>d.startsWith(m)&&pd['d'+d.slice(8)]).length,h2=Object.keys(pd).length,mx=PL&&PT?MBH+60:MBH;return{m,q,z,open,hits,both,h2,mx,hp:Math.max(0,mx-(hits+h2)*2),won:w[m],mo:MB[q],left:z-2-dd}}
 function fightMB(){hy=0;const x=mbOf(),p=petState();B={e:{t:'mb',a:0},mb:x,m:'m_mb'+x.q,lv:2,mo:x.mo,g:x.mo[3],ar:x.mo[3]=='armor'?1:0,n2:0,st:0,ow:0,cb:0,fade:0,done:0,t0:performance.now(),s:p.a,egg:p.tp,sp:64*(p.tp=='star'&&p.s?.85:1),max:x.mx,hp:Math.max(12,x.hp-mbl*4),hv:5,ph:0};B.h0=B.hp;{const o=PHS.filter(g=>g!=B.g),i=x.q*5%o.length;B.gs=[B.g,o[i],o[(i+4)%o.length]]}snd('see2',1);aim();document.body.dataset.v='adv';render();scrollTo(0,0);drawAdv();play()}
-function drawMB(){const L=L6,x=mbOf(),p=petState(),k=look(p),t=still?0:performance.now()/1000,fr=still?0:T%2,m='m_mb'+x.q;L.clear();scene(L,x.mo[2],t);
- L.sp(k,1,41-SP[k].length-(p.s?fr:0),{mask:1});
- if(x.won){L.sp('cup',38,32-fr,{mask:1});for(const[a,b]of[[32,20],[52,18],[43,24]]){const z=fr?1:2;L.line(a-z,b,a+z,b);L.line(a,b-z,a,b+z)}}else{L.sp(m,57-wd(m),41-SP[m].length-(fr?1:0),{mask:1})}
+function drawMB(){const L=L6,x=mbOf(),p=petState(),k=look(p),t=still?0:performance.now()/1000,fr=still?0:T%2,m='m_mb'+x.q,tt=performance.now()-mT.t,ph=mT.k=='pet'&&tt<HOP,bh=mT.k=='boss'&&tt<HOP,wb=bh&&!still?[0,-2,0,1][(tt/70|0)%4]:bh?-2:0;L.clear();scene(L,x.mo[2],t);
+ L.sp(k,1,41-SP[k].length-(ph?hopY(tt):p.s?fr:0),{mask:1});if(ph)L.sp('heart',3+(wd(k)>>1)-2,Math.max(10,34-SP[k].length-(tt/400|0)-hopY(tt)),{mask:1});
+ if(x.won){L.sp('cup',38,32-(bh?hopY(tt):fr),{mask:1});for(const[a,b]of[[32,20],[52,18],[43,24]]){const z=fr?1:2;L.line(a-z,b,a+z,b);L.line(a,b-z,a,b+z)}}else{L.sp(m,57-wd(m)+wb,41-SP[m].length-(bh?still?2:Math.abs(Math.round(Math.sin(tt/HOP*Math.PI*2)*2)):fr?1:0),{mask:1});if(bh)for(const[a,b]of[[0,14],[-3,20],[0,26]]){const u=57-wd(m)-3-(still?0:(tt/160|0)%3);L.line(u,b,u-5+a,b+(b-20)/3|0)}}
  L.box(0,0,57,9,0);L.line(0,9,56,9);L.line(3,2,53,2);L.line(3,6,53,6);L.line(2,3,2,5);L.line(54,3,54,5);const n=x.won?0:Math.ceil(51*x.hp/x.mx);if(n)L.box(3,3,n,3,1);L.line(0,41,56,41);L.show()}
 function fight(e){hy=0;const p=petState();if(!p.P.none&&(p.s>=3&&!p.P.hab||!p.P.sp))putCfg({pet:{...p.P,sp:p.P.sp||(p.n<=3?roll1():p.P.egg),hab:p.P.hab||(p.s>=3?habit(p.P.start):null)}});
  if(e.t=='t'){const k=accs(1).find(a=>a.id==e.to)?.k;if(k!='card'&&k!='loan'){toast('錢搬好了');return}}
@@ -1645,7 +1653,7 @@ const A={...LATE,
  pat(b,e){tapScr(e)},kb(b){kbtn(+b.dataset.n)},
  recnew(){recDlg()},trade(b){tradeDlg(b.dataset.id,+b.dataset.n)},sclose(){$('#sdlg').close()},sdone(b){TQ.done=b.dataset.v=='1';paintT()},rty(b){if(RQ.t!=b.dataset.t){RQ.t=b.dataset.t;RQ.c=RQ.ac=RQ.to='';paintR()}},recedit(b){recDlg(recs().find(r=>r.id==b.dataset.id))},rclose(){$('#rdlg').close()},recoff(){const id=RQ.id;$('#rdlg').close();putCfg({rec:{[id]:{off:true}}});toast('刪掉了，以前記的帳還在',()=>putCfg({rec:{[id]:{off:false}}}))},
  recskip(b){const id=b.dataset.id;putCfg({rec:{[id]:{sk:today().slice(0,7)}}});toast('這個月跳過',()=>putCfg({rec:{[id]:{sk:''}}}))},
-hit(){if(B&&!B.done)strike()},
+hit(b,e){if(B&&!B.done)strike();else if(!B?.lost&&!koing())hiAdv(e)},
  btnA(b){if(B&&!B.done)strike();else if(koing()){B.k0=1;say()}else if(B?.lost)fightMB();else if(B?.loot&&!B.worn){B.worn=1;putCfg({wear:{[LOOT[B.loot][1]]:{v:B.loot}}});toast('穿戴好了，去看看牠');say()}else{const x=B;B=null;sheet(null,day)}},
  btnG(){if(B&&!B.done)superHit();else if(koing()){B.k0=1;say()}else tab('cal')},
  btnB(){if(koing()){B.k0=1;say();return}if(B&&!B.done){const m=B.mb;B=null;if(m){tab('mb');toast('先撤退，決戰日都可以再來')}else{render();toast('跳過了，帳已經記好')}}else tab('cal')},
@@ -1681,7 +1689,7 @@ document.addEventListener('keydown',e=>{if(e.key==' '&&B&&!B.done&&!$('dialog[op
  if(e.target.id=='when')return;
  if(/^[0-9+-]$/.test(e.key))key(e.key);else if(e.key=='Backspace')key('⌫');else if(e.key=='Enter'&&!e.target.closest('#cats,#pays,#quick,#del,[data-a=close],#keys,#tray,.dwr,#rcp,.seg')){e.preventDefault();save()}});
 $('#chart').addEventListener('click',e=>{if(e.target.id!='pie')return;const c=e.target.getBoundingClientRect(),k=pieAt((e.clientX-c.left)/c.width*64-32,(e.clientY-c.top)/c.height*64-32);if(k>=0){pk=k;const y=scrollY;render();scrollTo(0,y)}});
-$('#l5').addEventListener('click',hiRanch);$('#l4').addEventListener('click',hiAcc);$('#l4').style.cursor='pointer';
+$('#l5').addEventListener('click',hiRanch);$('#l4').addEventListener('click',hiAcc);$('#l6').addEventListener('click',hiMB);$('#l6').style.cursor='pointer';$('#l4').style.cursor='pointer';
 $('#q').addEventListener('input',find);
 $('#fb').addEventListener('submit',e=>{e.preventDefault();const n=Number($('#bud').value.replace(/[^\d.]/g,''))||0;$('#bud').blur();putCfg({budget:Math.round(n)});toast(n?'預算寫好了':'不設預算了')});
 $('#fm').addEventListener('submit',e=>{e.preventDefault();const n=s=>+$(s).value.replace(/\D/g,''),a=n('#m1'),b=n('#m2');if(!a||b<=a)return toast('大魔王的金額要比巨大怪高');document.activeElement.blur();putCfg({m1:a,m2:b});toast('怪獸大小改好了')});$('#fn').addEventListener('submit',e=>{e.preventDefault();const n=$('#pname').value.trim();$('#pname').blur();if(n){const P=cfg().pet;putCfg(P?{pet:{...P,name:n}}:{name:n});toast('取好名字了')}});
