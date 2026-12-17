@@ -157,7 +157,7 @@ body:not([data-v=day]) #day.pg,body:not([data-v=adv]) #adv,body:not([data-v=cal]
  <div class="card"><div class="tri" id="sum" style="margin-top:0"></div><div id="accs"></div><div class="row" style="margin-top:10px"><button class="btn y" data-a="move">轉帳、繳卡費</button><button class="btn" data-a="newacc">＋ 新增帳戶</button></div><div id="stk"></div>
  <p class="sub" style="margin-top:10px">領到股利，記在收入的「股利」。名字別填帳號或卡號。</p></div></section>
 <section class="pg dev" id="dex0" aria-label="圖鑑"><div class="top"><button class="btn back" data-a="home">◀ 回家</button><h2>寵物圖鑑</h2><span id="dn"></span></div><div class="tabs"><button class="btn" data-a="tab" data-v="ranch">牧場</button><button class="btn" data-a="tab" data-v="dex" aria-current=page>圖鑑</button><button class="btn" data-a="tab" data-v="bag">寶物</button></div>
- <div class="card"><p class="sub">會孵出誰，打開才知道。長大的打扮看你怎麼記帳。</p><div class="dx" id="dex"></div><h3 style="padding-top:0">畢業生</h3><div id="alum"></div></div></section>
+ <div class="card"><p class="sub">會孵出誰，打開才知道。長大的打扮先看你怎麼記帳，拿過的會換下一種。</p><div class="dx" id="dex"></div><h3 style="padding-top:0">畢業生</h3><div id="alum"></div></div></section>
 <section class="pg dev" id="ranch" aria-label="牧場"><div class="top"><button class="btn back" data-a="home">◀ 回家</button><h2>牧場</h2><span id="rn"></span></div><div class="tabs"><button class="btn" data-a="tab" data-v="ranch" aria-current=page>牧場</button><button class="btn" data-a="tab" data-v="dex">圖鑑</button><button class="btn" data-a="tab" data-v="bag">寶物</button></div>
  <div class="scrn"><canvas id="l5" role="img" aria-label="牧場裡跑來跑去的寵物" style="cursor:pointer"></canvas><div class="lp"><p id="rs" style="font-size:20px;min-height:28px" aria-live="polite"></p></div></div><div class="chips" id="rc" style="padding-top:10px"></div><div class="card" id="snC" style="margin-top:12px" hidden><div class="bt"><h3 style="padding:0">一起餵集點卡</h3><span id="snN"></span></div><div id="snG" aria-hidden="true"></div><p class="sub" id="snT"></p><button class="btn c w" id="snB" data-a="jdraw" style="margin-top:8px" hidden>抽點心</button></div><div class="box" id="gr" style="margin-top:12px"><div class="stg" id="stg"></div><p class="sub" id="skl" style="text-align:center;margin-top:6px"></p></div></section>
 <section class="pg dev" id="mb" aria-label="月底大魔王"><div class="top"><button class="btn back" data-a="home">◀ 回家</button><h2 id="mbt"></h2><button class="btn c" data-a="tab" data-v="adv">冒險</button></div>
@@ -1346,10 +1346,12 @@ const DAYS=[0,3,10,21,28];
 // 孵出誰：先給沒養過的；全都養過了，就給養過最少次的。剛畢業的那種一定不會馬上又來
 const roll1=()=>{const now=cfg().pet?.sp,n={};Object.values(cfg().pets||{}).filter(Boolean).forEach(g=>{const k=spOf(g);n[k]=(n[k]||0)+1});if(now)n[now]=(n[now]||0)+1;const all=Object.keys(SPE),com=all.slice(0,8),[a,b]=Math.random()<.2?[RARE,com]:[com,RARE],no=l=>l.filter(k=>!n[k]),m=Math.min(...all.filter(k=>k!=now).map(k=>n[k]||0)),f=[no(a),no(b),all.filter(k=>k!=now&&(n[k]||0)==m)].find(l=>l.length);return f[Math.random()*f.length|0]};
 const petOf=()=>cfg().pet||{egg:'dot',shell:'teal',start:'',none:1};
-function habit(st){const a=S.filter(e=>e.d>=st&&e.at),n=a.length||1,r=f=>a.filter(f).length/n;
- if(r(e=>iso(new Date(e.at))>e.d)>.3)return'messy';if(r(e=>{const h=new Date(e.at).getHours();return h>=21||h<5})>.5)return'night';if(r(e=>e.n)>.6)return'doc';return'brave'}
+// 長大的打扮：先看記帳習慣排順序，再挑還沒拿過的，所以每次都晚上記帳也不會一直是夜貓子
+function habit(st,sp){const a=S.filter(e=>e.d>=st&&e.at),n=a.length||1,r=f=>a.filter(f).length/n,own=Object.values(cfg().pets||{}).filter(Boolean),c=f=>own.filter(f).length;
+ const z={messy:r(e=>iso(new Date(e.at-5*36e5))>e.d)/.3,night:r(e=>{const h=new Date(e.at).getHours();return h>=23||h<5})/.5,doc:r(e=>e.n)/.6,brave:1};
+ return Object.keys(z).map((h,i)=>({h,q:[c(g=>g.hab==h&&spOf(g)==sp),c(g=>g.hab==h),-z[h],i]})).sort((x,y)=>{const k=x.q.findIndex((v,i)=>v!=y.q[i]);return k<0?0:x.q[k]-y.q[k]})[0].h}
 function petState(){const P=petOf(),all=logged(),n=[...all].filter(d=>d>=P.start).length,s=DAYS.findLastIndex(x=>n>=x);let gap=0,k=today();while(all.size&&!all.has(k)&&gap<5){gap++;k=shift(k,-1)}
- const hab=P.hab||habit(P.start),sp=spOf(P),spr=s==0?'egg_'+P.egg:s==1?'n_'+sp:s==2?'c_'+sp:`big_${sp}_${hab}`;
+ const sp=spOf(P),hab=P.hab||habit(P.start,sp),spr=s==0?'egg_'+P.egg:s==1?'n_'+sp:s==2?'c_'+sp:`big_${sp}_${hab}`;
  return{P,n,s,sp,a:s<1?0:s<3?1:2,tp:SPE[sp][3],gap:all.size?gap:0,any:all.size,hab,spr,hearts:all.size?Math.max(0,4-gap):1,next:DAYS[s+1],kind:s==0?EGG[P.egg]:s<3?SPE[sp][s-1]:HAB[hab][0]+SPE[sp][2]}}
 /* ---------- 節日：國定假日照行政院人事行政總處的日曆表，農曆用對照表 ---------- */
 const LUNA={cny:['2027-02-06','2028-01-26','2029-02-13','2030-02-03','2031-01-23'],dragon:['2027-06-09','2028-05-28','2029-06-16','2030-06-05','2031-06-24'],qixi:['2027-08-08','2028-08-26','2029-08-16','2030-08-05','2031-08-24'],moon:['2027-09-15','2028-10-03','2029-09-22','2030-09-12','2031-10-01']};
@@ -1591,7 +1593,7 @@ function drawMB(){const L=L6,x=mbOf(),p=petState(),k=look(p),t=still?0:performan
  L.sp(k,1,41-SP[k].length-(ph?hopY(tt):p.s?fr:0),{mask:1});if(ph)L.sp('heart',3+(wd(k)>>1)-2,Math.max(10,34-SP[k].length-(tt/400|0)-hopY(tt)),{mask:1});
  if(x.won){L.sp('cup',38,32-(bh?hopY(tt):fr),{mask:1});for(const[a,b]of[[32,20],[52,18],[43,24]]){const z=fr?1:2;L.line(a-z,b,a+z,b);L.line(a,b-z,a,b+z)}}else{L.sp(m,57-wd(m)+wb,41-SP[m].length-(bh?still?2:Math.abs(Math.round(Math.sin(tt/HOP*Math.PI*2)*2)):fr?1:0),{mask:1});if(bh)for(const[a,b]of[[0,14],[-3,20],[0,26]]){const u=57-wd(m)-3-(still?0:(tt/160|0)%3);L.line(u,b,u-5+a,b+(b-20)/3|0)}}
  L.box(0,0,57,9,0);L.line(0,9,56,9);L.line(3,2,53,2);L.line(3,6,53,6);L.line(2,3,2,5);L.line(54,3,54,5);const n=x.won?0:Math.ceil(51*x.hp/x.mx);if(n)L.box(3,3,n,3,1);L.line(0,41,56,41);L.show()}
-function fight(e){hy=0;const p=petState();if(!p.P.none&&(p.s>=3&&!p.P.hab||!p.P.sp))putCfg({pet:{...p.P,sp:p.P.sp||(p.n<=3?roll1():p.P.egg),hab:p.P.hab||(p.s>=3?habit(p.P.start):null)}});
+function fight(e){hy=0;const p=petState();if(!p.P.none&&(p.s>=3&&!p.P.hab||!p.P.sp))putCfg({pet:{...p.P,sp:p.P.sp||(p.n<=3?roll1():p.P.egg),hab:p.P.hab||(p.s>=3?p.hab:null)}});
  if(e.t=='t'){const k=accs(1).find(a=>a.id==e.to)?.k;if(k!='card'&&k!='loan'){toast('錢搬好了');return}}
  if(skipDay()){toast(`記好了，${cfg().name}吃飽了`);return}
  const lv=lvOf(e),mk=e.t=='i'?'':moOf(e),mo=mk&&MO[mk];let m=mk?'m_'+mk:'chest';if(lv)m=x2(m);
@@ -1786,7 +1788,7 @@ $('#due').addEventListener('submit',e=>{e.preventDefault();const r=recs().find(r
 /* ---------- 選蛋、畢業 ---------- */
 let K={},asked=0;function ask(){if(asked||cfg().pet||$('dialog[open]'))return;asked=1;pickDlg()}
 const paintP=()=>{$('#eggs').innerHTML=Object.keys(EGG).map(k=>`<button type="button" data-a="egg" data-e="${k}" aria-pressed="${k==K.egg}"><img src="${spu('EG_'+k)}" alt="">${EGG[k]}</button>`).join('');$('#shp').innerHTML=shells(K.shell)};
-function pickDlg(g,sw){const p=petState();K={egg:sw?p.P.egg:'dot',shell:p.P.shell||'teal',g,sw};$('#pt').textContent=g?'畢業典禮':sw?'換一顆蛋':'選一顆蛋';$('#pg').innerHTML=g?`<div class="none" style="text-align:center"><img src="${spu(p.spr)}" alt="" style="width:120px;margin:6px auto"><p>${h(cfg().name)}畢業了，是<b style="font-weight:400">${p.kind}</b>！<br><span class="sub">因為你${HAB[p.hab][1]}</span></p><h3>再領一顆蛋</h3></div>`:'';$('#pn').value=g?'':p.P.none||sw?cfg().name:'';paintP();$('#pold').hidden=!!cfg().pet;$('#pdlg').showModal();$('#pdlg').scrollTop=0}
+function pickDlg(g,sw){const p=petState();K={egg:sw?p.P.egg:'dot',shell:p.P.shell||'teal',g,sw};$('#pt').textContent=g?'畢業典禮':sw?'換一顆蛋':'選一顆蛋';$('#pg').innerHTML=g?`<div class="none" style="text-align:center"><img src="${spu(p.spr)}" alt="" style="width:120px;margin:6px auto"><p>${h(cfg().name)}畢業了，是<b style="font-weight:400">${p.kind}</b>！<br><span class="sub">搬去牧場住了</span></p><h3>再領一顆蛋</h3></div>`:'';$('#pn').value=g?'':p.P.none||sw?cfg().name:'';paintP();$('#pold').hidden=!!cfg().pet;$('#pdlg').showModal();$('#pdlg').scrollTop=0}
 $('#fp').addEventListener('submit',e=>{e.preventDefault();if(K.sw){$('#pdlg').close();putCfg({pet:{...cfg().pet,egg:K.egg,shell:K.shell,name:$('#pn').value.trim()||'錢錢雞'}});toast('換好了，天數不會重算');return}const t=today(),p=petState(),c={},first=!cfg().pet;
  if(K.g&&p.s==4)c.pets={['p'+Date.now().toString(36)]:{egg:p.P.egg,sp:p.sp,hab:p.hab,name:cfg().name,start:p.P.start,end:t,days:p.n}};
  const st=first?'2000-01-01':logged().has(t)?shift(t,1):t;c.pet={egg:K.egg,sp:roll1(),shell:K.shell,name:$('#pn').value.trim()||'錢錢雞',start:st,hab:null};
