@@ -105,19 +105,20 @@ body:not([data-v=day]) #day.pg,body:not([data-v=adv]) #adv,body:not([data-v=cal]
 .pad{position:relative;width:144px;height:144px}
 .pad button{position:absolute;width:48px;height:48px;background:var(--ink);color:var(--paper);box-shadow:inset 3px 3px 0 #837979,inset -3px -3px 0 #1f1b1b;font-size:18px}
 .pad i{position:absolute;left:48px;top:48px;width:48px;height:48px;background:var(--ink)}
-.rd{display:flex;justify-content:flex-end;gap:12px;align-items:center}
-.rd button{display:grid;justify-items:center;gap:4px;line-height:1.2}
-.rd span{display:block;width:80px;height:80px;border-radius:50%;border:5px solid var(--ink);box-shadow:inset -7px -7px 0 #3b353530,inset 7px 7px 0 #ffffff80}
-.rd b{font-weight:400}.rd button:first-child{margin-top:44px}.rd button:active span{box-shadow:inset 7px 7px 0 #3b353540}
+.ctl{justify-content:space-between;grid-template-columns:auto auto;padding:0 8px}.pw{display:grid;justify-items:center;gap:4px;font-size:16px}
+.abx{display:flex;gap:10px;align-items:center}.ab{width:120px;height:120px;border-radius:50%;border:5px solid var(--ink);background:var(--coral);box-shadow:inset -9px -9px 0 #3b353530,inset 9px 9px 0 #ffffff80,0 0 0 6px #3b353518;font-size:24px;line-height:1.15;padding:0;margin-bottom:18px}.ab.g{width:84px;height:84px;background:var(--teal);font-size:19px;margin:58px 0 0;border-width:4px;box-shadow:inset -6px -6px 0 #3b353530,inset 6px 6px 0 #ffffff80,0 0 0 5px #3b353518}.ab.g.lo{background:#A7BFB6;color:#5a5551}.ab b{font-weight:400}.ab.x2{font-size:34px}.ab:active{box-shadow:inset 9px 9px 0 #3b353540,0 0 0 7px #3b353518}.ab.go{animation:abg 1s steps(2,jump-none) infinite}@keyframes abg{from{outline:0 solid #fff0}to{outline:7px solid var(--white)}}
+@media(max-width:859px){#adv{height:100dvh;display:flex;flex-direction:column;padding:12px 14px max(14px,env(safe-area-inset-bottom))}#adv .scrn{flex:1 1 0;display:flex;flex-direction:column;min-height:0}#adv .scrn>button{flex:none}#adv .scrn canvas{width:min(100%,calc((100dvh - 530px - env(safe-area-inset-bottom)*.6)*1.19));margin:auto}#adv .lp{flex:1 1 0;min-height:0;display:flex;flex-direction:column;overflow:hidden}#adv #al{flex:1 1 0;min-height:0;max-height:none}#adv #msg,#adv #ah{flex:none}#adv .top{padding:0 0 8px}}
+@media(max-width:859px) and (max-height:740px){#adv .pad{zoom:.8}#adv #kA{width:100px;height:100px;margin-bottom:10px}#adv #kA.x2{font-size:30px}#adv #kA:not(.x2){font-size:21px}#adv .ab.g{width:72px;height:72px;font-size:17px;margin-top:44px}#adv .scrn canvas{width:min(100%,max(190px,calc((100dvh - 448px)*1.19)))}#adv .ctl{margin-top:4px}.pills{margin-top:2px!important}}
+.pills{display:flex;justify-content:center;gap:34px;margin-top:8px;min-height:57px}.pills button{display:grid;justify-items:center;gap:5px;min-width:84px;padding:6px 0;font-size:17px;line-height:1.2}.pills i{display:block;width:66px;height:18px;border-radius:9px;background:var(--ink);box-shadow:inset 3px 3px 0 #837979,inset -2px -2px 0 #1f1b1b;transform:rotate(-14deg)}.pills button:active i{box-shadow:inset 3px 3px 0 #1f1b1b}.pills b{font-weight:400}
 </style>
 <section class="pg dev" id="adv" aria-label="冒險">
- <div class="top"><button class="btn back" data-a="home">◀ 回家</button><h2 id="ad" style="white-space:nowrap"></h2><button class="btn c" data-a="tab" data-v="mb">大魔王</button></div>
+ <div class="top"><button class="btn back" data-a="home">◀ 回家</button><h2 id="ad" style="white-space:nowrap"></h2><button class="btn c" id="amb" data-a="tab" data-v="mb">大魔王</button></div>
  <div class="scrn"><button data-a="hit" aria-label="攻擊" style="display:block;width:100%"><canvas id="l3" role="img" aria-label="液晶螢幕裡拿劍的小雞"></canvas></button>
   <div class="lp"><p id="msg" aria-live="polite"></p><div id="ah"></div><div id="al"></div></div></div>
  <div class="bt" style="padding:8px 4px 0"><span id="aw"></span><span id="ae"></span></div>
- <div class="ctl"><div class="pad"><i></i><button style="left:0;top:48px" data-a="prev" aria-label="前一天">◀</button><button style="right:0;top:48px" data-a="next" aria-label="後一天">▶</button><button style="left:48px;top:0" data-a="up" aria-label="回到今天">今</button><button style="left:48px;bottom:0" data-a="home" aria-label="回家看牠">回</button></div>
-  <div class="rd"><button data-a="btnB"><span class="t"></span><b id="bB">看月曆</b></button><button data-a="btnA"><span class="c"></span><b id="bA">記一筆</b></button></div></div>
- <button class="btn w" id="nof" data-a="nofight" style="margin-top:12px" hidden></button>
+ <div class="ctl"><div class="pw"><div class="pad"><i></i><button style="left:0;top:48px" data-a="prev" aria-label="左">◀</button><button style="right:0;top:48px" data-a="next" aria-label="右">▶</button><button style="left:48px;top:0" data-a="up" id="pu" aria-label="上">今</button><button style="left:48px;bottom:0" data-a="dn" id="pd" aria-label="下">回</button></div><span id="padl"></span></div>
+  <div class="abx"><button class="ab g" data-a="btnG"><b id="bG">看月曆</b></button><button class="ab" id="kA" data-a="btnA"><b id="bA">記一筆</b></button></div></div>
+ <div class="pills"><button data-a="btnB" id="kB"><i></i><b id="bB">跳過</b></button><button id="nof" data-a="nofight" hidden><i></i><b id="nofb"></b></button></div>
 </section>
 
 <style>
@@ -1035,7 +1036,7 @@ function drawLost(L,k){const q=still?9:(performance.now()-B.l0)/1000,big=0,[dx,a
 let kl=0;const koLoop=ms=>{clearInterval(kl);if(still)return;const e=performance.now()+ms;let lt=0;const id=kl=setInterval(()=>go(),40),go=()=>{if(id!=kl)return false;if(!B||performance.now()>e){clearInterval(id);return false}if(performance.now()-lt>28){lt=performance.now();drawAdv()}return true},f=()=>{if(go())requestAnimationFrame(f)};requestAnimationFrame(f)};
 function drawAdv(){const p=petState(),k=look(p),L=L3,fr=still?0:T%2,w=wear('w');L.clear();const bt=B&&B.mo,t=bt?still?0:bT():0;
  if(bt)scene(L,B.mo[2],t);else{const c=B?0:T>>2;for(const[a,b]of[[12,14],[24,17],[46,13]]){const x=((a-c)%60+60)%60-2;L.line(x,b,x+6,b,.45);L.line(x+2,b-1,x+4,b-1,.45)}}
- const hit=B&&B.st>0,ow=B&&B.ow>0,x=B?(hit?8:ow?-2:1):8,y=41-SP[k].length-(B?(hit?1:0):fr);
+ const hit=B&&B.st>0,ow=B&&B.ow>0,x=B?(hit?8:ow?-2:1+(B.done?0:B.px||0)):8,jq=B&&B.jt&&!B.done?(performance.now()-B.jt)/360:1,y=41-SP[k].length-(B?(hit?1:0):fr)-(jq<1?Math.round(Math.sin(jq*Math.PI)*(B.jy>0?9:-3)):0);
  const dead=B&&B.lost;if(dead){drawLost(L,k)}else L.sp(k,x,y,{mask:bt?1:0});const sx=x+wd(k)-(p.s?0:1),sy=33;
  if(dead);else if(w){if(hit)L.sp('lr_'+w,sx-1,sy-4);else L.sp('l_'+w,sx-1,sy-8-(ow?2:0))}
  else if(hit){L.line(sx,sy,sx+13,sy-1);L.line(sx,sy+1,sx+13,sy);L.line(sx+3,sy-3,sx+3,sy+4)}else{L.line(sx,sy-1,sx+8,sy-11);L.line(sx+1,sy,sx+9,sy-10);L.line(sx-1,sy-4,sx+5,sy+1)}
@@ -1047,6 +1048,7 @@ function drawAdv(){const p=petState(),k=look(p),L=L3,fr=still?0:T%2,w=wear('w');
   if(B.hp>0||!B.k0&&B.fade>0&&fr||B.k0&&hit){L.sp(m,mx,my,{v:B.hp>0?1:.5,mask:bt?1:0});
    if(B.lv==2&&bt&&B.mb){if(!still)for(let i=0;i<7;i++){const q=(t*16+i*9)%30;L.box(mx-1+i*(mw/6|0),39-q,1,2+i%3,.6)}if(!still&&t%5<.25){L.line(14,10,18,17);L.line(18,17,15,18);L.line(15,18,20,27)}}else if(B.lv==2&&bt){L.sp('m_kcrown',mx+(mw>>1)-4,Math.max(10,my-4),{mask:1});if(!still)for(let i=0;i<5;i++){const q=(t*12+i*7)%22;L.box(mx-2+i*(mw/4|0),38-q,1,3,.7)}}
    if(B.ar)for(let i=0;i<SP[m].length+2;i++){const q=Math.round(Math.sin(i/(SP[m].length+1)*3.14)*3);L.dot(mx-2-q,my-1+i,1);L.dot(mx-4-q,my-1+i,.4)}}
+  if(hit&&B.su){const z=10-B.st;for(let i=0;i<5;i++){const a=14+z*4+i*3;L.line(a,12+i*2,a-9,38-i,1);L.line(a+1,12+i*2,a-8,38-i,.6)}for(let i=0;i<10;i++)L.box((i*17+z*9)%56,12+(i*11+z*5)%26,2,2,1)}
   if(hit)for(const[a,b,e,f]of[[-2,-3,-5,-6],[2,-4,2,-8],[6,-3,9,-6],...(B.crit?[[-3,1,-7,1],[9,1,13,1],[0,4,0,8]]:[])])L.line(34+a,27+b,34+e,27+f);
   if(ow){const q=9-B.ow;for(const[a,b]of[[0,16],[7,22],[14,13]])L.sp(bt?B.mo[4]:'spark',Math.max(2,30-q*4)+a,b+(q>>1),{mask:1})}
   if(B.done&&!B.fade&&!B.lost&&!koing()){if(B.loot){const q='l_'+B.loot,lw=wd(q);const cq=B.k0&&!still?koT()-koLen()/1000:9,dy=cq<.3?Math.round(22*(1-(cq/.3)**2)):cq<.48?Math.round(3*Math.sin((cq-.3)/.18*3.14)):0,pop=Math.min(1,Math.max(0,(cq-.5)/.3));L.sp('chest',36,32-dy,{mask:1});if(pop)L.sp(q,43-(lw>>1),Math.round(32-(4+SP[q].length)*pop)-(fr?1:0));if(pop==1)for(const[a,b]of[[33,16],[53,20],[50,12]]){const z=fr?1:2;L.line(a-z,b,a+z,b);L.line(a,b-z,a,b+z)}}
@@ -1098,11 +1100,15 @@ const pump=()=>{if(!B)return;const n=Math.min(40,Math.floor((performance.now()-g
 const playing=()=>B&&!(B.done&&!B.st&&!B.fade&&!koing());
 const play=()=>{clearInterval(loop);cancelAnimationFrame(raf3);g0=performance.now();let lt=0;const go=()=>{if(!playing()){clearInterval(loop);cancelAnimationFrame(raf3);drawAdv();say();return false}const t=performance.now();if(t-lt<30)return true;lt=t;pump();drawAdv();return true};
  loop=setInterval(go,50);const f=()=>{if(go())raf3=requestAnimationFrame(f)};raf3=requestAnimationFrame(f)};
-function strike(){pump();if(!B||B.done||B.st>2||B.ow||B.n2>0)return;
+const step2=(x,y)=>{if(!B||B.done)return false;if(x)B.px=Math.max(0,Math.min(B.lv?3:8,(B.px||0)+x*2));else{B.jy=y;B.jt=performance.now()}drawAdv();return true};
+// 打中會集氣，集滿按綠色鍵放大招：一定打中，還能打穿防護
+const EN=()=>B?.mb?6:3;
+function superHit(){if(!B||B.done)return;if(B.max==1)return strike();if((B.en||0)<EN()){B.msg=`再打中 ${EN()-(B.en||0)} 下，就能放大招`;say();return}strike(1)}
+function strike(sup){pump();if(!B||B.done||B.st>2||B.ow||B.n2>0)return;
  if(B.max==1){B.hp=0;B.st=5}
- else{const[d,zh]=still?[3,8]:dist();
+ else{const[d,zh]=sup?[0,8]:still?[3,8]:dist();
   if(d>zh){B.ow=9;B.cb=0;if(B.mb&&--B.hv<=0){B.done=1;B.ow=0;B.lost=1;B.l0=performance.now();koLoop(60000);mbl++;B.msg=`${cfg().name}被打趴了！再來一次`;render();say();return}const hl=B.g=='heal'&&B.hp<B.max;if(hl)B.hp=Math.min(B.max,B.hp+2);B.msg=hl?'揮空了！牠補了 2 格血':'揮空了！被頂了一下';say();return}
-  B.crit=d<=perf();B.cb++;B.hc=(B.hc||0)+1;if(B.ar){B.ar=0;B.st=6;B.msg='鏘！防護打破了';aim();say();return}const cat=B.egg=='stripe'&&B.s,q=(B.crit?3:1)+B.s+(B.cb>(cat?1:2)?(cat?2:1):0)+(B.crit&&B.s&&B.egg=='bolt'?2:0);B.hp-=q;B.st=6;B.msg=(B.crit?'重擊！':'打中了！')+(B.cb>1?`連擊 ${B.cb}`:'');aim()}
+  B.crit=d<=perf();B.cb++;B.hc=(B.hc||0)+1;if(sup)B.ar=B.en=0;else B.en=Math.min(EN(),(B.en||0)+(B.crit?2:1));B.su=sup?1:0;if(B.ar){B.ar=0;B.st=6;B.msg='鏘！防護打破了';aim();say();return}const cat=B.egg=='stripe'&&B.s,q=(B.crit?3:1)+B.s+(B.cb>(cat?1:2)?(cat?2:1):0)+(B.crit&&B.s&&B.egg=='bolt'?2:0);B.hp-=q+(sup?4:0);B.st=sup?10:6;B.msg=(sup?'大招！！':B.crit?'重擊！':'打中了！')+(B.cb>1?`連擊 ${B.cb}`:'');aim()}
  if(B.hp<=0&&B.g=='again'&&!B.ag){B.ag=1;B.n2=16;B.hp=Math.ceil(B.max*.35);B.msg=AG[moOf(B.e)]}
  else if(B.mb&&B.hp>0&&B.ph<2&&B.hp<=B.h0*(B.ph?1/3:2/3)){B.ph++;B.g=B.gs[B.ph];B.ar=B.g=='armor'?1:0;B.hc=0;B.n2=12;B.sp*=1.13;B.cb=0;aim();B.msg=B.ph>1?'最終形態！小心':'變身了！打法不一樣了';render()}
  else if(B.lv==2&&!B.mb&&!B.mad&&B.hp>0&&B.hp<=B.max/2){B.mad=1;B.msg='大魔王生氣了！線變快了'}
@@ -1125,7 +1131,7 @@ function fight(e){hy=0;const p=petState();if(!p.P.none&&(p.s>=3&&!p.P.hab||!p.P.
  if(skipDay()){toast(`記好了，${cfg().name}吃飽了`);return}
  const lv=lvOf(e),mk=e.t=='i'?'':moOf(e),mo=mk&&MO[mk];let m=mk?'m_'+mk:'chest';if(lv)m=x2(m);
  B={e,m,lv,mo,g:mo?mo[3]:'',ar:mo&&mo[3]=='armor'?1:0,n2:0,st:0,ow:0,cb:0,fade:0,done:0,t0:performance.now(),s:p.a,egg:p.tp,sp:[46,54,64][lv]*(p.tp=='star'&&p.s?.85:1)};B.max=B.hp=e.t=='i'?1:[5,11,20][lv];aim();document.body.dataset.v='adv';render();scrollTo(0,0);drawAdv();play()}
-function say(){const m=$('#msg'),f=B&&!B.done;$('#bA').textContent=f?(B.max==1?'打開':'攻擊'):koing()?'好耶':B?.lost?'再打一次':B?.loot&&!B.worn?(LOOT[B.loot][1]=='w'?'裝備':LOOT[B.loot][1]=='r'?'擺上':'戴上'):'記一筆';$('#bB').textContent=f?'跳過':'看月曆';$('#al').hidden=f;$('#nof').hidden=f?!!B.mb:!skipDay();$('#nof').textContent=f?'今天都不想打怪':'今天先不打怪中，點我恢復';
+let AW=['',''];function say(){const m=$('#msg'),f=B&&!B.done;$('#bA').textContent=f?(B.max==1?'打開':'攻擊'):koing()?'好耶':B?.lost?'再打一次':B?.loot&&!B.worn?(LOOT[B.loot][1]=='w'?'裝備':LOOT[B.loot][1]=='r'?'擺上':'戴上'):'記一筆';$('#kB').hidden=!f;{const n=f&&B.max>1,k=n?Math.max(0,EN()-(B.en||0)):0,a=$('.ab.g');$('#bG').innerHTML=n?k?`集氣<br>${B.en||0}/${EN()}`:'大招':f?'打開':'看月曆';a.classList.toggle('lo',!!k);a.classList.toggle('go',n&&!k&&!calm&&!still)}$('#al').hidden=f;$('#nof').hidden=f?!!B.mb:!skipDay();$('#nofb').textContent=f?'今天不打了':'恢復打怪';{const a=$('#kA'),q=f&&B.max>1;a.classList.toggle('go',!!q&&!calm&&!still);a.classList.toggle('x2',$('#bA').textContent.length<3);$('#pu').textContent=f?'▲':'今';$('#pd').textContent=f?'▼':'回';$('#padl').textContent=f?'讓牠動一動':'換日期';$('#amb').style.visibility=f?'hidden':'';$('#aw').textContent=q?'線跑到黑格，就按「攻擊」':AW[0];$('#ae').textContent=q?'':AW[1]}
  if(!B)return m.textContent=day==today()?'今天的冒險':'那天的冒險';
  const nm=B.mo?(B.lv==1?'巨大':'')+B.mo[0]+(B.lv==2&&!B.mb?'大魔王':''):'';
  m.textContent=koing()?`把${nm}打趴了！`:B.lost?B.msg:B.done?(B.loot?`${B.e.t=='i'?'寶箱裡有':'掉了寶物'}：${LOOT[B.loot][0]}！`:B.e.t=='i'?`打開寶箱，拿到 ${$$$(B.e.a)}！`:`打倒${nm}了！`):B.msg||(B.e.t=='i'?'發現一個寶箱！':`${nm}出現！`)}
@@ -1167,7 +1173,7 @@ function render(){
  $('#ad').textContent=`${d.getMonth()+1}月${d.getDate()}日 週${WK[d.getDay()]}`;
  $('#ah').innerHTML=B&&!B.done&&B.max>1?'<span>'+GM[B.g]+'</span>':`<span>打倒 ${es.filter(e=>e.t=='e').length} 隻</span><span>共 ${$$$(tot(es,'e'))}</span>`;
  $('#al').innerHTML=es.length?es.map(e=>`<button data-a="edit" data-id="${h(e.id)}"><span>${h(e.n||(e.t=='t'?accN(e.ac)+' → '+accN(e.to):catOf(e).n))}</span><span>${e.t=='i'?'+':''}${e.a.toLocaleString('en-US')}</span></button>`).join(''):`<p>${zero[day]?'這天沒花錢，和平的一天':'這天沒有紀錄'}</p>`;
- $('#aw').textContent=C.budget?`錢包還有 ${left.toLocaleString('en-US')}`:`本月花了 ${spent.toLocaleString('en-US')}`;$('#ae').textContent=p.next?`${['孵化','長大一點','長大','畢業'][p.s]}還要 ${p.next-p.n} 天`:'可以畢業了';
+ AW[0]=C.budget?`錢包還有 ${left.toLocaleString('en-US')}`:`本月花了 ${spent.toLocaleString('en-US')}`;AW[1]=p.next?`${['孵化','長大一點','長大','畢業'][p.s]}還要 ${p.next-p.n} 天`:'可以畢業了';say();
  /* 月曆 */
  const M=inM(ym),o=tot(M,'e'),i=tot(M,'i'),[Y,m]=ym.split('-').map(Number),n=new Date(Y,m,0).getDate(),by=Array(n+1).fill(0),bi=Array(n+1).fill(0);
  M.forEach(e=>{if(e.t!='t')(e.t=='i'?bi:by)[+e.d.slice(8)]+=e.a});const mx=Math.max(1,...by);
@@ -1305,8 +1311,9 @@ let N={t:'e',i:'cat'};const paintC=()=>{$$('#cdlg [data-a=ctype]').forEach(b=>b.
 const tab=v=>{if(document.body.dataset.v=='day'&&v!='day')hy=scrollY;B=null;act='';line='';sel=-1;G3=null;paintPl();if(v=='day'){day=today();ym=day.slice(0,7)}document.body.dataset.v=v;render();scrollTo(0,v=='day'?hy:0);if(v=='day')hy=0};
 const A={...LATE,
  tab:b=>tab(b.dataset.v),home(){tab('day')},
- prev(){B=null;day=shift(day,-1);ym=day.slice(0,7);render()},next(){B=null;day=shift(day,1);ym=day.slice(0,7);render()},
- up(){B=null;day=today();ym=day.slice(0,7);render()},
+ prev(){if(step2(-1))return;B=null;day=shift(day,-1);ym=day.slice(0,7);render()},next(){if(step2(1))return;B=null;day=shift(day,1);ym=day.slice(0,7);render()},
+ dn(){if(!step2(0,-1))tab('day')},
+ up(){if(step2(0,1))return;B=null;day=today();ym=day.slice(0,7);render()},
  pm(){ym=shiftM(ym,-1);render()},nm(){ym=shiftM(ym,1);render()},
  go(b){B=null;day=b.dataset.d;document.body.dataset.v='adv';render();scrollTo(0,0)},
  add(b){sheet(null,b.closest('#adv')&&day)},edit(b){if($('#adlg').open)$('#adlg').close();const e=S.find(e=>e.id==b.dataset.id);if(e)sheet(e)},
@@ -1319,6 +1326,7 @@ const A={...LATE,
  recskip(b){const id=b.dataset.id;putCfg({rec:{[id]:{sk:today().slice(0,7)}}});toast('這個月跳過',()=>putCfg({rec:{[id]:{sk:''}}}))},
 hit(){if(B&&!B.done)strike()},
  btnA(b){if(B&&!B.done)strike();else if(koing()){B.k0=1;say()}else if(B?.lost)fightMB();else if(B?.loot&&!B.worn){B.worn=1;putCfg({wear:{[LOOT[B.loot][1]]:{v:B.loot}}});toast('穿戴好了，去看看牠');say()}else{const x=B;B=null;sheet(null,day)}},
+ btnG(){if(B&&!B.done)superHit();else if(koing()){B.k0=1;say()}else tab('cal')},
  btnB(){if(koing()){B.k0=1;say();return}if(B&&!B.done){const m=B.mb;B=null;if(m){tab('mb');toast('先撤退，決戰日都可以再來')}else{render();toast('跳過了，帳已經記好')}}else tab('cal')},
  nofight(){const on=skipDay();try{on?localStorage.removeItem(skipKey):localStorage.setItem(skipKey,today())}catch(e){}B=null;render();toast(on?'又可以打怪了':'今天記完帳不會跳打怪')},
  wear(b){const k=b.dataset.k,s=LOOT[k][1];putCfg({wear:{[s]:{v:wear(s)==k?'':k}}})},
