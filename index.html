@@ -79,7 +79,7 @@ body:not([data-v=day]) #day.pg,body:not([data-v=adv]) #adv,body:not([data-v=cal]
   <button class="btn set" data-a="tab" data-v="set">設定</button></div>
  <div class="in2">
   <div id="inf"><p id="mood" style="font-size:20px;text-align:center;min-height:28px" aria-live="polite"></p>
-  <div id="due"></div><div class="us" id="bkr" hidden><button data-a="backup"><span>新的月份，備份一下</span></button><span style="display:flex"><button class="btn c" data-a="backup">備份</button><button class="btn" data-a="bkskip">跳過</button></span></div>
+  <div id="due"></div><div class="us" id="rvr" hidden><button data-a="rvo"><span id="rvn"></span></button><button class="btn c" data-a="rvo">看回顧</button></div><div class="us" id="bkr" hidden><button data-a="backup"><span>新的月份，備份一下</span></button><span style="display:flex"><button class="btn c" data-a="backup">備份</button><button class="btn" data-a="bkskip">跳過</button></span></div>
   <div class="two"><button class="btn" id="tb"><span>今天</span><b id="tsum"></b></button><button class="btn" id="feed" data-a="tab" data-v="stat"><span id="fl"></span><b id="fv"></b></button></div>
   <div class="us" id="us" hidden><button data-a="tab" data-v="ranch"><img id="usi" alt="" hidden><span id="usn"></span></button><button class="btn c" id="usb" data-a="poke">戳一下</button></div>
   <div class="gw"><button data-a="tab" data-v="ranch" aria-label="看成長"><span class="bt"><span id="grow"></span><span id="cnt"></span></span><i class="hpb"><i id="gb"></i></i></button><button class="btn" id="swap" data-a="swap" hidden>換蛋</button></div>
@@ -210,6 +210,8 @@ dialog::backdrop{background:#3b3535aa}@media(min-width:600px){dialog{margin:auto
  <button class="btn w" id="del" data-a="del" style="color:#A83F30">刪掉這筆</button></div>
  <div class="dwr"><button data-a="drw" aria-expanded="false" id="dwb"><span>錢櫃</span><s></s></button><button data-a="zout"><span>今日結帳</span><i></i></button><b class="cnx" aria-hidden="true" style="font-weight:400">$</b></div>
 </dialog>
+<dialog id="rvd" aria-label="每月回顧"><div class="rvt"><button class="btn" data-a="rvp" data-n="-1" aria-label="上個月">◀</button><h2 id="rvh"></h2><button class="btn" data-a="rvp" data-n="1" aria-label="下個月">▶</button></div>
+ <div class="rvb"><div class="scrn"><canvas id="l7" role="img" aria-label="寵物和這個月的評價"></canvas><div class="lp"><p id="rvw" style="font-size:20px;min-height:28px;text-align:center"></p></div></div><div id="rvg" class="rvg"></div></div><div class="rvf"><button class="btn y w" data-a="rvx">收起來</button></div></dialog>
 <dialog id="zdlg" aria-label="今日結帳"><div class="zp" id="zp"></div></dialog>
 <dialog id="cdlg" aria-label="新增分類"><form id="fc"><div class="bt"><h2>新增分類</h2><button type="button" class="btn" data-a="cclose" aria-label="關閉">✕</button></div>
  <div class="seg" style="grid-template-columns:1fr 1fr;margin:12px 0"><button type="button" class="btn c" data-a="ctype" data-t="e">支出</button><button type="button" class="btn t" data-a="ctype" data-t="i">收入</button></div>
@@ -364,6 +366,18 @@ body{background:var(--mb)}
 .gp>h2:first-child,.gp>h3:first-child{margin:0;padding:0;border-bottom:0}.gp.op>:first-child{border-bottom:3px solid var(--ink);margin-bottom:10px}
 .gh{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:4px 12px;text-align:start}.gh small{margin-left:auto;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:50%}.gh span{white-space:nowrap}
 .gh i{flex:none;width:0;height:0;border:8px solid #0000;border-left:11px solid var(--ink);border-right:0}.op .gh i{border:8px solid #0000;border-top:11px solid var(--ink);border-bottom:0}.gh:active{background:#3b353522}
+</style>
+<style id="revcss">
+#rvd{border:0;padding:max(5px,env(safe-area-inset-top)) 0 0;height:100dvh;max-height:100dvh;overflow:hidden;background:var(--mb)}#rvd[open]{display:flex;flex-direction:column}
+.rvt{flex:none;background:var(--cb0) 0 3px/36px 12px repeat-x,var(--cb0) 18px calc(100% - 3px)/36px 12px repeat-x,var(--md);border:3px solid var(--ink);margin:6px 12px 0;padding:19px 8px;display:grid;grid-template-columns:52px 1fr 52px;align-items:center;text-align:center;color:#FFFDF4;animation:blb 1.2s steps(1) infinite}.rvt h2{font-size:23px;line-height:1.2}.rvt .btn{min-height:40px;padding:0;color:var(--ink)}.rvt .btn:disabled{visibility:hidden}
+.rvb{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:10px 12px 14px}.rvb .scrn{position:relative;margin-bottom:9px}
+.rvc{background:#FFFDF4;border:3px solid var(--ink);padding:9px 13px 11px;margin-bottom:9px}.rvc h3{padding:0 0 3px;font-size:17px;color:var(--soft)}.rvc p.l{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:18px;line-height:1.55}.rvc p.l>:last-child{white-space:nowrap}.rvc .huge{font-size:38px;line-height:1.15}
+.rvm{display:grid;grid-template-columns:66px minmax(0,1fr);gap:12px;align-items:center}.rvm+.rvm{border-top:2px dashed #3b353555;margin-top:9px;padding-top:9px}.rvm .pi{width:66px;height:66px;background:var(--lcd);border:3px solid var(--ink);display:grid;place-items:center}.rvm .pi img{width:52px;height:52px;object-fit:contain}.rvm b{font-weight:400;font-size:20px;display:block;line-height:1.3;overflow-wrap:anywhere}.rvm span{font-size:16px;color:var(--soft);line-height:1.35;display:block}
+.rvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.rvs div{text-align:center;border:2px solid var(--ink);padding:5px 2px 6px;font-size:15px;line-height:1.3;background:#FFEFD2}.rvs b{display:block;font-weight:400;font-size:25px;line-height:1.25}
+.rvl{display:flex;flex-wrap:wrap;gap:6px}.rvl img{width:48px;height:48px;background:var(--lcd);border:2px solid var(--ink)}
+.rvg>*{visibility:hidden}.rvg>.on{visibility:visible;animation:rvp .18s steps(3) both}@keyframes rvp{from{transform:translateY(12px)}to{transform:none}}
+.rvf{flex:none;padding:8px 12px max(12px,env(safe-area-inset-bottom));border-top:3px solid var(--ink)}.rvf .btn{min-height:46px;font-size:21px}.rvq{background:#FFF2A5}#rvgo{margin:4px 0 10px;min-height:48px}#rvr.us>button:first-child span{white-space:nowrap}
+@media(min-width:600px){#rvd{height:min(860px,100dvh);border:4px solid var(--ink)}}
 </style>
 <script src="vendor/fb.js?v=c7205714" defer></script>
 <script>
@@ -1082,7 +1096,7 @@ const SND={tap:[[1480,22]],num:[[1760,20]],ok:[[1319,45],[1760,70]],no:[[330,80]
  grad:[[784,110],[784,55],[784,55],[1047,220],[988,110],[1047,110],[1175,220],[1047,110],[1319,360]],coin:[[1976,45],[2637,150]],
  ring:[[2637,50],[0,14],[2637,150],[180,20],[130,26],[0,16],[1976,40],[2637,110]],drw:[[2637,40],[0,10],[170,24],[130,24],[110,30]],shut:[[130,24],[170,24],[90,40]],bil:[[620,26,980],[0,10],[740,22]],cn:[[2349,22],[2960,46]],turn:[[700,16],[0,50],[520,16],[0,70],[920,24]],prn:Array(14).fill([[1180,12],[0,24],[990,12],[0,22]]).flat(),
  v_dot:[[1760,45,2489],[0,25],[1760,45,2489],[0,25],[2093,60,2794]],v_stripe:[[784,70,1175],[1175,170,698]],v_star:[[1319,35,1760],[0,60],[1319,35,1760],[0,60],[1568,50,2093]],v_bolt:[[196,90,262],[262,220,110]],v_peng:[[587,70,440],[0,30],[587,70,440]],v_boo:[[523,170,784],[784,240,392]],v_frog:[[147,45],[175,45],[147,45],[0,60],[147,45],[175,60]],v_capy:[[294,130,262],[0,30],[262,180,220]],
- h_bonk:[[0,130],[1175,16],[392,30],[220,60,130],[0,10],[180,30]],h_slash:[[0,90],[2349,70,600],[523,24],[784,30]],h_stab:[[0,110],[784,40,1760],[440,22],[330,30]],h_sweep:[[0,60],[700,45,1100],[0,25],[700,45,1100],[0,25],[440,40]],h_cast:[[1568,35],[2093,35],[2637,35],[3136,60],[0,30],[880,40]],h_fire:[[330,60,760],[260,50,620],[0,20],[523,30],[196,60]],h_sing:[[784,55],[988,55],[1319,90],[0,15],[1568,90]],roar:[[110,90,175],[175,240,92],[0,30],[123,60,160],[147,260,78]],
+ stamp:[[180,40],[110,70],[0,60],[1568,50],[2093,120]], h_bonk:[[0,130],[1175,16],[392,30],[220,60,130],[0,10],[180,30]],h_slash:[[0,90],[2349,70,600],[523,24],[784,30]],h_stab:[[0,110],[784,40,1760],[440,22],[330,30]],h_sweep:[[0,60],[700,45,1100],[0,25],[700,45,1100],[0,25],[440,40]],h_cast:[[1568,35],[2093,35],[2637,35],[3136,60],[0,30],[880,40]],h_fire:[[330,60,760],[260,50,620],[0,20],[523,30],[196,60]],h_sing:[[784,55],[988,55],[1319,90],[0,15],[1568,90]],roar:[[110,90,175],[175,240,92],[0,30],[123,60,160],[147,260,78]],
  pig:[[330,40,262],[0,20],[330,40,262],[0,40],[1976,35],[2637,45],[0,20],[1976,35],[2637,90]],leaf:[[1400,18],[0,22],[1100,18],[0,22],[1300,18],[0,22],[900,18],[0,30],[1568,40],[2093,80]],
  stk:[[190,14],[0,10],[150,12]],mot:[[220,26],[247,26]],dwn:[[880,420,294]],grb:[[392,22],[0,18],[294,30]],upp:[[330,60,440],[0,20],[440,60,587],[0,20],[587,90,880]]};
 let AC=null,sv=(()=>{try{return localStorage.getItem('mp-sd')??'1'}catch(e){return'1'}})(),sEnd=0,sN=[];
@@ -1152,7 +1166,7 @@ function paintW(){const own=cfg().loot||{};$('#wl').innerHTML=Object.keys(SLOT).
 async function saveFile(n,t,type){const f=new File([t],n,{type});if(/iPhone|iPad|Android/i.test(navigator.userAgent)&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return true}catch(e){if(e?.name=='AbortError')return false}}
  const u=URL.createObjectURL(f),l=document.createElement('a');l.href=u;l.download=n;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),9e3);return true}
 const needBk=()=>{const m=today().slice(0,7);return live&&cfg().bk!=m&&S.some(e=>e.d.slice(0,7)<m)};let BF=null;
-function paintUs(){if($('#wdlg').open){const q=[...$$('#wdlg .chips')].map(x=>x.scrollLeft);paintW();$$('#wdlg .chips').forEach((x,i)=>x.scrollLeft=q[i]||0)}$('#bkr').hidden=!needBk()||!!dues().length;const b=$('#us');if(!b)return;b.hidden=!PL;if(PL){const f=fed2();$('#usn').textContent=PT?`${mate()}${f?'今天餵過了':'今天還沒餵'}`:'等對方打開記帳本';const k=look2(PT?.pet);$('#usi').hidden=!k;if(k){const s=spu(k);if($('#usi').getAttribute('src')!=s)$('#usi').src=s}$('#usb').textContent=f?'摸摸牠':'戳一下'}
+function paintUs(){if($('#wdlg').open){const q=[...$$('#wdlg .chips')].map(x=>x.scrollLeft);paintW();$$('#wdlg .chips').forEach((x,i)=>x.scrollLeft=q[i]||0)}{const m=rvDue();$('#rvr').hidden=!m||!!dues().length;if(m){$('#rvr').dataset.m=m;$('#rvn').textContent=`${+m.slice(5)} 月過關了！`}$('#bkr').hidden=!needBk()||!!dues().length||!!m}const b=$('#us');if(!b)return;b.hidden=!PL;if(PL){const f=fed2();$('#usn').textContent=PT?`${mate()}${f?'今天餵過了':'今天還沒餵'}`:'等對方打開記帳本';const k=look2(PT?.pet);$('#usi').hidden=!k;if(k){const s=spu(k);if($('#usi').getAttribute('src')!=s)$('#usi').src=s}$('#usb').textContent=f?'摸摸牠':'戳一下'}
  $('#u0').hidden=!!PL;$('#u1').hidden=!PL;if(PL)$('#u1n').textContent=`正在和${mate()}一起養`;if(document.activeElement!=$('#nk'))$('#nk').value=nick();$('#ml').textContent=who.mail||''}
 Object.assign(LATE,{sv(b){sv=b.dataset.v;try{localStorage.setItem('mp-sd',sv)}catch(e){}render();snd('pat')},dress(){if(petOf().none)return pickDlg();paintW();$('#wdlg').showModal()},wclose(){$('#wdlg').close()},
  async backup(){if(!S.length)return toast('還沒有帳目');const b={};for(const m in base)for(const i in base[m])if(base[m][i])(b[m]??={})[i]=base[m][i];const c={...conf};delete c.code;if(await saveFile(`錢錢雞備份_${today()}.txt`,JSON.stringify({v:1,base:b,conf:c}),'text/plain')){putCfg({bk:today().slice(0,7),bkd:today()});toast('備份檔做好了，記得放在找得到的地方')}},
@@ -1490,7 +1504,7 @@ function render(){
   const r=Object.entries(cs).sort((a,b)=>b[1]-a[1]);
   const tp=r.length>6?r.slice(0,5).concat([['',r.slice(5).reduce((s,x)=>s+x[1],0)]]):r,G=tp.map(([id,a],q)=>({id,a,q:id?q:5,n:id?catOf({c:id}).n:'其他小筆',p:Math.round(a/o*100)}));
   const six6=[5,4,3,2,1,0].map(q=>shiftM(ym,-q)).map(q=>[q,tot(inM(q),'e')]),sm=Math.max(...six6.map(x=>x[1])),six=six6.filter(x=>x[1]).length>1?`<h3>這半年</h3><div class="six">${six6.map(([q,a])=>`<button data-a="gom" data-m="${q}" class="${q==ym?'on':''}" aria-label="${+q.slice(5)}月 ${$$$(a)}"><em>${a?a>=1e4?(a/1e4).toFixed(1).replace('.0','')+'萬':a.toLocaleString('en-US'):''}</em><i style="height:${a?Math.max(3,a/sm*84):0}px"></i><span>${+q.slice(5)}月</span></button>`).join('')}</div>`:'';
-  $('#chart').innerHTML=`<p>花了 <span class="huge">${$$$(o)}</span></p><p class="sub">${pv?`跟上個月${cut=='31'?'':'同一天'}比，${df?(df>0?'多':'少')+'花 '+$$$(Math.abs(df)):'剛好一樣'}`:'上個月沒有紀錄可以比'}</p>
+  $('#chart').innerHTML=`<button class="btn y w" id="rvgo" data-a="rvo" data-m="${ym}">看 ${+ym.slice(5)} 月回顧</button><p>花了 <span class="huge">${$$$(o)}</span></p><p class="sub">${pv?`跟上個月${cut=='31'?'':'同一天'}比，${df?(df>0?'多':'少')+'花 '+$$$(Math.abs(df)):'剛好一樣'}`:'上個月沒有紀錄可以比'}</p>
   <h3>什麼占最多</h3><div class="pie"><canvas id="pie" width="64" height="64" role="img" aria-label="${h(G.map(x=>x.n+x.p+'%').join('、'))}"></canvas><div id="pc"></div></div><p class="sub" style="text-align:center">點圓餅或下面的分類看明細</p>
   ${r.map(([id,a],q)=>{const c=catOf({c:id}),w=Math.round(a/o*100);return`<button class="cat" data-a="inCat" data-id="${h(id)}"><img src="${ic(c.i)}" alt=""><span><span class="bt"><span>${h(c.n)}</span><span>${$$$(a)}　${w||'不到 1'}%</span></span><u style="width:${Math.max(1,a/r[0][1]*100)}%;background:${q<(r.length>6?5:6)?PC[q]:PC[5]}"></u></span></button>${inC==id?`<div class="box" style="margin-bottom:8px">${M.filter(e=>e.t=='e'&&e.c==id).map(e=>entry(e,1)).join('')}</div>`:''}`}).join('')}
   <h3>每天花多少</h3>
@@ -1656,6 +1670,45 @@ const tab=v=>{if(document.body.dataset.v=='day'&&v!='day')hy=scrollY;B=null;act=
  for(const q of['#fn','#shs']){const g=$(q).closest('.gp');g.classList.add('op');g.querySelector('.gh').setAttribute('aria-expanded',true)}}
 // 標題右邊寫現在選了什麼，不用點開也看得到
 function sumGp(){$$('#set .gp').forEach(g=>{const q=x=>g.querySelector(x),p=q('.chips [aria-pressed=true],.shs [aria-pressed=true]');q('.gh small').textContent=q('#u1')?PL?`和${mate()}`:'還沒邀請':q('#bud')&&cfg().budget?$$$(cfg().budget):p?p.textContent:q('#pname')?q('#pname').value:q('#bd')?q('#bd').value||'還沒填':q('#m1')?`${$$$(big1())}、${$$$(big2())}`:q('#recl')?recs().length?`${recs().length} 筆`:'還沒有':''})}
+/* ---------- 每月回顧：做成遊戲過關的結算畫面 ---------- */
+// 評價只看有沒有記帳，不看花多少；剛開始用的那個月從第一筆那天算起
+const RK={S:['超級勤勞！幾乎天天都有記',' ###### /########/##    ##/##      / ###### /      ##/##    ##/########/ ###### '],A:['很棒！大部分的日子都記了','  ####  / ###### /##    ##/##    ##/########/########/##    ##/##    ##/##    ##'],B:['不錯喔，有一半左右','####### /########/##    ##/##    ##/####### /##    ##/##    ##/########/####### '],C:['有記就很好，下個月再來',' ###### /########/##    ##/##      /##      /##      /##    ##/########/ ###### ']};
+const firstD=()=>S.reduce((a,e)=>!a||e.d<a?e.d:a,''),rvDue=()=>{if(!live)return'';const t=today(),m=t.slice(0,7),[y,q]=m.split('-').map(Number),last=+t.slice(8)==new Date(y,q,0).getDate(),x=last?m:+t.slice(8)<=7?shiftM(m,-1):'';return x&&cfg().rv!=x&&S.some(e=>e.d.startsWith(x)&&e.t=='e')?x:''};
+let RV={},rvt=[];
+function rvData(m){const t=today(),now=m==t.slice(0,7),[y,q]=m.split('-').map(Number),n=new Date(y,q,0).getDate(),end=now?t:`${m}-${p2(n)}`,f=firstD(),st=f>m+'-01'?f:m+'-01',M=S.filter(e=>e.d>=m+'-01'&&e.d<=end),X=M.filter(e=>e.t=='e'),has=[...logged()].filter(d=>d>=st&&d<=end).sort(),days=Math.max(1,Math.round((D(end)-D(st))/864e5)+1),rt=has.length/days,o=tot(X,'e'),i=tot(M,'i');
+ const pm=shiftM(m,-1),pv=S.filter(e=>e.t=='e'&&e.d.startsWith(pm)&&(!now||e.d.slice(8)<=end.slice(8))),po=tot(pv,'e'),cnt=(l,k)=>{const c={};l.forEach(e=>{const z=k(e);if(z)(c[z]??=[0,0])[0]++,c[z][1]+=e.a});return Object.entries(c).sort((a,b)=>b[1][0]-a[1][0]||b[1][1]-a[1][1])};
+ const mon=cnt(X,moOf)[0],big=X.reduce((a,e)=>!a||e.a>a.a?e:a,null),by=cnt(X,e=>e.d).sort((a,b)=>b[1][1]-a[1][1])[0],fav=cnt(X.filter(e=>e.n&&!e.ig),e=>e.n)[0],c1=Object.fromEntries(cnt(X,e=>e.c)),c0=Object.fromEntries(cnt(pv,e=>e.c));
+ const df=po?[...new Set([...Object.keys(c1),...Object.keys(c0)])].map(k=>[k,(c1[k]?.[1]||0)-(c0[k]?.[1]||0)]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0]:null;
+ let run=0,best=0,pd='';has.forEach(d=>{run=pd&&shift(pd,1)==d?run+1:1;best=Math.max(best,run);pd=d});
+ const hr=cnt(X.filter(e=>e.at&&iso(new Date(e.at))==e.d),e=>{const h=new Date(e.at).getHours();return h<5?'半夜':h<11?'早上':h<14?'中午':h<18?'下午':h<23?'晚上':'深夜'})[0];
+ const lo=Object.entries(cfg().loot||{}).filter(([k,v])=>LOOT[k]&&v?.d?.startsWith(m)).map(x=>x[0]),gr=Object.values(cfg().pets||{}).filter(g=>g?.end?.startsWith(m)),dd=PL&&PT?PT.days?.[m]||{}:null;
+ return{m,q,now,days,has:has.length,rk:rt>=.9?'S':rt>=.7?'A':rt>=.4?'B':'C',o,i,po,X,mon,big,by,fav:fav&&fav[1][0]>1?fav:null,cs:Object.entries(c1).sort((a,b)=>b[1][1]-a[1][1]).slice(0,3),df,best,hr,lo,gr,z:Object.keys(zero).filter(d=>d.startsWith(m)&&d<=end).length,lv:[1,2].map(v=>X.filter(e=>lvOf(e)==v).length),both:dd?has.filter(d=>dd['d'+d.slice(8)]).length:-1,won:(cfg().mb||{})[m]||PT?.mb?.[m]}}
+function rvHtml(d){const L=(a,b)=>`<p class="l"><span>${a}</span><span>${b}</span></p>`,C=(t,b,k='')=>`<div class="rvc ${k}">${t?`<h3>${t}</h3>`:''}${b}</div>`,md=s=>`${+s.slice(5,7)}/${+s.slice(8)}`,nm=e=>h(e.n||catOf(e).n),P=(img,b,t)=>`<div class="rvm"><div class="pi"><img src="${img}" alt=""></div><div><b>${b}</b><span>${t}</span></div></div>`;
+ if(!d.X.length)return C('','<p style="text-align:center">這個月沒有支出，是和平的一個月</p>');
+ const g=d.o-d.po,R=[];
+ R.push(C(d.now?`${d.q} 月到今天花了`:`${d.q} 月總共花了`,`<p class="huge" id="rvo1">${$$$(d.o)}</p><p class="sub">${d.po?`跟上個月${d.now?'同一天':''}比，${g?(g>0?'多':'少')+'花 '+$$$(Math.abs(g)):'剛好一樣'}`:'上個月沒有紀錄可以比'}</p>${d.i?L('收入','+'+$$$(d.i))+L(d.i>=d.o?'留下來':'超過收入',$$$(Math.abs(d.i-d.o))):''}`));
+ R.push(C('戰績',`<div class="rvs"><div>打倒<b>${d.X.length}</b>隻怪</div><div>巨大怪<b>${d.lv[0]}</b>隻</div><div>大魔王級<b>${d.lv[1]}</b>隻</div></div>`));
+ {const mo=MO[d.mon[0]],e=d.big,k=moOf(e);R.push(C('遇到的怪',P(spu('m_'+d.mon[0]),mo[0],`最常出現，來了 ${d.mon[1][0]} 次，共 ${$$$(d.mon[1][1])}`)+P(spu('m_'+k),`${nm(e)} ${$$$(e.a)}`,`最大的一隻，${md(e.d)} 的${MO[k][0]}`)))}
+ R.push(C('錢都去哪了',d.cs.map(([c,[n,a]],i)=>`<button class="cat" data-a="rvc" data-id="${h(c)}"><img src="${ic(catOf({c}).i)}" alt=""><span><span class="bt"><span>${h(catOf({c}).n)}</span><span>${$$$(a)}　${Math.round(a/d.o*100)||'不到 1'}%</span></span><u style="width:${Math.max(2,a/d.cs[0][1][1]*100)}%;background:${PC[i]}"></u></span></button>`).join('')));
+ {const l=[];if(d.fav)l.push(L(`最常買「${h(d.fav[0])}」`,`${d.fav[1][0]} 次，${$$$(d.fav[1][1])}`));if(d.df&&d.df[1])l.push(L(`跟上個月差最多：${h(catOf({c:d.df[0]}).n)}`,`${d.df[1]>0?'＋':'−'}${$$$(Math.abs(d.df[1]))}`));l.push(L('最花錢的一天',`${md(d.by[0])}，${$$$(d.by[1][1])}`));if(d.hr)l.push(L('最常記帳的時間',d.hr[0]));if(d.z)l.push(L('沒花錢的日子',`${d.z} 天`));l.push(L('最長連續記帳',`${d.best} 天`));R.push(C('小發現',l.join('')))}
+ {const l=[];if(d.gr.length)l.push(`<p>${d.gr.map(g=>h(g.name)).join('、')}畢業了，搬去牧場</p>`);if(d.won)l.push(`<p>打倒「${MB[d.q][0]}」，拿到獎盃</p>`);if(d.lo.length)l.push(`<p style="margin-bottom:5px">拿到 ${d.lo.length} 個寶物</p><div class="rvl">${d.lo.map(k=>`<img src="${lpic(k)}" alt="${LOOT[k][0]}" title="${LOOT[k][0]}">`).join('')}</div>`);if(l.length)R.push(C('冒險收穫',l.join('')))}
+ if(d.both>=0)R.push(C(`和${h(mate())}的默契`,`<p>${d.both?`有 <span style="font-size:26px">${d.both}</span> 天兩個人都記了帳${d.both>=20?'，超有默契！':''}`:'這個月還沒有同一天都記帳'}</p>`,'rvq'));
+ return R.join('')}
+const L7=LCD($('#l7'),57,34,12);
+function drawRv(){const d=RV,L=L7,p=petState(),k=look(p),t=still?9:(performance.now()-d.t0)/1000,H=SP[k].length;L.clear();if(!d.m)return L.show();
+ const jump=!still&&t>1.2?Math.round(Math.abs(Math.sin(t*4))*3):0;if(!still&&t<30||still)for(let i=0;i<14;i++){const y=((still?i*7:t*(6+i%3*2)+i*9)%30)|0;L.dot((i*13+((t*2|0)+i)%2)%57,y,i%2?1:.5)}
+ L.sp(k,4,31-H-jump,{mask:1});
+ if(d.X?.length&&d.mon){const q=sqz('m_'+d.mon[0]);L.sp(q,24-(wd(q)>>1),31-SP[q].length,{v:.5})}
+ // 評價：從上面蓋章蓋下來
+ const u=Math.min(1,Math.max(0,(t-.7)/.18)),R=RK[d.rk][1].split('/');if(t>.7){const oy=Math.round(6-(1-u)*26),ox=37;L.box(ox-2,oy-2,20,22,0);R.forEach((r,j)=>[...r].forEach((c,i)=>{if(c=='#')L.box(ox+i*2,oy+j*2,2,2,1)}));if(u==1&&t<1.1)for(const[a,b,e,f]of[[33,6,30,3],[33,15,29,15],[33,24,30,27]])L.line(a,b,e,f)}
+ L.line(0,31,56,31);for(let x=1;x<57;x+=4)L.dot(x,33);L.show()}
+function rvShow(m){rvt.forEach(clearTimeout);rvt=[];const d=RV={...rvData(m),t0:performance.now()},G=$('#rvg');$('#rvh').textContent=`${d.q} 月${d.now?'回顧':'過關！'}`;$('#rvw').textContent=`記帳 ${d.has} / ${d.days} 天`;G.innerHTML=rvHtml(d);
+ $('[data-a=rvp][data-n="-1"]').disabled=!S.some(e=>e.d<m+'-01');$('[data-a=rvp][data-n="1"]').disabled=m>=today().slice(0,7);$('.rvb').scrollTop=0;const K=[...G.children];
+ if(still){K.forEach(x=>x.classList.add('on'));$('#rvw').textContent=RK[d.rk][0];drawRv();return}
+ snd('chest');rvt.push(setTimeout(()=>{snd('stamp');$('#rvw').textContent=RK[d.rk][0]},720));
+ K.forEach((x,i)=>rvt.push(setTimeout(()=>{x.classList.add('on');if(i<3)snd('cn')},1150+i*170)));
+ rvt.push(setTimeout(()=>snd('win'),1150+3*170));clearInterval(RV.iv);const iv=setInterval(()=>{if(!$('#rvd').open||RV!==d)return clearInterval(iv);if(!document.hidden)drawRv()},70);drawRv()}
+Object.assign(LATE,{rvo(b){const m=b.dataset.m||b.closest('#rvr')?.dataset.m||ym;if(m==rvDue())putCfg({rv:m});if(!$('#rvd').open)$('#rvd').showModal();rvShow(m)},rvp(b){rvShow(shiftM(RV.m,+b.dataset.n))},rvx(){$('#rvd').close()},rvc(b){const m=RV.m;$('#rvd').close();ym=m;inC=b.dataset.id;tab('stat')}});
 const A={...LATE,
  tab:b=>tab(b.dataset.v),home(){tab('day')},
  prev(){if(step2(-1))return;B=null;day=shift(day,-1);ym=day.slice(0,7);render()},next(){if(step2(1))return;B=null;day=shift(day,1);ym=day.slice(0,7);render()},
