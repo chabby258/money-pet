@@ -1651,7 +1651,9 @@ const tab=v=>{if(document.body.dataset.v=='day'&&v!='day')hy=scrollY;B=null;act=
  Object.assign(LATE,{dol:b=>grab(+b.dataset.n,1)});new ResizeObserver(()=>busy||put1()).observe(W);
  // 設定頁一格一格分開放
  const c=$('#set .card');let g;for(const n of[...c.childNodes]){if(/^H[23]$/.test(n.nodeName)){g=document.createElement('div');g.className='gp';c.insertBefore(g,n);const t=n.textContent;n.innerHTML='<button class="gh" data-a="gp" aria-expanded="false"><span></span><small></small><i></i></button>';n.querySelector('span').textContent=t}if(g)g.append(n)}
- Object.assign(LATE,{gp(b,e,on){const g=b.closest('.gp'),o=g.classList.toggle('op',on);g.querySelector('.gh').setAttribute('aria-expanded',o)}})}
+ Object.assign(LATE,{gp(b,e,on){const g=b.closest('.gp'),o=g.classList.toggle('op',on);g.querySelector('.gh').setAttribute('aria-expanded',o)}});
+ // 寵物的名字、外殼常用，一進來就打開
+ for(const q of['#fn','#shs']){const g=$(q).closest('.gp');g.classList.add('op');g.querySelector('.gh').setAttribute('aria-expanded',true)}}
 // 標題右邊寫現在選了什麼，不用點開也看得到
 function sumGp(){$$('#set .gp').forEach(g=>{const q=x=>g.querySelector(x),p=q('.chips [aria-pressed=true],.shs [aria-pressed=true]');q('.gh small').textContent=q('#u1')?PL?`和${mate()}`:'還沒邀請':q('#bud')&&cfg().budget?$$$(cfg().budget):p?p.textContent:q('#pname')?q('#pname').value:q('#bd')?q('#bd').value||'還沒填':q('#m1')?`${$$$(big1())}、${$$$(big2())}`:q('#recl')?recs().length?`${recs().length} 筆`:'還沒有':''})}
 const A={...LATE,
