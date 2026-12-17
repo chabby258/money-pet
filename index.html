@@ -172,6 +172,7 @@ body:not([data-v=day]) #day.pg,body:not([data-v=adv]) #adv,body:not([data-v=cal]
  <h3>外殼</h3><div class="shs" id="shs"></div>
  <h3>我的生日</h3><form class="ln" id="fd"><input class="in" id="bd" placeholder="月/日，例如 3/25" aria-label="我的生日" autocomplete="off" maxlength="5"><button class="btn y">存起來</button></form>
  <h3>按鍵上的字</h3><div class="chips" id="ktx"><button data-a="ktx" data-v="on">一直有</button><button data-a="ktx" data-v="auto">要用才有</button><button data-a="ktx" data-v="off">不要</button></div>
+ <h3>動畫</h3><div class="chips" id="anx"><button data-a="anx" data-v="on">會動</button><button data-a="anx" data-v="off">不要動</button></div>
  <h3>每月預算</h3><div class="chips" id="bon"><button data-a="bon" data-v="0">不設，只記錄</button><button data-a="bon" data-v="1">開啟預算</button></div><form class="ln" id="fb"><input class="in" id="bud" inputmode="numeric" placeholder="例如 15000" aria-label="每月預算金額" autocomplete="off"><button class="btn c">存起來</button></form><p class="sub">預算跟打怪沒有關係，隨時可以開關。</p>
  <h3>怪獸大小</h3><p class="sub">看「一筆」花多少，不是累計。</p><form id="fm"><div class="ln"><label for="m1" style="flex:1">巨大怪，一筆滿</label><input class="in" id="m1" inputmode="numeric" autocomplete="off" style="width:120px"></div><div class="ln"><label for="m2" style="flex:1">大魔王，一筆滿</label><input class="in" id="m2" inputmode="numeric" autocomplete="off" style="width:120px"></div><button class="btn y">存起來</button></form>
  <h3>每月固定帳</h3><p class="sub">到了那天首頁會問你，按一下就記好，金額也可以當場改。</p><p id="recsum"></p><div id="recl"></div><button class="btn y" data-a="recnew">＋ 新增固定帳</button>
@@ -389,7 +390,7 @@ function LCD(cv,W,H,u){cv.width=W*u;cv.height=H*u;const g=cv.getContext('2d'),bg
  inv(){for(let i=0;i<a.length;i++)a[i]=a[i]>.5?0:1},box(x,y,w,h,v){for(let j=0;j<h;j++)for(let i=0;i<w;i++)o.dot(x+i,y+j,v)},show(){g.drawImage(bg,0,0);for(const s of[1,0])for(let i=0;i<a.length;i++)if(a[i]){const x=i%W*u,y=(i/W|0)*u;if(s){if(a[i]>.5){g.fillStyle='#96A073';g.fillRect(x+2,y+2,u-1,u-1)}}else{const m=a[i];g.fillStyle=`rgb(${191-144*m|0},${202-149*m|0},${149-110*m|0})`;g.fillRect(x,y,u-1,u-1)}}}};return o}
 // 螢幕小圖示
 Object.assign(SP,{k_feed:'.K.K.K./......./KKKKKKK/K.....K/.K...K./..KKK..'.split('/'),k_snack:'..KKK../.K...KK/K.K..K./K...K.K/.K...K./..KKK..'.split('/'),k_game:'..K.K../.KK.KK./KKK.KKK/.KK.KK./..K.K../.......'.split('/'),k_bath:'.K..K../...K..K/......./KKKKKKK/K.....K/.KKKKK.'.split('/'),k_pat:'..K.K../.KKKKK./.KKKKK./.KKKKK./..KKK../...K...'.split('/')});
-const L0=LCD($('#l1'),50,40,8),L1={...L0,dot:(x,y,v)=>L0.dot(x+5,y+4,v),sp:(n,x,y,o)=>L0.sp(n,x+5,y+4,o),line:(a,b,c,d,v)=>L0.line(a+5,b+4,c+5,d+4,v),box:(x,y,w,h,v)=>L0.box(x+5,y+4,w,h,v)},L3=LCD($('#l3'),57,48,12),L4=LCD($('#l4'),57,30,12),L6=LCD($('#l6'),57,43,12),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const L0=LCD($('#l1'),50,40,8),L1={...L0,dot:(x,y,v)=>L0.dot(x+5,y+4,v),sp:(n,x,y,o)=>L0.sp(n,x+5,y+4,o),line:(a,b,c,d,v)=>L0.line(a+5,b+4,c+5,d+4,v),box:(x,y,w,h,v)=>L0.box(x+5,y+4,w,h,v)},L3=LCD($('#l3'),57,48,12),L4=LCD($('#l4'),57,30,12),L6=LCD($('#l6'),57,43,12),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,still=(()=>{try{return localStorage.getItem('mp-an')=='off'}catch(e){return false}})();
 /* ---------- 怪獸：每種花費都是自己的怪，長相、動作、場景、打法都不同 ---------- */
 Object.assign(SP,Object.fromEntries(Object.entries({
 play:`....KKKKKKK....
@@ -889,7 +890,7 @@ const CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',mk8=()=>[...crypto.getRandomValues(n
 const ilink=c=>`${location.origin}${location.pathname}?openExternalBrowser=1#i=${c}`;
 function paintUs(){const b=$('#us');if(!b)return;b.hidden=!PL;if(PL){const f=fed2();$('#usn').textContent=PT?`${mate()}${f?'今天餵過了':'今天還沒餵'}`:'等對方打開記帳本';const k=look2(PT?.pet);$('#usi').hidden=!k;if(k){const s=spu(k);if($('#usi').getAttribute('src')!=s)$('#usi').src=s}$('#usb').textContent=f?'摸摸牠':'戳一下'}
  $('#u0').hidden=!!PL;$('#u1').hidden=!PL;if(PL)$('#u1n').textContent=`正在和${mate()}一起養`;if(document.activeElement!=$('#nk'))$('#nk').value=nick();$('#ml').textContent=who.mail||''}
-Object.assign(LATE,{
+Object.assign(LATE,{anx(b){try{localStorage.setItem('mp-an',b.dataset.v)}catch(e){}location.reload()},
  // 直接換頁到 Google，選好帳號再回來，不開跳出視窗
  login(){const st=mk8()+mk8();jset('mp-s',[].concat(jget('mp-s',[]),st).slice(-5));$('#lg').classList.add('w8');$('#lgz').textContent='正在打開 Google…';location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:GID,redirect_uri:location.origin+location.pathname.replace(/index\.html$/,''),response_type:'token',scope:'openid email profile',prompt:'select_account',state:st})},
  async logout(){if(Object.keys(OQ).length)return toast('還有帳沒傳完，等網路順了再登出');await FB.logout();['mp-c','mp-q'].forEach(k=>jset(k,null));location.reload()},
@@ -1030,7 +1031,7 @@ function drawKO(L,m,mw){const big=mw>21,H=SP[m].length,q=still?9:koT(),pre=koPre
  if(gone&&(q*14|0)%2)return;const top=tilt(L,m,cx,an,up,sq);puff(L,cx,H,f-T);if(f>T+.5)dizzy(L,cx,Math.max(13,top-3))}
 function drawLost(L,k){const q=still?9:(performance.now()-B.l0)/1000,big=0,[dx,an,up,sq]=fall(q,-1,0),H=SP[k].length,cx=Math.max(H/2+1,10+dx*.4),top=tilt(L,k,cx,an,up,sq);puff(L,cx,H,q-.5);if(q>1)dizzy(L,cx,Math.max(13,top-3));
  const u=Math.min(1,q/.6),sx=20+u*9,sy=39-Math.sin(u*Math.PI)*12,g=u*Math.PI*2.03;L.line(sx-Math.cos(g)*5,sy-Math.sin(g)*5,sx+Math.cos(g)*5,sy+Math.sin(g)*5);L.line(sx-Math.cos(g)*2-Math.sin(g)*2,sy-Math.sin(g)*2+Math.cos(g)*2,sx-Math.cos(g)*2+Math.sin(g)*2,sy-Math.sin(g)*2-Math.cos(g)*2)}
-let kl=0;const koLoop=ms=>{clearInterval(kl);if(still)return;const e=performance.now()+ms;kl=setInterval(()=>{if(!B||performance.now()>e){clearInterval(kl);return}drawAdv()},33)};
+let kl=0;const koLoop=ms=>{clearInterval(kl);if(still)return;const e=performance.now()+ms;let lt=0;const id=kl=setInterval(()=>go(),40),go=()=>{if(id!=kl)return false;if(!B||performance.now()>e){clearInterval(id);return false}if(performance.now()-lt>28){lt=performance.now();drawAdv()}return true},f=()=>{if(go())requestAnimationFrame(f)};requestAnimationFrame(f)};
 function drawAdv(){const p=petState(),k=look(p),L=L3,fr=still?0:T%2,w=wear('w');L.clear();const bt=B&&B.mo,t=bt?still?0:bT():0;
  if(bt)scene(L,B.mo[2],t);else{const c=B?0:T>>2;for(const[a,b]of[[12,14],[24,17],[46,13]]){const x=((a-c)%60+60)%60-2;L.line(x,b,x+6,b,.45);L.line(x+2,b-1,x+4,b-1,.45)}}
  const hit=B&&B.st>0,ow=B&&B.ow>0,x=B?(hit?8:ow?-2:1):8,y=41-SP[k].length-(B?(hit?1:0):fr);
@@ -1058,7 +1059,7 @@ function drawAdv(){const p=petState(),k=look(p),L=L3,fr=still?0:T%2,w=wear('w');
   else for(const[z,h]of zs){const a=Math.round(z),w=Math.round(h),q=Math.floor(perf());L.box(a-w,44,w*2+1,3,.45);L.box(a-q,43,q*2+1,4,.95)}
   if(!gone){const q=Math.round(cur());L.box(q-1,42,3,1,1);L.box(q,42,1,6,1)}}
  else for(let x=0;x<57;x++)for(let y=43;y<48;y++)if(((x+(B?0:T))*7+y*13)%11==0)L.dot(x,y,.6);
- if(hit&&B.crit&&B.st>3||bt&&!B.done&&!still&&(B.g=='dark'&&t%2.4<.7||B.lv==2&&t<1&&t%.34<.17))L.inv();
+ if(hit&&B.crit&&B.st>3||bt&&!B.done&&!still&&(B.g=='dark'&&t%2.4<.7||B.lv==2&&t<1&&t%.34<.17))if(!calm)L.inv();
  L.show()}
 /* 雞窩：左邊金幣堆（存款＋現金）、中間寵物、右邊母雞（股票） */
 function drawAcc(){const L=L4,fr=still?0:T%2,p=petState(),A=accs(),g=A.filter(a=>a.k=='cash'||a.k=='bank').reduce((s,a)=>s+Math.max(0,bal(a)),0),lv=g<=0?0:Math.max(1,Math.min(12,Math.round(Math.log10(g)*3-7)));L.clear();
@@ -1089,8 +1090,14 @@ function hiRanch(e){const c=$('#l5').getBoundingClientRect(),x=(e.clientX-c.left
  if(!b||m>22)return;b.j=7;R.say=1;$('#rs').textContent=b.mt?`${b.name}・${b.kind}・${mate()}${b.mt>1?'畢業的':'養的'}`:b.me?`${b.name}・${b.kind}・還在養`:`${b.name}・${b.kind}・${b.end.replaceAll('-','/')} 畢業`;drawRanch()}
 /* ---------- 打怪：看準時機砍 ---------- */
 const skipKey='doodle-skip',skipDay=()=>{try{return localStorage.getItem(skipKey)==today()}catch(e){return false}};
-let loop=0;const play=()=>{clearInterval(loop);loop=setInterval(()=>{if(!B||B.done&&!B.st&&!B.fade&&!koing()){clearInterval(loop);drawAdv();say();return}if(B.st)B.st--;if(B.ow)B.ow--;if(B.n2>0&&!B.st)B.n2--;if(B.g=='auto'&&!B.done&&bT()>=(B.au||3)){B.au=bT()+3;if(B.hp<B.max){B.hp++;B.msg='自動續訂了！牠補了 1 格血';say()}}drawAdv()},50)};
-function strike(){if(!B||B.done||B.st>2||B.ow||B.n2>0)return;
+// 照真正的時間算，手機省電變慢也一樣打得到
+let loop=0,raf3=0,g0=0;
+const pump=()=>{if(!B)return;const n=Math.min(40,Math.floor((performance.now()-g0)/50));if(n<1)return;g0+=n*50;if(performance.now()-g0>500)g0=performance.now();for(let i=0;i<n;i++){if(B.st>0)B.st--;if(B.ow>0)B.ow--;if(B.n2>0&&!B.st)B.n2--}
+ if(B.g=='auto'&&!B.done&&bT()>=(B.au||3)){B.au=bT()+3;if(B.hp<B.max){B.hp++;B.msg='自動續訂了！牠補了 1 格血';say()}}};
+const playing=()=>B&&!(B.done&&!B.st&&!B.fade&&!koing());
+const play=()=>{clearInterval(loop);cancelAnimationFrame(raf3);g0=performance.now();let lt=0;const go=()=>{if(!playing()){clearInterval(loop);cancelAnimationFrame(raf3);drawAdv();say();return false}const t=performance.now();if(t-lt<30)return true;lt=t;pump();drawAdv();return true};
+ loop=setInterval(go,50);const f=()=>{if(go())raf3=requestAnimationFrame(f)};raf3=requestAnimationFrame(f)};
+function strike(){pump();if(!B||B.done||B.st>2||B.ow||B.n2>0)return;
  if(B.max==1){B.hp=0;B.st=5}
  else{const[d,zh]=still?[3,8]:dist();
   if(d>zh){B.ow=9;B.cb=0;if(B.mb&&--B.hv<=0){B.done=1;B.ow=0;B.lost=1;B.l0=performance.now();koLoop(60000);mbl++;B.msg=`${cfg().name}被打趴了！再來一次`;render();say();return}const hl=B.g=='heal'&&B.hp<B.max;if(hl)B.hp=Math.min(B.max,B.hp+2);B.msg=hl?'揮空了！牠補了 2 格血':'揮空了！被頂了一下';say();return}
@@ -1198,7 +1205,7 @@ function render(){
  $$('#bon button').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.v=='1')==C.bon));$('#fb').hidden=!C.bon;if(document.activeElement!=$('#bud'))$('#bud').value=C.bud||'';if(document.activeElement!=$('#pname'))$('#pname').value=C.name;
  if(document.activeElement!=$('#m1')&&document.activeElement!=$('#m2')){$('#m1').value=big1();$('#m2').value=big2()}
  $('#mine').innerHTML=allCats().filter(c=>c.mine&&!c.off).map(c=>`<div><img src="${ic(c.i)}" alt=""><span>${h(c.n)}<span class="sub">　${c.t=='i'?'收入':'支出'}</span></span><button class="btn" data-a="offcat" data-id="${h(c.id)}">移除</button></div>`).join('')||'<p class="sub">內建的不夠用，可以自己加。</p>';
- $('#where').textContent='帳目存在雲端，在 App 裡只有你自己看得到。用同一個 Google 帳號登入，手機、電腦都是同一本。';paintUs();$('#xr').hidden=!C.xz;pub();if(PL&&live)share();
+ $('#where').textContent='帳目存在雲端，在 App 裡只有你自己看得到。用同一個 Google 帳號登入，手機、電腦都是同一本。';paintUs();$('#xr').hidden=!C.xz;$$('#anx button').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.v=='off')==still));pub();if(PL&&live)share();
  /* 帳戶 */
  const A=accs(),own=A.filter(a=>!debt(a)&&isSet(a)).reduce((s,a)=>s+bal(a),0),owe=A.filter(debt).reduce((s,a)=>s-bal(a),0);
  $('#sum').innerHTML=`<div>我有<b>${A.some(a=>!debt(a)&&isSet(a))?$$$(own):'還沒設定'}</b></div><div>卡費<b>${$$$(owe)}</b></div><div>總資產<b>${A.some(a=>!debt(a)&&isSet(a))?$$$(own-owe):'還沒設定'}</b></div>`;
