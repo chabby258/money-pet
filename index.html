@@ -221,9 +221,9 @@ dialog::backdrop{background:#3b3535aa}@media(min-width:600px){dialog{margin:auto
 <dialog id="idlg" aria-label="邀請另一半"><div class="bt"><h2>邀請另一半</h2><button class="btn" data-a="iclose" aria-label="關閉">✕</button></div><p style="margin-top:8px">把連結傳給對方，用自己的 Google 帳號登入就連上了。</p><output id="ic"></output><p class="sub" style="margin-bottom:10px">也可以請對方在「設定」輸入這組邀請碼，7 天內有效。</p><button class="btn c w big" data-a="isend">傳連結</button></dialog>
 <dialog id="jdlg" aria-label="一起養"><h2 id="jn"></h2><p style="margin:8px 0">兩個人的寵物會住在同一座牧場，月底一起打大魔王。</p><p class="sub" style="margin-bottom:12px">對方看得到：今天有沒有記帳、寵物、獎盃。<br>對方看不到：金額、買了什麼、帳戶。</p><div class="two"><button class="btn" data-a="jno" style="justify-content:center;min-height:48px">先不要</button><button class="btn c" data-a="jyes" style="justify-content:center;min-height:48px">一起養</button></div></dialog>
 <dialog id="odlg" aria-label="搬家"><form id="fo"><div class="bt"><h2>從舊記帳本搬過來</h2><button type="button" class="btn" data-a="oclose" aria-label="關閉">✕</button></div><p class="sub" style="margin:8px 0">打開舊的記帳本，到「設定」最下面按「複製搬家碼」，再貼到這裡。</p><textarea class="in" id="ob" aria-label="搬家碼"></textarea><button class="btn c w big" style="margin-top:8px">搬過來</button></form></dialog>
-<div id="lg" class="w8"><h1>錢錢雞記帳本</h1><div style="position:relative"><img src="img/case-teal.png" alt=""><img src="icon/icon-192.png" alt="" style="position:absolute;left:20.66%;top:26.05%;width:58.68%;height:37.37%;object-fit:cover"></div><p id="lgi" hidden>有人邀請你一起養電子雞！</p><p id="lgw" hidden>這裡不能登入，請按右上角選「用瀏覽器開啟」</p><button class="btn c" id="lgb" data-a="login">用 Google 登入</button><p id="lgz">正在叫醒牠…</p></div>
+<div id="lg" class="w8"><h1>錢錢雞記帳本</h1><div style="position:relative"><img src="img/case-teal.png" alt=""><img src="icon/icon-192.png" alt="" style="position:absolute;left:20.66%;top:26.05%;width:58.68%;height:37.37%;object-fit:cover"></div><p id="lgi" hidden>有人邀請你一起養電子雞！</p><p id="lgw" hidden>這裡不能登入，請按右上角選「用瀏覽器開啟」</p><button class="btn c" id="lgb" data-a="login">用 Google 登入</button><p id="lge" role="alert" hidden></p><p id="lgz">正在叫醒牠…</p></div>
 <div id="toast" role="status" hidden></div>
-<script src="vendor/fb.js" defer></script>
+<script src="vendor/fb.js?v=c7205714" defer></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -847,13 +847,13 @@ function send(k,v){const m=k.slice(0,7),fin=()=>{if(OQ[k]===v){delete OQ[k];save
 function putCfg(c){cpend=mrg(cpend||{},c);const mine=cpend;render();
  chain.cfg=(chain.cfg||Promise.resolve()).then(async()=>{await isReady;await FB.update(cfgPaths(c));conf=mrg(conf,c);saveC()}).catch(()=>toast('設定沒有存成功，請再試一次')).then(()=>{if(cpend===mine)cpend=null;render()})}
 const inv=()=>{const m=location.hash.match(/^#i=([A-Z2-9]{8})$/);if(m){jset('mp-i',m[1]);history.replaceState(null,'',location.pathname)}return jget('mp-i','')};
-const back=()=>{const q=new URLSearchParams(location.hash.slice(1));if(!q.get('state'))return null;const ok=q.get('state')==jget('mp-s','');jset('mp-s',null);history.replaceState(null,'',location.pathname);return ok&&q.get('access_token')?{t:q.get('access_token')}:{e:ok&&q.get('error')=='access_denied'?'':'登入沒有成功，再試一次'}};
+const back=()=>{const q=new URLSearchParams(location.hash.slice(1));if(!q.get('state'))return null;const L=[].concat(jget('mp-s',[])),ok=L.includes(q.get('state'));jset('mp-s',L.filter(x=>x!=q.get('state')));history.replaceState(null,'',location.pathname);return ok&&q.get('access_token')?{t:q.get('access_token')}:{e:ok&&q.get('error')=='access_denied'?'':'登入沒有成功，請再按一次（'+(ok?q.get('error')||'沒有拿到通行證':'頁面過期')+'）'}};
 function open(){const bk=back();
  const iv=inv(),c=jget('mp-c',null);if(c?.u){me=c.u;base=c.base||{};conf=c.conf||{};PT=c.pt;PL=c.pl;const q=jget('mp-q',null);if(q?.u==me){OQ=q.q||{};for(const k in OQ)pend[k]=OQ[k]}mode='db';build();render();show()}
- $('#lgi').hidden=!iv;const go=()=>{if(!window.FB)return login();FB.init(FBC);let w=bk?.t;const on=()=>FB.onUser(u=>u?start(u):w?0:login(bk?.e));if(!w)return on();FB.login(w).catch(()=>{bk.e='登入沒有成功，再試一次'}).then(()=>{w='';on()})};document.readyState=='loading'?document.addEventListener('DOMContentLoaded',go):go()}
+ $('#lgi').hidden=!iv;const go=()=>{if(!window.FB)return login();FB.init(FBC);let w=bk?.t;const on=()=>FB.onUser(u=>u?start(u):w?0:login(bk?.e));if(!w)return on();FB.login(w).catch(e=>{bk.e='登入沒有成功，請再按一次（'+String(e?.code||e?.message||e).replace('auth/','').slice(0,60)+'）'}).then(()=>{w='';on()})};document.readyState=='loading'?document.addEventListener('DOMContentLoaded',go):go()}
 // 確定要給誰看、資料也到了，才把畫面打開，不會先閃一顆預設的蛋
 const show=()=>{document.body.classList.remove('boot');$('#lg').hidden=true};
-function login(er){if(er)setTimeout(()=>toast(er),300);if(me){['mp-c','mp-q'].forEach(k=>jset(k,null));me='';base={};conf={};pend={};PT=PL=null;mode='wait';build();render()}
+function login(er){$('#lge').textContent=er||'';$('#lge').hidden=!er;if(me){['mp-c','mp-q'].forEach(k=>jset(k,null));me='';base={};conf={};pend={};PT=PL=null;mode='wait';build();render()}
  const w=/Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(navigator.userAgent);$('#lgw').hidden=!w;document.documentElement.classList.remove('has');document.body.classList.add('boot');$('#lg').classList.remove('w8');$('#lg').hidden=false}
 function start(u){if(live)return;live=true;$('#lg').classList.add('w8');if(me&&me!=u.uid){base={};conf={};pend={};OQ={};PT=PL=null;mode='load'}me=u.uid;who=u;if(mode!='db')mode='load';render();
  const tm=setTimeout(()=>{late=true;$('#lgz').textContent='連不上雲端，檢查一下網路';render()},10000);let first=1;
@@ -891,7 +891,7 @@ function paintUs(){const b=$('#us');if(!b)return;b.hidden=!PL;if(PL){const f=fed
  $('#u0').hidden=!!PL;$('#u1').hidden=!PL;if(PL)$('#u1n').textContent=`正在和${mate()}一起養`;if(document.activeElement!=$('#nk'))$('#nk').value=nick();$('#ml').textContent=who.mail||''}
 Object.assign(LATE,{
  // 直接換頁到 Google，選好帳號再回來，不開跳出視窗
- login(){const st=mk8()+mk8();jset('mp-s',st);$('#lg').classList.add('w8');$('#lgz').textContent='正在打開 Google…';location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:GID,redirect_uri:location.origin+location.pathname.replace(/index\.html$/,''),response_type:'token',scope:'openid email profile',prompt:'select_account',state:st})},
+ login(){const st=mk8()+mk8();jset('mp-s',[].concat(jget('mp-s',[]),st).slice(-5));$('#lg').classList.add('w8');$('#lgz').textContent='正在打開 Google…';location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:GID,redirect_uri:location.origin+location.pathname.replace(/index\.html$/,''),response_type:'token',scope:'openid email profile',prompt:'select_account',state:st})},
  async logout(){if(Object.keys(OQ).length)return toast('還有帳沒傳完，等網路順了再登出');await FB.logout();['mp-c','mp-q'].forEach(k=>jset(k,null));location.reload()},
  async invite(){let c=mk8();if(cfg().code)FB.update({['codes/'+cfg().code]:null}).catch(()=>{});try{await FB.update({['codes/'+c]:{u:me,n:nick().slice(0,20),at:Date.now()}})}catch(e){return toast('沒有產生成功，再試一次')}putCfg({code:c});$('#ic').textContent=c;$('#idlg').showModal()},
  async isend(){const c=$('#ic').textContent,t=`來跟我一起養電子雞記帳！`,url=ilink(c);try{if(navigator.share){await navigator.share({title:'錢錢雞記帳本',text:t,url});return}}catch(e){if(e?.name=='AbortError')return}try{await navigator.clipboard.writeText(t+' '+url);toast('連結複製好了')}catch(e){toast('複製不了，請把邀請碼念給對方')}},
