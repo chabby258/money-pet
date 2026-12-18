@@ -1893,15 +1893,41 @@ RXT={hop:['好開心！','再摸一下！','跳跳跳！'],spin:['轉圈圈～',
 RXE={hop:['蛋跳了一下！'],tick:['蛋晃來晃去！','裡面有聲音！'],sq:['蛋縮了一下！'],love:['蛋暖暖的～']};
 Object.assign(SP,{rxn:['..KK','..K.K','..K..','KKK..','KKK..'].map(l=>l.padEnd(5,'.')),rxq:['.KKK.','K...K','...K.','..K..','.....','..K..'],rxm:['K.K..','.K.KK','KK.K.','..K.K']});
 let rxL='';function rxGo(b){const now=performance.now();b.tc=now-(b.tl||-9e9)<1900?(b.tc||0)+1:1;b.tl=now;const n=b.tc,eg=b.stay;let k=n==4?'tick':n==8?'dizzy':n==12&&!eg?'flee':n==16?'all':'';
- if(!k){const l=(eg?['hop','tick','sq','love']:['hop','spin','dash','dance','high','love','sq','ask','gift']).filter(x=>x!=b.rx?.k&&x!=rxL);k=l[Math.random()*l.length|0]}rxL=k;b.go=0;b.w=6;b.tj=now;b.rx={k,t:now,x:b.x,d:b.dx};
+ if(!k){const l=(eg?['hop','tick','sq','love']:['hop','spin','dash','dance','high','love','sq','ask','gift']).filter(x=>x!=b.rx?.k&&x!=rxL);k=l[Math.random()*l.length|0]}b.go=0;b.w=6;b.tj=now;let fr=null;if(!eg&&(n<4||n%4)&&Math.random()<.45)[k,fr]=rxNear(b);rxL=k;if(RXN[k])rxSet(b,k,fr);else b.rx={k,t:now,x:b.x,d:b.dx};
  const c=cry(b.k);if(RXS[k])snd(RXS[k],0,1);if(k=='flee')b.rx.to=b.x+wd(b.k)/2>R.W/2?2:R.W-wd(b.k)-3;
  if(k=='all'){b.tc=0;for(const o of R.a){if(o==b||o.go)continue;o.rx=null;o.w=6;o.tj=now+Math.random()*260}}
  // 旁邊的那隻有時候也會湊熱鬧
- else if(Math.random()<.4){const o=R.a.find(o=>o!=b&&!o.go&&!o.stay&&now-o.tj>HOP&&Math.hypot(o.x-b.x,o.y-b.y)<30);if(o){o.dx=o.x<b.x?1:-1;o.rx=null;o.w=6;o.tj=now+300}}
- const T=eg&&RXE[k]||RXT[k];return{c,n,k,ms:RXM[k]+(k=='all'?300:350),t:T[Math.random()*T.length|0]}}
-const rxOn=(o,now)=>now-o.tj<(o.rx&&o.rx.t==o.tj?RXM[o.rx.k]:HOP);
+ else if(!RXN[k]&&Math.random()<.4){const o=R.a.find(o=>o!=b&&!o.go&&!o.stay&&now-o.tj>HOP&&Math.hypot(o.x-b.x,o.y-b.y)<30);if(o){o.dx=o.x<b.x?1:-1;o.rx=null;o.w=6;o.tj=now+300}}
+ const T=RXN[k]||eg&&RXE[k]||RXT[k];return{c,n,k,near:!!RXN[k],ms:RXM[k]+(k=='all'?300:350),t:T[Math.random()*T.length|0].replace('{}',fr?.name||'')}}
+/* 靠近的反應：湊到螢幕前面（近），或是跑去找別的寵物（找） */
+const RXN={big:['湊過來看你！','整張臉貼上來了！'],kiss:['親了你一下！啾～'],knock:['跑來敲螢幕：叩叩叩！'],nuz:['跑去蹭蹭{}','跟{}擠在一起'],smk:['跑去親了{}一下！'],sec:['跟{}講悄悄話'],nap:['靠著{}睡著了'],chs:['追著{}跑！']};
+Object.assign(RXM,{big:2600,kiss:2600,knock:2400,nuz:2600,smk:2400,sec:2600,nap:3400,chs:3000});Object.assign(RXS,{big:'step',kiss:'step',knock:'step',nuz:'step',smk:'step',sec:'step',nap:'step',chs:'jump'});
+const rxS=(b,ms,s)=>{const t=b.tj;setTimeout(()=>{if(b.tj==t&&v0()=='ranch'&&!GMq&&!R.pl)snd(s,0,1)},ms)};
+function rxNear(b){const f=R.a.filter(o=>o!=b&&!o.go&&!rxOn(o,b.tj)).sort((p,q)=>Math.hypot(p.x-b.x,p.y-b.y)-Math.hypot(q.x-b.x,q.y-b.y))[0],l=['big','kiss','knock',...(f?['nuz','smk','sec','nap',...(f.stay?[]:['chs'])]:[])].filter(k=>k!=rxN);return[l[Math.random()*l.length|0],f]}
+let rxN='';function rxSet(b,k,f){const now=b.tj;rxN=k;b.rx={k,t:now,x:b.x,y:b.y,d:b.dx};for(const[ms,s]of{kiss:[[1150,'pat']],knock:[[700,'grb'],[950,'grb'],[1200,'grb']],smk:[[1100,'pat']],nuz:[[900,'pat']],sec:[[1700,'find']],nap:[[1200,'duck']]}[k]||[])rxS(b,ms,s);
+ if(RXN[k][0].includes('{}')){const wb=wd(b.k),wf=wd(f.k),sd=b.x+wb/2<=f.x+wf/2?f.x-wb+2>=1?-1:1:f.x+wf+wb-2<=R.W-1?1:-1;b.rx.f=f;b.rx.sd=sd;b.rx.to=sd<0?f.x-wb+2:f.x+wf-2;f.tj=now;f.w=6;if(k!='chs')f.dx=sd;f.rx={k:'w',a:k,t:now,x:f.x,y:f.y,ms:RXM[k],d:f.dx}}}
+const rxC=(o,r,a)=>{const w=wd(o.k),A=(R.W-w-4)/2,c=2+A,q=Math.asin(Math.max(-1,Math.min(1,(r.x-c)/A)));return[c+A*Math.sin(q+a),Math.cos(q+a)]};
+function rxPn(o,k,r,t,u){let x=0,y=0,f=o.dx<0,q=0;const run=(t/60|0)%2*2;
+ if(k=='w'){if(r.a=='chs'&&!still){const[X,d]=rxC(o,r,Math.min(1,u/.92)*Math.PI*2);o.x=X;f=d<0;y=run}else if(r.a=='smk'&&u>.46)y=Math.round(Math.abs(Math.sin((u-.46)*Math.PI*5))*4);else if(r.a=='nuz'&&u>.3&&!still)x=Math.round(Math.sin(t/110))*r.d*-1>0?1:0;else if(r.a=='sec'&&u>.68)y=Math.round(Math.abs(Math.sin((u-.68)*Math.PI*6))*5)}
+ else if(k=='chs'){if(!still){const g=r.f,[X]=rxC(g,g.rx?.a=='chs'?g.rx:{x:g.x},Math.max(0,Math.min(1,u/.92)*Math.PI*2-.75)),z=Math.min(1,u/.15);const nx=r.x+(X-r.x)*z;f=nx<o.x;if(u<.95)o.x=Math.max(1,nx);o.y=r.y+((g.rx?.y??g.y)-r.y)*z;y=run}}
+ else{const z=still?1:Math.min(1,u/.24),g=r.f;o.x=r.x+(r.to-r.x)*z;o.y=r.y+(g.y-r.y)*z;o.dx=z<1?(r.to<r.x?-1:1):-r.sd;f=o.dx<0;if(z<1)y=run;else if(k=='nuz'&&!still)x=Math.round(Math.sin(t/110))>0?-r.sd:0;else if(k=='smk')x=u>.38&&u<.56?-r.sd*2:0}
+ return{x,y,f,q,u,k,t,r}}
+function rxDn(L,p,o,x,y,w,g){const{k,u,t,r}=p,top=Math.max(9,y);if(k=='w'||k=='chs'){if(r.a=='chs'||k=='chs'){const d=p.f?1:-1,X=d>0?x+w+1:x-2;for(let i=0;i<2;i++)L.box(X+d*i*3,g-2-(i+(t/80|0))%3,2,1,.7)}return}
+ if(u<.28)return;const m=Math.round(r.sd<0?x+w-1:x),H=(X,Y,v=1)=>L.sp('heart',Math.round(X),Math.round(Y),{mask:1,v});
+ if(k=='nuz')for(let i=0;i<3;i++){const z=(u*3+i/3)%1;H(m-2+[-6,0,6][i],top-4-z*8,z>.8?.5:1)}
+ else if(k=='smk'){if(u>.42)rxBig(L,SP.heart,m,top-2-Math.min(1,(u-.42)/.3)*6,2)}
+ else if(k=='sec'){if(u<.68){const n=1+(t/220|0)%3;L.box(m-8,top-9,17,7,0);for(const Y of[top-9,top-3])L.line(m-6,Y,m+6,Y);L.line(m-7,top-8,m-7,top-4);L.line(m+7,top-8,m+7,top-4);for(let i=0;i<n;i++)L.box(m-5+i*4,top-7,2,2,1)}else{const X=Math.round(r.f.x+wd(r.f.k)/2);L.box(X-1,top-12,2,5,1);L.box(X-1,top-5,2,2,1)}}
+ else if(k=='nap')for(let i=0;i<2;i++){const z=(u*2.2+i/2)%1;L.sp('zz',Math.round(m-2+i*5-2),Math.round(top-5-z*7),{v:z>.75?.5:1})}}
+// 放大畫：x 是中間、y 是腳底，每一點變成 s×s
+function rxBig(L,S,x,y,s,f){const h=S.length,w=Math.max(...S.map(l=>l.length)),X=Math.round(x-w*s/2),Y=Math.round(y-h*s);S.forEach((l,j)=>{const a=l.search(/[^.]/);if(a<0)return;let b=l.length-1;while(l[b]=='.')b--;for(let i=a;i<=b;i++){const c=l[i],q=f?w-1-i:i;L.box(X+q*s,Y+j*s,s,s,c=='K'?1:c=='h'?.35:0)}})}
+function rxFace(L,o,now){const r=o.rx,t=now-r.t,ms=RXM[r.k],u=still?.5:Math.min(1,t/ms),S=SP[o.k],w=wd(o.k),h=S.length,{W,H}=R,mx=Math.max(2,Math.min(4,Math.floor((W-4)/w),Math.floor((H-12)/h))),e=Math.min(1,u/.2,(1-u)/.16),s=Math.max(1,Math.round(1+(mx-1)*e));let cx=r.x+w/2+(W/2-r.x-w/2)*e,by=o.y+(H-1-o.y)*e;const act=u>.2&&u<.84;
+ if(act&&!still){if(r.k=='big')by-=(t/260|0)%2;if(r.k=='knock'&&t>650&&t<1450&&(t-650)%250<110)by-=3;if(r.k=='kiss'&&u>.4&&u<.5)by+=3}
+ rxBig(L,S,cx,by,s,r.k=='big'&&act?(t/650|0)%2:r.d<0);
+ if(r.k=='kiss'&&u>.44&&u<.95)rxBig(L,SP.heart,W/2+W*.22,H*.42-(u-.44)*22,4);
+ if(r.k=='knock'&&act&&t>650&&t<1450){const n=Math.min(2,(t-650)/250|0);for(let i=0;i<=n;i++){const X=[12,W-14,W>>1][i],Y=[34,30,12][i];for(const[a,b]of[[-4,-4],[4,-4],[-4,4],[4,4],[0,-5],[0,5]])L.line(X+a*.5|0,Y+b*.5|0,X+a,Y+b)}}}
+const rxOn=(o,now)=>now-o.tj<(o.rx&&o.rx.t==o.tj?o.rx.ms||RXM[o.rx.k]:HOP),rxFc=o=>o.rx&&/^(big|kiss|knock)$/.test(o.rx.k);
 // 現在該歪哪裡、朝哪邊
-function rxP(o,now){const t=Math.max(0,now-o.tj),r=o.rx&&o.rx.t==o.tj?o.rx:null,k=r?r.k:'hop',u=still?.4:Math.min(1,t/RXM[k]),s=Math.sin,P=Math.PI;let x=0,y=0,f=o.dx<0,q=0;
+function rxP(o,now){const t=Math.max(0,now-o.tj),r=o.rx&&o.rx.t==o.tj?o.rx:null,k=r?r.k:'hop',u=still?.5:Math.min(1,t/(r?.ms||RXM[k])),s=Math.sin,P=Math.PI;if(r&&(k=='w'||RXN[k]))return rxPn(o,k,r,t,u);let x=0,y=0,f=o.dx<0,q=0;
  if(k=='hop'||k=='all')y=hopY(t%HOP);else if(k=='spin'){f=still?f:(t/85|0)%2>0;y=Math.round(s(u*P)*4)}
  else if(k=='dash'){const X=r.x+s(u*P*2)*16*r.d;x=Math.max(1,Math.min(R.W-wd(o.k)-1,X))-o.x;f=(Math.cos(u*P*2)*r.d)<0;y=(t/70|0)%2}
  else if(k=='dance'){const b=t/210|0;x=still?0:[-2,0,2,0][b%4];y=b%2?2:0;f=(b>>1)%2>0}
@@ -1912,7 +1938,7 @@ function rxP(o,now){const t=Math.max(0,now-o.tj),r=o.rx&&o.rx.t==o.tj?o.rx:null,
  else if(k=='flee'){if(u<.3)x=still?0:(t/45|0)%2*2-1;else{o.x=r.x+(r.to-r.x)*(u-.3)/.7;o.dx=r.to<r.x?-1:1;f=o.dx<0;y=(t/60|0)%2*2}}
  return{x:Math.round(x),y,f,q,u,k,t}}
 // 頭上、腳邊的小東西
-function rxD(L,p,o,x,y,w,g){const{k,u,t}=p,m=x+(w>>1),H=(X,Y,v=1)=>L.sp('heart',Math.round(X),Math.round(Y),{mask:1,v}),top=Math.max(9,y);
+function rxD(L,p,o,x,y,w,g){if(p.r)return rxDn(L,p,o,x,y,w,g);const{k,u,t}=p,m=x+(w>>1),H=(X,Y,v=1)=>L.sp('heart',Math.round(X),Math.round(Y),{mask:1,v}),top=Math.max(9,y);
  if(k=='hop')H(m-2,y-7-(t/300|0));else if(k=='love'||k=='all')for(let i=0;i<(k=='all'?3:5);i++){const z=(u*2.2+i*.21)%1;H(m-2+[-10,8,-4,4,0][i],top-2-z*9,z>.8?.5:1)}
  else if(k=='spin')for(let i=0;i<6;i++){const a=t/90+i*1.05;L.dot(Math.round(m+Math.cos(a)*(w/2+3)),Math.round(g-3+Math.sin(a)*3),1)}
  else if(k=='dash'||k=='flee'&&u>.3){const d=p.f?1:-1,X=d>0?x+w+1:x-2;for(let i=0;i<3;i++)L.box(Math.round(X+d*(i*3+(t/60|0)%2)),g-2-(i+(t/80|0))%3,2,1,.8-i*.2)}
@@ -1930,8 +1956,8 @@ function drawRanch(q){const now=performance.now();if(!R.a)return;if(GMq)return d
  L.sp('coop',1,3,{mask:1});const sa=pA(),sb=pB();
  if(!still&&q!==1)for(const o of R.a)for(const q of R.a){const dx=o.x-q.x,dy=o.y-q.y;if(q!=o&&Math.abs(dx)<19&&Math.abs(dy)<15&&!o.stay){o.y+=(dy||Math.random()-.5)>0?.35:-.35;o.x+=(dx||Math.random()-.5)>0?.25:-.25}}
  if(!still&&q!==1)for(const o of R.a){if(rxOn(o,now)||o.go)continue;if(o.w>0)o.w--;else{if(!o.stay){o.x+=o.dx*(1+(o.vx??=Math.random()));o.y+=o.dy||0}if(o.x<1||o.x>W-22){o.dx*=-1;o.x=Math.max(1,Math.min(W-22,o.x))}o.y=Math.max(28,Math.min(H-2,o.y));if(Math.random()<.12){o.w=3+Math.random()*9|0;o.dy=[-1,0,0,1][Math.random()*4|0];if(Math.random()<.4)o.dx*=-1}}}
- for(const o of[...R.a].sort((a,b)=>a.y-b.y)){const h=rxOn(o,now),p=h?rxP(o,now):null,k=p?.q&&!o.mk?sqz(o.k):o.k,s=SP[k],mv=!o.w&&!h&&!o.stay,y=Math.round(o.y)-s.length-(h?p.y:ps&&ps.u>=0&&(o==R.pl.a||o==R.pl.b)?o==R.pl.a?ps.ha:ps.hb:o.go?now/90&1:mv&&fr?1:0),x=Math.round(o.x)+(p?p.x:0);L.sp(k,x,y-mup(o.mk),{mask:1,flip:p?p.f:o.dx<0});if(o.mk)mnt(L,o.mk,x+wd(o.k)/2,y+s.length);if(h)rxD(L,p,o,x,y-mup(o.mk),wd(o.k),Math.round(o.y));if(!h&&!ps&&R.a.length>1&&(o==sa||o==sb))L.sp(o==sa?'arrow':'arr2',x+(wd(o.k)>>1)-1,y-5-mup(o.mk))}
- if(ps)plDraw(L,ps);if(PL){const on=mateUp(),q=on?'onl':'offl',x=W-2-wd(q);L.box(x-15,1,W-x+15,7,0);L.sp(q,x,2,{v:on?1:.5});L.sp('two',x-9,2,{v:on?1:.5});if(on){if(still||T%2)L.box(x-14,3,3,3,1);else L.box(x-13,4,1,1,1)}else{L.box(x-14,3,3,3,.5);L.dot(x-13,4,0)}}drawBar(L,W,H);L.show()}
+ let big=null;for(const o of[...R.a].sort((a,b)=>a.y-b.y)){const h=rxOn(o,now);if(h&&o.rx?.t==o.tj&&rxFc(o)){big=o;continue}const p=h?rxP(o,now):null,k=p?.q&&!o.mk?sqz(o.k):o.k,s=SP[k],mv=!o.w&&!h&&!o.stay,y=Math.round(o.y)-s.length-(h?p.y:ps&&ps.u>=0&&(o==R.pl.a||o==R.pl.b)?o==R.pl.a?ps.ha:ps.hb:o.go?now/90&1:mv&&fr?1:0),x=Math.round(o.x)+(p?p.x:0);L.sp(k,x,y-mup(o.mk),{mask:1,flip:p?p.f:o.dx<0});if(o.mk)mnt(L,o.mk,x+wd(o.k)/2,y+s.length);if(h)rxD(L,p,o,x,y-mup(o.mk),wd(o.k),Math.round(o.y));if(!h&&!ps&&R.a.length>1&&(o==sa||o==sb))L.sp(o==sa?'arrow':'arr2',x+(wd(o.k)>>1)-1,y-5-mup(o.mk))}
+ if(big)rxFace(L,big,now);if(ps)plDraw(L,ps);if(PL){const on=mateUp(),q=on?'onl':'offl',x=W-2-wd(q);L.box(x-15,1,W-x+15,7,0);L.sp(q,x,2,{v:on?1:.5});L.sp('two',x-9,2,{v:on?1:.5});if(on){if(still||T%2)L.box(x-14,3,3,3,1);else L.box(x-13,4,1,1,1)}else{L.box(x-14,3,3,3,.5);L.dot(x-13,4,0)}}drawBar(L,W,H);L.show()}
 // 摸一下：跳三下、冒愛心、叫一聲。反應照真的時間畫，不等平常那個慢慢的節奏
 const HOP=1300,hopY=t=>still?3:Math.round(Math.abs(Math.sin(t/HOP*Math.PI*3))*6),CRY={dot:'啾啾！',stripe:'喵～',star:'蹦蹦！',bolt:'吼！',peng:'呱！',boo:'嗚～',frog:'呱呱！',capy:'嗯～'};
 const SWG=420;let dT={k:'',t:-9e9},mT={k:'',t:-9e9},mW=0;
@@ -1941,8 +1967,8 @@ function hiAdv(e){if(!e.clientX&&!e.clientY)dT.k='pet';else{const c=$('#l3').get
 const TAUNT=['就這樣？','有本事就天天記帳！','我等你來決戰！','你今天記帳了嗎？'];function hiMB(e){const c=$('#l6').getBoundingClientRect(),x=mbOf(),q=(e.clientX-c.left)/c.width*57<57-Math.max(26,wd('m_mb'+x.q))&&(e.clientX-c.left)/c.width<.45;mT={k:q?'pet':'boss',t:performance.now()};if(q){cry(lookS(petState()));$('#mbn').textContent=`${cfg().name}：${x.won?'我們贏了！':'一起打倒牠！'}`}else if(x.won){snd('win');$('#mbn').textContent='獎盃亮晶晶！'}else{snd('mr'+x.q);$('#mbn').textContent=`吼！${TAUNT[Math.random()*TAUNT.length|0]}`}quick1(drawMB,HOP);clearTimeout(mW);mW=setTimeout(()=>{const y=mbOf();$('#mbn').textContent=y.won?`打倒${y.mo[0]}了！`:y.mo[0]},2600)}
 let fT=0;function quick1(draw,ms){clearInterval(fT);draw(1);const t0=performance.now();if(still){fT=setTimeout(()=>draw(1),ms+60);return}fT=setInterval(()=>{draw(1);if(performance.now()-t0>ms)clearInterval(fT)},60)}
 const spIn=k=>Object.keys(SPE).find(q=>new RegExp(`^(n|c|big)_${q}(?![a-z0-9])`).test(k)),cry=k=>{const q=spIn(k);snd(SND['v_'+q]?'v_'+q:'pat');return CRY[q]||'咿！'};
-function hiRanch(e){if(!R.a?.length||R.pl)return;if(GMq){if(GMq.ph=='end')gEnd();return}const c=$('#l5').getBoundingClientRect(),x=(e.clientX-c.left)/c.width*R.W,y=(e.clientY-c.top)/c.height*(R.H+BAR);if(y>=R.H){const i=Math.max(0,Math.min(5,x/R.W*6|0));if(INV)return;if(SEL.k==i)return go1(PK[i]);SEL.k=i;snd('tap');rline();return drawRanch(1)}let b,m=1e9;for(const o of R.a){const d=Math.hypot(o.x+wd(o.k)/2-x,o.y-SP[o.k].length/2-y);if(d<m){m=d;b=o}}
- const hi=()=>{const r=rxGo(b),q=r.c;if(b.mt)SEL.b=b.id;else if(b!=pB()||!R.a.some(o=>o.mt))SEL.a=b.id;rsay(r.n>1||r.k=='all'?`${b.name}：${r.t}`:q+(b.mt?`${b.name}・${b.kind}・${mate()}${b.mt>1?'畢業的':'養的'}`:b.me?`${b.name}・${b.kind}・還在養`:`${b.name}・${b.kind}・${b.end.replaceAll('-','/')} 畢業`));quick1(drawRanch,r.ms)};
+function hiRanch(e){if(!R.a?.length||R.pl)return;if(GMq){if(GMq.ph=='end')gEnd();return}const c=$('#l5').getBoundingClientRect(),x=(e.clientX-c.left)/c.width*R.W,y=(e.clientY-c.top)/c.height*(R.H+BAR);if(y>=R.H){const i=Math.max(0,Math.min(5,x/R.W*6|0));if(INV)return;if(SEL.k==i)return go1(PK[i]);SEL.k=i;snd('tap');rline();return drawRanch(1)}let b,m=1e9;for(const o of R.a){const d=Math.hypot(o.x+wd(o.k)/2-x,o.y-SP[o.k].length/2-y);if(d<m){m=d;b=o}}{const o=R.a.find(o=>rxFc(o)&&o.rx.t==o.tj&&rxOn(o,performance.now()));if(o){b=o;m=0}}
+ const hi=()=>{const r=rxGo(b),q=r.c;if(b.mt)SEL.b=b.id;else if(b!=pB()||!R.a.some(o=>o.mt))SEL.a=b.id;rsay(r.near?b.name+r.t:r.n>1||r.k=='all'?`${b.name}：${r.t}`:q+(b.mt?`${b.name}・${b.kind}・${mate()}${b.mt>1?'畢業的':'養的'}`:b.me?`${b.name}・${b.kind}・還在養`:`${b.name}・${b.kind}・${b.end.replaceAll('-','/')} 畢業`));quick1(drawRanch,r.ms)};
  // 點到空地：最近的那隻跑過來，到了再打招呼
  if(m<=15||still||b.stay)return hi();R.a.forEach(o=>o.go=0);const x0=b.x,y0=b.y,x1=Math.max(1,Math.min(R.W-wd(b.k)-1,x-wd(b.k)/2)),y1=Math.max(28,Math.min(R.H-2,y+SP[b.k].length/2)),ms=Math.min(900,Math.hypot(x1-x0,y1-y0)*22),t0=performance.now();b.go=1;b.dx=x1<x0?-1:1;snd('step');clearInterval(fT);let n=0;
  fT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);b.x=x0+(x1-x0)*k;b.y=y0+(y1-y0)*k;if(++n%3==0)snd('step');if(k<1)drawRanch(1);else{clearInterval(fT);hi()}},60)}
