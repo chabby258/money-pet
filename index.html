@@ -776,21 +776,23 @@ K.KKKK.K.KKKK.K
 K.KKKKKKKKKKK.K
 KKK.........KKK
 .KK.........KK.`,
-cloth:`......KKK......
-.........K.....
-.......KK......
-.....KKKKK.....
-...KK.....KK...
-..K.........K..
-.K..KK...KK..K.
-K....K...K....K
-KKK...KKK...KKK
-...K..K.K..K...
-...K..KKK..K...
-..K.h.....h.K..
-..K...h.h...K..
-.K.KK.KKK.KK.K.
-.KK..K...K..KK.`,
+cloth:`......KKK...........
+.........K..........
+.......KK...........
+.....KKKKK..........
+...KK.....KK........
+..K.........K.......
+.K..KK...KK..K......
+K....K...K....K.....
+KKK...KKK...KKKKKKK.
+...K..K.K..K..K...K.
+...K..KKK..K..K...K.
+..K.h.....h.KKKKKKKK
+..K...h.h...KhhhhhhK
+.K.KK.KKK.KKKhhKKhhK
+.KK..K...K..KhhKKhhK
+............KhhhhhhK
+............KKKKKKKK`,
 shop:`...KK.....KK...
 ..K..K...K..K..
 ..K..K...K..K..
@@ -1095,7 +1097,7 @@ for(const[k,v]of Object.entries({m_filial:'.KKKKKKK/.KK...../.K.KK.../.K...KKK/.
 const MB={1:['\u7206\u7af9\u70b8\u70b8\u602a','shake','star','rush','spark'],2:['\u5927\u5e74\u7378','stomp','bills','drift','m_bill'],3:['\u82b1\u7c89\u6a39\u7cbe','sway','hill','swap','spark'],4:['\u611a\u4eba\u5c0f\u4e11','boing','star','rand','m_ring'],5:['\u9435\u9762\u5831\u7a05\u5b98','stomp','bills','armor','m_bill'],6:['\u5343\u5e74\u7cbd\u5b50\u738b','hop','steam','fog','drop'],7:['\u897f\u74dc\u5de8\u7378','roll','cloud','roll','drop'],8:['\u98b1\u98a8\u773c\u9b54','float','rain','drift','drop'],9:['\u6708\u9905\u5927\u738b','sway','star','shrink','m_ring'],10:['\u5357\u74dc\u9b54\u738b','float','dark','dark','heart'],11:['\u5241\u624b\u5feb\u905e\u7bb1','chomp','shelf','heal','m_bag'],12:['\u8de8\u5e74\u5927\u96ea\u602a','stomp','snow','drift','spark']};
 // [名字, 怎麼動, 場景, 打法, 丟什麼]
 const MO={food:['燙嘴飯糰','hop','steam','fog','drop'],lip:['口紅女王','sway','star','drift','heart'],love:['撲通撲通心','beat','love','beat','heart'],play:['扭蛋魔人','shake','star','rand','m_ring'],trip:['暴走行李箱','dash','hill','drift','m_bag'],
-furni:['吃人沙發','chomp','room','jaw','spark'],cloth:['洋裝幽靈','float','rack','swap','m_ring'],shop:['貪吃購物袋','chomp','shelf','heal','m_bag'],snack:['蛋糕疊疊怪','sway','love','two','spark'],bus:['脫班公車','dash','city','stop','spark'],car:['暴走跑車','dash','road','rush','drop'],daily:['滾滾衛生紙','roll','shelf','roll','m_bill'],
+furni:['吃人沙發','chomp','room','jaw','spark'],cloth:['血拼幽靈','float','rack','swap','m_ring'],shop:['貪吃購物袋','chomp','shelf','heal','m_bag'],snack:['蛋糕疊疊怪','sway','love','two','spark'],bus:['脫班公車','dash','city','stop','spark'],car:['暴走跑車','dash','road','rush','drop'],daily:['滾滾衛生紙','roll','shelf','roll','m_bill'],
 fix:['漏水龍頭','shake','shelf','two','drop'],home:['長腳房子','stomp','city','armor','m_bill'],power:['跳電燈泡','shake','dark','dark','m_zap'],phone:['沒訊號手機','shake','wave','hide','m_zap'],gift:['驚嚇禮物盒','boing','star','again','heart'],game:['當機手把','lagm','grid','lag','spark'],sport:['槓鈴猛男','lift','grid','fast','m_ring'],
 med:['苦苦藥罐','hop','cross','heal','drop'],beauty:['照妖鏡','float','star','shrink','spark'],abroad:['迷航飛機','float','cloud','roll','m_bag'],insure:['雨傘保鑣','sway','rain','armor','drop'],tax:['稅單惡鬼','stomp','bills','again','m_bill'],loss:['熊市大熊','stomp','chart','fall','coin'],book:['咬人課本','flap','notes','two','note'],filial:['紅包吞吞怪','hop','bills','nar','m_bill'],fan:['尖叫應援棒','boing','stage','again','note'],sub:['自動續訂機','shake','wave','auto','m_zap'],star:['謎之軟泥','hop','cloud','','drop'],card:['帳單卡卡','chomp','bills','again','m_bill']};
 const GM={nar:'越包越大包，每砍一刀黑格就變小',auto:'每 3 秒自動續訂，補 1 格血','':'線跑到黑格時，點螢幕砍下去',fog:'熱氣會蓋住黑格，記住位置再砍',drift:'黑格會左右飄，看準再砍',beat:'黑格跟著心跳變大變小',jaw:'牠嘴巴一開一合，黑格忽大忽小',rand:'黑格大小看運氣，每次都不同',swap:'牠一直換裝，黑格會換位置',heal:'揮空的話，牠會補血',two:'有兩個黑格，砍哪個都可以',stop:'線會靠站停一下，別急',rush:'線會突然暴衝',roll:'黑格一直往右滾',armor:'先砍一刀打破防護',dark:'牠會跳電，畫面忽明忽暗',hide:'收訊不好，線會突然不見',again:'打倒之後還會再來一次',lag:'線會當機，一格一格跳',fast:'線跑超快，不過黑格比較大',shrink:'黑格越縮越小，快砍',fall:'黑格跟股票一樣一直跌'};
@@ -1219,7 +1221,7 @@ const shift=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)},shiftM=
 const $$$=n=>(n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US');
 const WK='日一二三四五六';
 /* ---------- 分類 ---------- */
-const CATS=[['food','飲食','food'],['lip','美妝美髮','lip'],['furni','家具家電','sofa'],['play','娛樂','gacha'],['trip','國旅','trip'],['cloth','服飾','shop'],['daily','生活購物','bagg'],['bus','交通','bus'],['car','汽機車','car'],['home','房租雜費','home'],['power','水電網路','power'],['gift','交際','gift'],['game','線上遊戲','play'],['sport','運動','sport'],['med','醫療保健','med'],['beauty','醫美','beauty'],['abroad','出國','plane'],['insure','保險','insure'],['tax','稅金','tax'],['loss','投資賠錢','loss',1],['book','學習','book'],['filial','孝親紅包','redbag'],['fan','追星','fan'],['sub','訂閱','sub'],['star','其他','star'],['love','約會','heart',1],['snack','點心','snack',1],['shop','購物','bagg',1],['phone','電話網路','phone',1]].map(([id,n,i,off])=>({id,i,n,t:'e',off}))
+const CATS=[['food','飲食','food'],['lip','美妝美髮','lip'],['furni','家具家電','sofa'],['play','娛樂','gacha'],['trip','國旅','trip'],['cloth','服飾包包','shop'],['daily','生活購物','bagg'],['bus','交通','bus'],['car','汽機車','car'],['home','房租雜費','home'],['power','水電網路','power'],['gift','交際','gift'],['game','線上遊戲','play'],['sport','運動','sport'],['med','醫療保健','med'],['beauty','醫美','beauty'],['abroad','出國','plane'],['insure','保險','insure'],['tax','稅金','tax'],['loss','投資賠錢','loss',1],['book','學習','book'],['filial','孝親紅包','redbag'],['fan','追星','fan'],['sub','訂閱','sub'],['star','其他','star'],['love','約會','heart',1],['snack','點心','snack',1],['shop','購物','bagg',1],['phone','電話網路','phone',1]].map(([id,n,i,off])=>({id,i,n,t:'e',off}))
 .concat([['pay','薪水'],['coin','獎金'],['pencil','兼差'],['bull','股利','in-stock'],['star','其他收入']].map(([i,n,id])=>({id:id||'in-'+i,i,n,t:'i'})));
 const PAYS=['現金','信用卡','行動支付','悠遊卡','轉帳'];
 const TONE=['c','t','y'];
@@ -1446,7 +1448,9 @@ function drawAct(L,p,k){const w=wd(k),H=SP[k].length,fr=at%2,c=20-(w>>1),y=29-H;
  else if(act=='ask'){L.sp(k,c,y);L.sp('arrow',c+(w>>1)-1,Math.max(0,y-3));for(const[s,x]of[[-1,4],[1,35]])for(let i=0;i<4;i++)L.box(x+s*(3-i),15-i,1,i*2+1,T%2?1:.35)}
  else if(act=='show'){L.sp(k,G3.d<0?1:39-w,y,{flip:G3.d<0});const x=G3.d<0?32:7;for(let i=0;i<4;i++)L.box(x+G3.d*(3-i),15-i,1,i*2+1,1)}
  frame(L,p)}
-function drawPet(){let L=L1;const p=petState(),k=look(p),hh=new Date().getHours(),sleep=p.s&&(hh>=23||hh<6)&&!eat&&!hop;L.clear();{const f=fest(today());if(f)deco(L,f.deco);else if(wear('g')&&SP[wear('g')]&&act!='ask'&&act!='show'){L0.sp(wear('g'),0,9,{v:.5});L={...L1,sp:(n,x,y,o)=>L1.sp(n,x,y,{mask:1,...o})}}}if(act)return drawAct(L,p,k);
+// 首頁背景的深淺
+const BGV=.65;
+function drawPet(){let L=L1;const p=petState(),k=look(p),hh=new Date().getHours(),sleep=p.s&&(hh>=23||hh<6)&&!eat&&!hop;L.clear();{const f=fest(today());if(f)deco(L,f.deco);else if(wear('g')&&SP[wear('g')]&&act!='ask'&&act!='show'){L0.sp(wear('g'),0,9,{v:BGV});L={...L1,sp:(n,x,y,o)=>L1.sp(n,x,y,{mask:1,...o})}}}if(act)return drawAct(L,p,k);
  const w=wd(k),fr=still?0:T%2,busy=eat||sleep||hop;let x=busy||still?2:2+Math.abs((T>>1)%14-7),y=29-SP[k].length;
  if(hop)y-=fr?3:0;if(!p.s){x+=3+(fr&&p.n?1:0)}
  const mk=p.P.none?'':wear('m'),up=Math.min(mup(mk),Math.max(0,y-5));if(mk){x=Math.max(x,(wd(mk)+1>>1)-4-(w>>1));y-=up}
@@ -1467,9 +1471,10 @@ const cur=()=>{let s=bT();const g=B.g;if(g=='stop')s=(Math.floor(s/1.5)*1.1+Math
 const perf=()=>2.6+(B.s>1?1:0)+(B.egg=='star'&&B.s?1.4:0);
 // 黑格：[中心, 半寬]，有些怪的黑格會跑、會變大小，或一次兩個
 const zones=()=>zone0().map(([z,w])=>[z,B.mb?w*.8:w]);
-function zone0(){const s=bT(),g=B.g,c=(x,h=8)=>[Math.max(h+2,Math.min(54-h,x)),h],w=(x)=>11+((x-11)%34+34)%34;
+function zone0(){const s=bT(),g=B.g,c=(x,h=8)=>[Math.max(h+2,Math.min(54-h,x)),h],w=x=>{const q=((x-11)%68+68)%68;return 11+(q<34?q:68-q)};// 走到邊邊就折回來，不會消失再從另一邊冒出來
+
  if(g=='drift')return[c(B.z+Math.sin(s*1.7)*8)];if(g=='roll')return[c(w(B.z+s*9))];if(g=='fall')return[c(w(B.z-s*9))];
- if(g=='swap')return[c(11+(Math.floor(s/1.8)*13+B.z)%34)];if(g=='beat')return[c(B.z,s%1<.2||s%1>.35&&s%1<.55?11:6)];if(g=='nar')return[c(B.z,Math.max(4,11-(B.hc||0)*1.5))];if(g=='jaw')return[c(B.z,8+Math.sin(s*3.5)*4)];if(g=='rand')return[c(B.z,B.w)];
+ if(g=='swap'){const n=Math.floor(s/1.8),u=Math.min(1,(s/1.8-n)*1.8/.35),a=w(B.z+n*13-13),b=w(B.z+n*13);return[c(n?a+(b-a)*u:b)]}if(g=='beat')return[c(B.z,s%1<.2||s%1>.35&&s%1<.55?11:6)];if(g=='nar')return[c(B.z,Math.max(4,11-(B.hc||0)*1.5))];if(g=='jaw')return[c(B.z,8+Math.sin(s*3.5)*4)];if(g=='rand')return[c(B.z,B.w)];
  if(g=='shrink')return[c(B.z,Math.max(5,11-(s-B.za)*1.6))];if(g=='fast')return[c(B.z,11)];if(g=='two')return[c(B.z,6),c(B.z>28?B.z-21:B.z+21,6)];return[c(B.z)]}
 const dist=()=>{const x=cur();return zones().map(([z,h])=>[Math.abs(x-z),h]).sort((a,b)=>a[0]-a[1]-b[0]+b[1])[0]};
 function aim(){B.z=12+Math.random()*32|0;B.za=bT();B.w=5+Math.random()*9|0}
