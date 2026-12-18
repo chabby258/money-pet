@@ -1466,6 +1466,7 @@ Object.assign(LATE,{jdraw(){if(!cfg().jd||$('#snD').open)return;JA={};$('#snM').
   setTimeout(()=>{if(JA!==A)return;A.done=1;snd('loot');$('#snM').textContent=l.length?`抽到${LOOT[k][0]}！餵牠的時候就會吃這個`:`${Object.keys(SNK).length} 種都有了！改送 5 塊餅乾`;$('#snO').textContent='好耶';$('#snO').disabled=false},still?300:2400)}});
 function paintUs(){paintJ();if($('#wdlg').open){const q=[...$$('#wdlg .chips')].map(x=>x.scrollLeft);paintW();$$('#wdlg .chips').forEach((x,i)=>x.scrollLeft=q[i]||0)}{const m=rvDue();$('#gdr').hidden=!cLate()||!!dues().length;if(cLate())$('#gdrn').textContent=`${mate()}的${cLate().name}畢業了！`;$('#rvr').hidden=!m||!!cLate()||!!dues().length||!!cfg().jd;if(m){$('#rvr').dataset.m=m;$('#rvn').textContent=`${+m.slice(5)} 月過關了！`}$('#bkr').hidden=!needBk()||!!dues().length||!!m||!!cfg().jd}const b=$('#us');if(!b)return;b.hidden=!PL;if(PL){const f=fed2();$('#usn').textContent=PT?`${mate()}${f?'今天餵過了':'今天還沒餵'}`:'等對方打開記帳本';const k=look2(PT?.pet);$('#usi').hidden=!k;if(k){const s=spu(k);if($('#usi').getAttribute('src')!=s)$('#usi').src=s}$('#usb').textContent=f?'摸摸牠':'戳一下'}
  $('#u0').hidden=!!PL;$('#u1').hidden=!PL;if(PL)$('#u1n').textContent=`正在和${mate()}一起養`;if(document.activeElement!=$('#nk'))$('#nk').value=nick();$('#ml').textContent=who.mail||''}
+{const S=$('.scr');let on=0;const mv=e=>{if(!on||CARE?.k!='bath'||CARE.c)return;const r=$('#l1').getBoundingClientRect();lk=performance.now();pgScrub((e.clientX-r.left)/r.width*50-5,(e.clientY-r.top)/r.height*40-4,3.6)};S.addEventListener('pointerdown',e=>{if(CARE?.k!='bath')return;on=1;try{S.setPointerCapture(e.pointerId)}catch(x){}mv(e)});S.addEventListener('pointermove',mv);for(const k of['pointerup','pointercancel','lostpointercapture'])S.addEventListener(k,()=>on=0);$('#wdlg').addEventListener('close',dressSay)}
 Object.assign(LATE,{sv(b){sv=b.dataset.v;try{localStorage.setItem('mp-sd',sv)}catch(e){}render();snd('pat')},dress(){if(petOf().none)return pickDlg();paintW();$('#wdlg').showModal()},wclose(){$('#wdlg').close()},
  async backup(){if(!S.length)return toast('還沒有帳目');const b={};for(const m in base)for(const i in base[m])if(base[m][i])(b[m]??={})[i]=base[m][i];const c={...conf};delete c.code;if(await saveFile(`錢錢雞備份_${today()}.txt`,JSON.stringify({v:1,base:b,conf:c}),'text/plain')){putCfg({bk:today().slice(0,7),bkd:today()});toast('備份檔做好了，記得放在找得到的地方')}},
  bkskip(){putCfg({bk:today().slice(0,7)});toast('下個月初再問你')},bno(){$('#bdlg').close()},
@@ -1528,32 +1529,75 @@ const wd=k=>Math.max(...SP[k].map(l=>l.length));
 /* 跟牠玩：記一筆得一塊餅乾，吃越多學越多把戲 */
 let hg0=0,hy=0,act='',at=0,G3=null,line='';
 const TRICK=[[0,'跳一下'],[5,'轉圈圈'],[12,'跳舞'],[25,'衝刺']],ate=()=>cfg().pet?.ck||0,cook=()=>Math.max(0,S.filter(e=>e.t!='t'&&e.d<=today()&&e.d>=petOf().start&&!(e.ig&&e.ix>1)).length+(cfg().pet?.cw||0)-ate());
-const GS={nope:'no',roll:'duck',egg:'egg',no:'no',snack:'eat',bath:'bath',ask:'ask'};function go(k,n,s){snd(k=='show'?s[1]=='對'?'yes':'bad':GS[k]||'pat');act=k;at=n;hop=eat=0;line=s;$('#mood').textContent=s;if(!still||k!='ask')drawPet()}
+const GS={haha:'miss',shine:'find',pose:'yes',gift:'loot',nope:'no',roll:'duck',egg:'egg',no:'no',snack:'eat',bath:'bath',ask:'ask'};function go(k,n,s){snd(k=='show'?s[1]=='對'?'yes':'bad':GS[k]||'pat');act=k;at=n;hop=eat=0;line=s;$('#mood').textContent=s;if(!still||k!='ask')drawPet()}
 const MENU=[['snack','餅乾'],['game','猜左右'],['bath','洗澡'],['dress','換裝'],['pat','摸摸']];let sel=-1,lk=0,kn=0;try{kn=+localStorage.getItem('doodle-kb')||0}catch(e){}
 // 按鍵上的字：剛開始玩、正在選東西、玩猜左右時才出現
-const keyTip=()=>$('.toy').classList.toggle('quiet',(()=>{const m=cfg().kt||'auto';return m=='off'||m=='auto'&&!(G3||sel>=0||kn<3)})());
+const keyTip=()=>$('.toy').classList.toggle('quiet',(()=>{const m=cfg().kt||'auto';return m=='off'||m=='auto'&&!(G3||CARE||sel>=0||kn<3)})());
 // 螢幕上排是圖示，下排是愛心和餅乾數
-function frame(L,p){keyTip();const g=G3&&act=='ask';L0.box(0,0,50,8,0);MENU.forEach(([k],i)=>{const x=1+i*10;L0.sp('k_'+k,x+1,1,{v:sel==i?1:.4});if(sel==i)L0.box(x,8,9,1,1)});
+function frame(L,p){keyTip();const cd=cDone();const g=G3&&act=='ask';L0.box(0,0,50,8,0);MENU.forEach(([k],i)=>{const x=1+i*10;L0.sp('k_'+k,x+1,1,{v:sel==i?1:cd.includes(k)?.72:.4});if(sel==i)L0.box(x,8,9,1,1)});
  L0.line(0,33,49,33);L0.box(0,34,50,6,0);for(let i=0;i<4;i++)L0.sp('heart',1+i*6,35,{v:i<p.hearts?1:.25});L0.sp('cookie',33,35);const n=String(Math.min(99,cook()));[...n].forEach((d,i)=>L0.sp('d'+d,40+i*5,35));L.show()}
 Object.assign(SP,{sun0:'...KKK.../..K...K../.K.....K./.K.K.K.K./.K.....K./.K.KKK.K./..K...K../...KKK.../.........'.split('/'),sun1:'....K..../.K.....K./...KKK.../..K...K../K.K.K.K.K/..K...K../...KKK.../.K.....K./....K....'.split('/')},{cookie:'.KKK./KK.KK/K.KKK/KKK.K/.KKK.'.split('/')},Object.fromEntries(['KKK/K.K/K.K/K.K/KKK','.K./KK./.K./.K./KKK','KKK/..K/KKK/K../KKK','KKK/..K/.KK/..K/KKK','K.K/K.K/KKK/..K/..K','KKK/K../KKK/..K/KKK','KKK/K../KKK/K.K/KKK','KKK/..K/..K/.K./.K.','KKK/K.K/KKK/K.K/KKK','KKK/K.K/KKK/..K/KKK'].map((s,i)=>['d'+i,s.split('/')])));
 const menuSay=()=>{const p=petState();$('#mood').textContent=line=sel<0?'':MENU[sel][1]+(sel==0?`，還有 ${cook()} 塊`:sel==4&&p.s?`，會${[...TRICK].reverse().find(t=>ate()>=t[0])[1]}`:'');if(sel<0)render();else drawPet()};
 // 三顆按鍵：選、確定、取消；玩猜左右時變成左和右
-function kbtn(i){if(petState().P.none)return pickDlg();lk=performance.now();if(kn<3){kn++;try{localStorage.setItem('doodle-kb',kn)}catch(e){}}if(G3){if(i!=1)guess(i?1:-1);return}if(act){act='';line=''}if(i==0){sel=(sel+1)%MENU.length;return menuSay()}if(i==2){sel=-1;return menuSay()}if(sel<0)return A.add($('#toy'));play1(MENU[sel][0])}
-function tapScr(e){if(petState().P.none)return pickDlg();const c=$('#l1').getBoundingClientRect(),x=(e.clientX-c.left)/c.width*50,y=(e.clientY-c.top)/c.height*40;lk=performance.now();if(G3)return guess(x<25?-1:1);if(y<11&&e.detail){sel=Math.max(0,Math.min(4,x/10|0));drawPet();return play1(MENU[sel][0])}tapPet()}
+function kbtn(i){if(petState().P.none)return pickDlg();lk=performance.now();if(kn<3){kn++;try{localStorage.setItem('doodle-kb',kn)}catch(e){}}if(CARE)return pgKey(i);if(G3){if(i!=1)guess(i?1:-1);return}if(act){act='';line=''}if(i==0){sel=(sel+1)%MENU.length;return menuSay()}if(i==2){sel=-1;return menuSay()}if(sel<0)return A.add($('#toy'));play1(MENU[sel][0])}
+function tapScr(e){if(petState().P.none)return pickDlg();const c=$('#l1').getBoundingClientRect(),x=(e.clientX-c.left)/c.width*50,y=(e.clientY-c.top)/c.height*40;lk=performance.now();if(CARE)return y<9&&CARE.k!='bath'?pgStop():pgTap(x,y);if(G3)return guess(x<25?-1:1);if(y<11&&e.detail){sel=Math.max(0,Math.min(4,x/10|0));drawPet();return play1(MENU[sel][0])}tapPet()}
 const pick1=a=>a[Math.random()*a.length|0];
 function chat(){const ft=fest(today());if(ft&&Math.random()<.5)return ft.m;const e=S.filter(e=>e.d==today()&&e.t=='e'),n=ate(),b=[...e].sort((a,b)=>b.a-a.a)[0],v=[`${e.length?`今天吃了 ${e.length} 筆，好飽`:'今天還沒吃東西耶'}`,'嘿嘿，再摸一下','你今天也辛苦了'];if(b)v.push(`最大口的是${catOf(b).n}！`,`${catOf(b).n}的味道，不錯`);if(cook())v.push(`聞到餅乾了，有 ${cook()} 塊`);const nx=TRICK.find(t=>t[0]>n);if(nx)v.push(`再吃 ${nx[0]-n} 塊餅乾，我就會${nx[1]}`);return pick1(v)}
+/* 五個小活動：丟餅乾、猜左右、洗澡、換裝、摸摸，都要自己動手。CARE 是正在玩的那一個 */
+let CARE=null,pgT=0,pgG=0;
+const pgSay=t=>{line=t;$('#mood').textContent=t},cHash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return(h^h>>>13)>>>0},
+ cDone=()=>{const c=cfg().c5;return c?.d==today()?String(c.k).split(','):[]};
+// 今天做過哪幾件，上面的圖示會變深；五件都做過，牠會送一塊餅乾
+function cMark(k){const l=cDone();if(l.includes(k))return;l.push(k);const P=cfg().pet;if(l.length>=5)pgG=1;putCfg({c5:{d:today(),k:l.join()},...(pgG&&P?{pet:{...P,cw:(P.cw||0)+1}}:{})})}
+function pgGo(o,t){CARE={...o,t0:performance.now()};sel=MENU.findIndex(m=>m[0]==o.k);act='pg';at=1e9;hop=eat=0;pgSay(t);paintPl();$('.scr').style.touchAction=o.k=='bath'?'none':'';clearInterval(pgT);pgT=setInterval(()=>{if(!CARE||v0()!='day')return clearInterval(pgT);if(performance.now()-lk>3e4){pgStop();return}drawPet()},still?150:33);drawPet()}
+function pgStop(){CARE=null;clearInterval(pgT);$('.scr').style.touchAction='';act='';line='';paintPl();if(v0()=='day')menuSay()}
+// 結束，接著演一段
+function pgEnd(a,n,t,done){const k=CARE?.k||done;CARE=null;clearInterval(pgT);$('.scr').style.touchAction='';paintPl();go(a,n,t);if(done&&k)cMark(k)}
+const SPOT=['頭','肚子','腳'],spotOf=()=>cHash((cfg().pet?.start||'')+today())%3;
+function pgPlay(k,p){const nm=cfg().name;
+ if(k=='snack'){if(!p.s){cMark('snack');return go('egg',6,'蛋還不能吃，先讓牠聞聞香味')}if(!cook())return go('no',5,'餅乾吃完了，記一筆就有一塊');return pgGo({k,x:6+Math.random()*28|0,sp:.9+Math.min(.9,ate()*.03)+Math.random()*.3,a:Math.random()*6},`等${nm}走到餅乾下面，按「丟」`)}
+ if(k=='bath'){const s=SP[look(p)],c=20-(wd(look(p))>>1),y0=29-s.length,A=[];s.forEach((r,j)=>{const a=r.indexOf('K'),b=r.lastIndexOf('K');for(let i=a+2;i<b-1;i++)if(j>1&&j<s.length-1)A.push([c+i,y0+j])});const D=[];for(let t=0;t<200&&D.length<5&&A.length;t++){const q=A[Math.random()*A.length|0];if(D.every(d=>Math.hypot(d.x-q[0],d.y-q[1])>(t<120?4:2)))D.push({x:q[0],y:q[1],h:4})}return pgGo({k,D,B:[],ls:0},'有髒髒！用手指搓一搓')}
+ // 摸摸：每天喜歡被摸的地方不一樣，找到了今天就都會很開心
+ if(cfg().p5==today())return pgTrick(p,`${SPOT[spotOf()]}再摸一下！`);
+ pgGo({k,n:0},'今天想被摸哪裡？頭、肚子還是腳')}
+function pgTrick(p,t){if(!p.s)return go('yay',8,t);const i=pick1(TRICK.map((t,i)=>i).filter(i=>ate()>=TRICK[i][0]));go(['hop','spin','dance','run'][i],8,t)}
+function pgPat(i){const p=petState(),g=CARE,nm=cfg().name;if(g.k!='pat'||g.rt&&performance.now()-g.rt<700)return;g.rt=performance.now();g.r=i;g.n++;if(i==spotOf()){const t=g.n==1?`一次就猜中！今天最喜歡被摸${SPOT[i]}`:`找到了！今天最喜歡被摸${SPOT[i]}`;CARE=null;clearInterval(pgT);paintPl();putCfg({p5:today()});pgTrick(p,t);return cMark('pat')}
+ snd(i==1?'jump':'no');pgSay(p.s?[['頭毛亂掉了啦，換一個地方'],['哈哈好癢，不是這裡'],['踢了一下！腳不行']][i][0]:['蛋的上面涼涼的，不是這裡','蛋晃了一下，好像不是','蛋差點滾走，不是這裡'][i])}
+function pgDrop(){const g=CARE;if(g.f)return;g.f=performance.now();snd('tap');pgSay('丟！')}
+function pgScrub(x,y,r){const g=CARE;if(g?.k!='bath'||g.w)return;const n=performance.now();let hit=0;for(const d of g.D)if(d.h>0&&Math.hypot(d.x-x,d.y-y)<=r){if(n-(d.t||0)<90)continue;d.t=n;d.h--;hit=1}if(n-g.ls>60){g.B.push({x:x+(Math.random()*5-2.5),y:y+(Math.random()*5-2.5),r:Math.random()<.4?1:0});if(g.B.length>26)g.B.shift()}if(n-g.ls>130){g.ls=n;snd(hit?'step':'tap')}
+ if(g.D.every(d=>d.h<=0)){if(!g.c){g.c=n;snd('yes');pgSay('搓乾淨了！按「沖水」')}}else{const l=g.D.filter(d=>d.h>0).length;if(l!=g.l){g.l=l;pgSay(`還有 ${l} 塊髒髒`)}}paintPl()}
+function pgRinse(){const g=CARE;if(g.w)return;if(!g.c){snd('no');return pgSay('還有髒髒，再搓一下')}g.w=performance.now();snd('bath');pgSay('沖水～')}
+// 三顆按鍵
+function pgKey(i){const g=CARE;if(g.k=='snack')return i==2?pgStop():pgDrop();if(g.k=='pat')return pgPat(i);if(g.k=='bath'){if(g.c)return pgRinse();if(i==1)return pgKey(g.z=g.z?0:2);const l=g.D.filter(d=>d.h>0),d=l[i?l.length-1:0];d?pgScrub(d.x,d.y,3):pgScrub(20+Math.random()*8-4,20,1)}}
+// 點螢幕：x、y 是液晶的格子
+function pgTap(x,y){const g=CARE;if(g.k=='snack')return pgDrop();if(g.k=='bath')return g.c?performance.now()-g.c>450&&pgRinse():pgScrub(x-5,y-4,4);if(g.k=='pat'){const h=SP[look(petState())].length,u=(y-4-(29-h))/h;pgPat(u<.4?0:u<.78?1:2)}}
+const KOOK='.KKKK./KhKhhK/KhhhKK/KKhhhK/KhhKhK/.KKKK.'.split('/');
+function drawPG(L,p,k){const g=CARE,w=wd(k),H=SP[k].length,n=performance.now(),t=(n-g.t0)/1000,y=29-H,c=20-(w>>1),fr=(n/350|0)%2,ck=(x,y)=>KOOK.forEach((l,j)=>[...l].forEach((q,i)=>{if(q!='.')L.dot(Math.round(x)-3+i,Math.round(y)+j,q=='K'?1:.3)}));if(g.k=='snack'){
+  // 牠左右走來走去，餅乾吊在上面
+  const A=(38-w)/2,u=g.f?Math.min(1,(n-g.f)/420):0,T_=g.f?(g.f-g.t0)/1000:t,X=A+Math.sin(T_*g.sp+g.a)*A,dr=Math.cos(T_*g.sp+g.a)<0,m=X+w/2,d=Math.abs(m-g.x),ok=d<w/2+1;L.sp(k,Math.round(X),y-(u>.55&&ok?2:!g.f&&fr?1:0),{flip:dr});if(u<1){const Y=5+(ok?Math.max(6,y-9):18)*u*u;if(!g.f)L.line(g.x,4,g.x,5,.5);ck(g.x,Y)}else{const P=cfg().pet,e=ate()+1,tr=TRICK.find(t=>t[0]==e);/* 先結束再存，存的時候會重畫，才不會一直餵 */CARE=null;act='';putCfg({pet:{...P,ck:e}});pgEnd('snack',7,tr?`學會新把戲：${tr[1]}！摸摸牠看看`:d<2.5?'剛剛好掉進嘴巴！好厲害！':ok?pick1(['接到了！喀滋喀滋','好吃！還要還要！','這是最好吃的一塊']):pick1(['沒接到…撿起來吃也很香','咚！掉在地上，還是吃掉了']),'snack');return}}
+ else if(g.k=='bath'){const R=g.w?(n-g.w)/1000:0,sh=g.ls&&n-g.ls<120?(n/60|0)%2?1:-1:0;L.sp(k,c+(R?0:sh),y);for(const d of g.D)if(d.h>0){L.box(d.x-1+sh,d.y-1,d.h>1?3:2,d.h>1?3:2,.8);L.dot(d.x+sh,d.y,1)}for(const b of g.B){const Y=b.y+(R?R*R*40:0);if(Y>28)continue;const X=Math.round(b.x),Z=Math.round(Y);if(b.r){L.box(X-1,Z-1,3,3,0);L.dot(X,Z-2);L.dot(X,Z+2);L.dot(X-2,Z);L.dot(X+2,Z);L.dot(X-1,Z-1);L.dot(X+1,Z-1);L.dot(X-1,Z+1);L.dot(X+1,Z+1)}else{L.dot(X,Z,0);L.dot(X-1,Z);L.dot(X+1,Z);L.dot(X,Z-1);L.dot(X,Z+1)}}
+  if(R){L.box(c-2,5,w+4,2,1);for(let i=0;i<w+2;i+=3){const o=(n/30+i*7)%18;for(let q=o-18;q<24;q+=9)if(q>0)L.line(c-1+i,7+q,c-1+i,9+q,.7)}if(R>1.1)return pgEnd('shine',9,pick1(['洗香香囉！閃閃發亮','甩甩水！好清爽','水溫剛剛好，下次還要']),1)}}
+ else{const a=g.rt?n-g.rt:1e9,s=a<600?(n/60|0)%2?1:-1:0;L.sp(k,c+(g.r===1?s:g.r===2&&a<600?2:0),y-(g.r===2&&a<300?3:0));
+  // 手指在三個地方輪流指
+  const i=a<900?g.r:(n/700|0)%3,Y=y+[H*.15,H*.55,H*.9][i]|0,X=c+w+3+(fr?1:0);['..KK','.KKK','KKKK','.KKK','..KK'].forEach((r,j)=>[...r].forEach((q,x)=>{if(q=='K')L.dot(X+x,Y-2+j)}));if(a<600){const z=g.r===0?'drop':g.r===1?'note':'rxm';L.sp(z,c-7,Math.max(5,y))}}
+ frame(L,p)}
+// 換裝之後照鏡子：每隻寵物喜歡的東西不一樣
+let drL=null;function dressSay(){const x=drL,p=petState(),nm=cfg().name;drL=null;if(p.P.none||v0()!='day')return;let t='照了照鏡子，今天也很可愛';if(x){const n=LOOT[x][0],q=cHash((p.P.start||'')+x)%4;t=q==0?`${nm}超喜歡${n}！一直照鏡子`:q==3?`${n}？${nm}有點害羞`:pick1([`${n}很適合${nm}！`,`${nm}轉了一圈給你看`])}go('pose',9,t);cMark('dress')}
 function play1(k){const p=petState();if(p.P.none)return pickDlg();if(k=='dress'){sel=-1;line='';menuSay();return LATE.dress()}
- if(k=='pat'){if(!p.s)return go('egg',5,'蛋動了一下！');const i=pick1(TRICK.map((t,i)=>i).filter(i=>ate()>=TRICK[i][0]));return go(['hop','spin','dance','run'][i],8,chat())}
- if(!p.s)return go('egg',5,'還在蛋裡，孵出來再一起玩');
- if(k=='snack'){if(!cook())return go('no',5,'餅乾吃完了，記一筆就有一塊');const P=cfg().pet,n=ate()+1,t=TRICK.find(t=>t[0]==n);putCfg({pet:{...P,ck:n}});return go('snack',7,t?`學會新把戲：${t[1]}！摸摸牠看看`:pick1(['喀滋喀滋，好吃！','還要還要！','這是最好吃的一塊']))}
- if(k=='bath')return go('bath',12,pick1(['洗香香囉','泡泡好多！','水溫剛剛好']));
- if(k=='game'){G3={r:0,w:0};go('ask',1e9,'第 1 題：牠會轉哪一邊？');paintPl()}}
-function guess(d){if(!G3||act!='ask')return;const r=Math.random()<.5?-1:1;G3.r++;const y=r==d;if(y)G3.w++;G3.d=r;go('show',4,y?'猜對了！':'猜錯了～');paintPl()}
-function actEnd(){if(act=='show'){if(G3.r<3){go('ask',1e9,`第 ${G3.r+1} 題：牠會轉哪一邊？`);paintPl();return}const w=G3.w;G3=null;paintPl();go(w>1?'dance':'no',8,w>1?`猜對 ${w} 題，贏一塊餅乾！`:`猜對 ${w} 題，再玩一次嘛`);if(w>1){const P=cfg().pet;putCfg({pet:{...P,cw:(P.cw||0)+1}})}return}act='';line='';if(sel>=0)menuSay();else render()}
-const paintPl=()=>{const q=!!G3;['選','確定','取消'].forEach((n,i)=>{$('#kb'+i).textContent=q?['◀ 左','猜','右 ▶'][i]:n})};
-function drawAct(L,p,k){const w=wd(k),H=SP[k].length,fr=at%2,c=20-(w>>1),y=29-H;const hearts=n=>{for(let i=0;i<n;i++)L.sp('heart',[2,33,5,30][i],[12,9,4,17][i]+(fr?1:0))};
+ if(/^(pat|snack|bath)$/.test(k))return pgPlay(k,p);
+ if(k=='game'){G3={r:0,w:0};gPeek();paintPl()}}
+// 牠會忍不住先偷瞄，通常是真的，偶爾騙你；第三題騙得比較兇
+function gPeek(){const g=G3,r=Math.random()<.5?-1:1;g.d=r;const l=g.r<2?[r,r,r,-r]:[r,-r,r,r,-r];g.gl=l.sort(()=>Math.random()-.5);g.T=T;go('ask',1e9,['第 1 題：偷看牠往哪邊瞄','第 2 題：看仔細一點','第 3 題：牠開始騙人了！'][g.r])}
+function guess(d){if(!G3||act!='ask')return;const r=G3.d;G3.r++;const y=r==d;if(y)G3.w++;G3.y=y;go('show',5,y?pick1(['對！','猜對了！被你看穿了','對！眼睛真利']):pick1(['錯～牠在偷笑','錯～被騙了吧','錯！牠好得意']));paintPl()}
+function actEnd(){if(act=='show'){if(G3.r<3){gPeek();paintPl();return}const w=G3.w,nm=cfg().name;G3=null;paintPl();go(w>1?petState().s?'dance':'yay':'haha',8,w>2?'三題全對！贏兩塊餅乾！':w>1?'猜對 2 題，贏一塊餅乾！':w?`只對 1 題，${nm}贏了！`:`全錯！${nm}笑到打滾`);if(w>1){const P=cfg().pet;putCfg({pet:{...P,cw:(P.cw||0)+w-1}})}cMark('game');return}if(pgG){pgG=0;return go('gift',11,'五件事都陪牠做了，牠送你一塊餅乾！')}act='';line='';if(sel>=0)menuSay();else render()}
+const paintPl=()=>{const q=!!G3,g=CARE?{snack:['丟','丟','不玩了'],pat:SPOT,bath:['搓左邊',CARE.c?'沖水':'搓一搓','搓右邊']}[CARE.k]:0;['選','確定','取消'].forEach((n,i)=>{$('#kb'+i).textContent=g?g[i]:q?['◀ 左','猜','右 ▶'][i]:n})};
+function drawAct(L,p,k){if(act=='pg')return CARE?drawPG(L,p,k):(act='',drawPet());const w=wd(k),H=SP[k].length,fr=at%2,c=20-(w>>1),y=29-H;const hearts=n=>{for(let i=0;i<n;i++)L.sp('heart',[2,33,5,30][i],[12,9,4,17][i]+(fr?1:0))};
  if(act=='egg')L.sp(k,c+(fr?1:-1),y);
  else if(act=='hop'){L.sp(k,c,y-(fr?4:0));hearts(2);L.sp('note',33,fr?18:20)}
+ else if(act=='shine'){L.sp(k,c+(at>6?fr?2:-2:0),y,{flip:at>6&&fr});if(at>6)for(const[a,q]of[[-6,4],[-4,9],[w+3,4],[w+5,9]])L.box(c+a+(fr?a<0?-1:1:0),y+q,2,1,1);else for(const[a,q,o]of[[-5,2,0],[w+3,0,1],[w+4,10,0],[-6,11,1]]){const X=c+a,Y=Math.max(7,y+q);if(fr==o){L.line(X-2,Y,X+2,Y);L.line(X,Y-2,X,Y+2)}else L.dot(X,Y)}}
+ else if(act=='pose'){const f=at==5;L.sp(k,c+(at>6?-3:0),y-(at==4||at==3?2:0),{flip:at==8||at==7});const X=c+w+4,Y=Math.max(6,y);if(at>5){L.line(X,Y,X+8,Y);L.line(X,Y,X,28);L.line(X+8,Y,X+8,28);L.line(X+2,Y+3,X+4,Y+1,.6);L.line(X+2,Y+7,X+6,Y+3,.6)}else if(f)for(let i=0;i<8;i++){const a=i*.785;L.line(c+(w>>1)+Math.cos(a)*(w/2+3)|0,y+H/2+Math.sin(a)*(H/2+2)|0,c+(w>>1)+Math.cos(a)*(w/2+7)|0,y+H/2+Math.sin(a)*(H/2+5)|0)}else{L.sp('heart',c-7,fr?9:11);L.sp('heart',X,fr?12:10)}}
+ else if(act=='haha'){L.sp(k,c+(fr?1:-1),y-(fr?2:0),{flip:at%4>1});for(const d of[-1,1])for(const q of[0,4])L.line(c+(w>>1)+d*((w>>1)+3),y+2+q,c+(w>>1)+d*((w>>1)+5),y+1+q+(fr?1:0))}
+ else if(act=='gift'){const X=at>7?34-(11-at)*3:c+w+2;L.sp(k,c-4,y-(at<8&&fr?2:0));if(at>4){L.box(X,20,9,9,0);L.line(X,20,X+8,20);L.line(X,28,X+8,28);L.line(X,20,X,28);L.line(X+8,20,X+8,28);L.line(X+4,20,X+4,28);L.line(X,23,X+8,23);L.dot(X+3,19);L.dot(X+5,19);L.dot(X+2,18);L.dot(X+6,18)}else{KOOK.forEach((l,j)=>[...l].forEach((q,i)=>{if(q!='.')L.dot(X+1+i,14-(fr?1:0)+j,q=='K'?1:.3)}));hearts(1)}}
  else if(act=='yay'){L.sp(k,c-3,y-(p.s&&fr?2:0));if(!p.s&&fr)for(const d of[-1,1])L.line(c-3+(w>>1)+d*((w>>1)+2),y+2,c-3+(w>>1)+d*((w>>1)+3),y+1);L.sp(fr?'sun1':'sun0',32,6)}
  else if(act=='nope'){L.sp(k,c+(fr?1:-1),y,{flip:fr});for(const[d,j]of[[-1,0],[1,1]])if(fr==j){const X=c+(w>>1)+d*((w>>1)+3);for(const q of[0,4,8])L.line(X,y+3+q,X+d*2,y+3+q)}}
  else if(act=='roll'){L.sp(k,c,y,{flip:at<4});L.sp('zz',Math.min(35,c+w+2),fr?9:11)}
@@ -1563,8 +1607,8 @@ function drawAct(L,p,k){const w=wd(k),H=SP[k].length,fr=at%2,c=20-(w>>1),y=29-H;
  else if(act=='snack'){L.sp(k,3,y-(fr?1:0));const q=SP['l_'+wear('s')];if(q){const W=q[0].length,c=at>5?0:at>3?W*.35|0:at>1?W*.7|0:W-1;q.forEach((l,j)=>[...l].forEach((z,i)=>{const e=c+((j*5)%3)-1;if(c?i<e:0)return;const u=3+w+3+i,v=28-q.length+j;L.dot(u,v,z=='K'?1:z=='h'?.35:0)}))}else{const n=at>5?'.KKKK./KhKhhK/KhhhKK/KKhhhK/KhhKhK/.KKKK.':at>3?'.KKK./KhKK./KhhK./KKhhK/KhhKK/.KKKK':at>1?'.KK./KhK./KhhK/.KKK':'K..K/.K..';n.split('/').forEach((l,j)=>[...l].forEach((q,i)=>{if(q!='.')L.dot(3+w+2+i,19+j,q=='K'?1:.3)}))}if(at<4){L.sp('heart',24,fr?7:8);L.sp('heart',32,fr?12:11)}}
  else if(act=='bath'){L.sp(k,c,y-4);L.box(c-5,21,w+10,8,0);L.line(c-5,21,c+w+4,21);L.line(c-5,21,c-3,28);L.line(c+w+4,21,c+w+2,28);for(let i=0;i<7;i++){const x=4+i*5,b=17-(i*5+(12-at)*2)%16;if(b>29-H-7&&x>c-3&&x<c+w)continue;L.dot(x,b);L.dot(x+2,b);L.dot(x+1,b-1);L.dot(x+1,b+1)}for(let i=0;i<w+6;i+=3)L.dot(c-3+i,20,1)}
  else if(act=='no'){L.sp(k,c+(fr?1:-1),y);L.sp('drop',c+w+2,9)}
- else if(act=='ask'){L.sp(k,c,y);L.sp('arrow',c+(w>>1)-1,Math.max(0,y-3));for(const[s,x]of[[-1,4],[1,35]])for(let i=0;i<4;i++)L.box(x+s*(3-i),15-i,1,i*2+1,T%2?1:.35)}
- else if(act=='show'){L.sp(k,G3.d<0?1:39-w,y,{flip:G3.d<0});const x=G3.d<0?32:7;for(let i=0;i<4;i++)L.box(x+G3.d*(3-i),15-i,1,i*2+1,1)}
+ else if(act=='ask'){const u=T-G3.T,z=u>1&&u%3==0?G3.gl[(u/3|0)%G3.gl.length]:0;L.sp(k,c+z*3,y,{flip:z<0});if(z)for(const q of[0,3])L.line(c+(w>>1)+z*((w>>1)+5),y+3+q,c+(w>>1)+z*((w>>1)+6),y+3+q);L.sp('arrow',c+(w>>1)-1,Math.max(0,y-3));for(const[s,x]of[[-1,4],[1,35]])for(let i=0;i<4;i++)L.box(x+s*(3-i),15-i,1,i*2+1,T%2?1:.35)}
+ else if(act=='show'){L.sp(k,G3.d<0?1:39-w,y-(G3.y?0:fr?2:0),{flip:G3.d<0});L.sp(G3.y?'heart':'note',G3.d<0?w+3:33-w,fr?7:9);const x=G3.d<0?32:7;for(let i=0;i<4;i++)L.box(x+G3.d*(3-i),15-i,1,i*2+1,1)}
  frame(L,p)}
 // 首頁背景的深淺
 const BGV=.87;
@@ -2670,7 +2714,7 @@ $('#csv').hidden=false;
 const table=s=>[['日期','類型','分類','金額','備註','帳戶','轉到'],...[...S].reverse().map(e=>[e.d,e.t=='t'?'轉帳':e.t=='i'?'收入':'支出',catOf(e).n,e.a,e.n||'',accN(e.ac)||e.p||'',accN(e.to)])].map(r=>r.map(x=>{x=String(x);if(/^[=+@-]/.test(x))x="'"+x;return s==','?`"${x.replace(/"/g,'""')}"`:x.replace(/[\t\n]/g,' ')}).join(s)).join('\r\n');
 /* ---------- 新分類 ---------- */
 let N={t:'e',i:'cat'};const paintC=()=>{$$('#cdlg [data-a=ctype]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==N.t));$('#icons').innerHTML=Object.keys(ICON).filter(k=>!['stamp','cal','chart','egg','baby','big','king','swap','stock','bank','cash','card','owe','more','paw','sword'].includes(k)).map((k,q)=>`<button type="button" data-a="icon" data-i="${k}" aria-label="圖案 ${q+1}" aria-pressed="${k==N.i}"><img src="${ic(k)}" alt=""></button>`).join('')};
-const tab=v=>{if(RD&&v!='adv')raidEnd('');if(document.body.dataset.v=='day'&&v!='day')hy=scrollY;B=null;act='';line='';sel=-1;G3=null;paintPl();if(v=='day'){day=today();ym=day.slice(0,7)}document.body.dataset.v=v;render();scrollTo(0,v=='day'?hy:0);if(v=='day')hy=0};
+const tab=v=>{if(RD&&v!='adv')raidEnd('');if(document.body.dataset.v=='day'&&v!='day')hy=scrollY;B=null;act='';line='';sel=-1;G3=null;CARE=null;drL=null;clearInterval(pgT);$('.scr').style.touchAction='';paintPl();if(v=='day'){day=today();ym=day.slice(0,7)}document.body.dataset.v=v;render();scrollTo(0,v=='day'?hy:0);if(v=='day')hy=0};
 
 /* ---------- 娃娃機：拉桿左右移動爪子，往下拉夾娃娃 ---------- */
 {const W=$('#clw'),C=$('#cl'),R=$('#rl'),K=$('#lev'),Ds=$$('#clw .dl'),wt=ms=>new Promise(r=>setTimeout(r,ms));let cx=.5,dir=0,dn=null,busy=0,tm=0,mv=0;
@@ -2757,7 +2801,7 @@ hit(b,e){if(RD)return;if(B&&!B.done)strike();else if(!B?.lost&&!koing())hiAdv(e)
  btnG(){if(RD)return RD.ph=='go'?rdSup():raidEnd();if(B&&!B.done)superHit();else if(koing()){B.k0=1;say()}else tab('cal')},
  btnB(){if(RD)return raidEnd();if(koing()){B.k0=1;say();return}if(B&&!B.done){const m=B.mb;B=null;if(m){tab('mb');toast('先撤退，決戰日都可以再來')}else{render();toast('跳過了，帳已經記好')}}else tab('cal')},
  nofight(){const on=skipDay();try{on?localStorage.removeItem(skipKey):localStorage.setItem(skipKey,today())}catch(e){}B=null;render();toast(on?'又可以打怪了':'今天記完帳不會跳打怪')},
- wear(b){const k=b.dataset.k,s=LOOT[k][1];putCfg({wear:{[s]:{v:wear(s)==k?'':k}}})},
+ wear(b){const k=b.dataset.k,s=LOOT[k][1];drL=wear(s)==k?null:k;putCfg({wear:{[s]:{v:wear(s)==k?'':k}}})},
  zero(){const d=today();if(zero[d])put(zero[d],null,d.slice(0,7));else{eat=10;put('z'+d,{d,z:1});const p=petState(),r=cfg().zd==d?{}:(putCfg({zd:d}),rollLoot(.3+(p.tp=='dot'&&p.s?.1:0)));if(r.loot)snd('loot');toast(r.loot?`今天沒花錢，${cfg().name}撿到${LOOT[r.loot][0]}！`:cfg().name+'也吃飽了')}},
  type(b){if(b.dataset.t=='t'&&F.t!='t'&&!F.id){const A0=accs();if(A0.find(a=>a.id==F.ac)?.k=='card')F.ac=A0.find(a=>a.k=='bank')?.id||'cash'}F.t=b.dataset.t;paint()},close(){$('#dlg').close()},
  cat(b){F.c=b.dataset.id;if(F.more){F.more=0;return paint()}$$('#cats button').forEach(x=>x.setAttribute('aria-pressed',x==b));tips()},
