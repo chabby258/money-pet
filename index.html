@@ -1520,18 +1520,18 @@ const wd=k=>Math.max(...SP[k].map(l=>l.length));
 /* 跟牠玩：記一筆得一塊餅乾，吃越多學越多把戲 */
 let hg0=0,hy=0,act='',at=0,G3=null,line='';
 const TRICK=[[0,'跳一下'],[5,'轉圈圈'],[12,'跳舞'],[25,'衝刺']],ate=()=>cfg().pet?.ck||0,cook=()=>Math.max(0,S.filter(e=>e.t!='t'&&e.d<=today()&&e.d>=petOf().start&&!(e.ig&&e.ix>1)).length+(cfg().pet?.cw||0)-ate());
-const GS={egg:'egg',no:'no',snack:'eat',bath:'bath',ask:'ask'};function go(k,n,s){NH=null;snd(k=='show'?s[1]=='對'?'yes':'bad':GS[k]||'pat');act=k;at=n;hop=eat=0;line=s;$('#mood').textContent=s;if(!still||k!='ask')drawPet()}
+const GS={nope:'no',roll:'duck',egg:'egg',no:'no',snack:'eat',bath:'bath',ask:'ask'};function go(k,n,s){snd(k=='show'?s[1]=='對'?'yes':'bad':GS[k]||'pat');act=k;at=n;hop=eat=0;line=s;$('#mood').textContent=s;if(!still||k!='ask')drawPet()}
 const MENU=[['snack','餅乾'],['game','猜左右'],['bath','洗澡'],['dress','換裝'],['pat','摸摸']];let sel=-1,lk=0,kn=0;try{kn=+localStorage.getItem('doodle-kb')||0}catch(e){}
 // 按鍵上的字：剛開始玩、正在選東西、玩猜左右時才出現
 const keyTip=()=>$('.toy').classList.toggle('quiet',(()=>{const m=cfg().kt||'auto';return m=='off'||m=='auto'&&!(G3||sel>=0||kn<3)})());
 // 螢幕上排是圖示，下排是愛心和餅乾數
 function frame(L,p){keyTip();const g=G3&&act=='ask';L0.box(0,0,50,8,0);MENU.forEach(([k],i)=>{const x=1+i*10;L0.sp('k_'+k,x+1,1,{v:sel==i?1:.4});if(sel==i)L0.box(x,8,9,1,1)});
  L0.line(0,33,49,33);L0.box(0,34,50,6,0);for(let i=0;i<4;i++)L0.sp('heart',1+i*6,35,{v:i<p.hearts?1:.25});L0.sp('cookie',33,35);const n=String(Math.min(99,cook()));[...n].forEach((d,i)=>L0.sp('d'+d,40+i*5,35));L.show()}
-Object.assign(SP,{cookie:'.KKK./KK.KK/K.KKK/KKK.K/.KKK.'.split('/')},Object.fromEntries(['KKK/K.K/K.K/K.K/KKK','.K./KK./.K./.K./KKK','KKK/..K/KKK/K../KKK','KKK/..K/.KK/..K/KKK','K.K/K.K/KKK/..K/..K','KKK/K../KKK/..K/KKK','KKK/K../KKK/K.K/KKK','KKK/..K/..K/.K./.K.','KKK/K.K/KKK/K.K/KKK','KKK/K.K/KKK/..K/KKK'].map((s,i)=>['d'+i,s.split('/')])));
+Object.assign(SP,{sun0:'...KKK.../..K...K../.K.....K./.K.K.K.K./.K.....K./.K.KKK.K./..K...K../...KKK.../.........'.split('/'),sun1:'....K..../.K.....K./...KKK.../..K...K../K.K.K.K.K/..K...K../...KKK.../.K.....K./....K....'.split('/')},{cookie:'.KKK./KK.KK/K.KKK/KKK.K/.KKK.'.split('/')},Object.fromEntries(['KKK/K.K/K.K/K.K/KKK','.K./KK./.K./.K./KKK','KKK/..K/KKK/K../KKK','KKK/..K/.KK/..K/KKK','K.K/K.K/KKK/..K/..K','KKK/K../KKK/..K/KKK','KKK/K../KKK/K.K/KKK','KKK/..K/..K/.K./.K.','KKK/K.K/KKK/K.K/KKK','KKK/K.K/KKK/..K/KKK'].map((s,i)=>['d'+i,s.split('/')])));
 const menuSay=()=>{const p=petState();$('#mood').textContent=line=sel<0?'':MENU[sel][1]+(sel==0?`，還有 ${cook()} 塊`:sel==4&&p.s?`，會${[...TRICK].reverse().find(t=>ate()>=t[0])[1]}`:'');if(sel<0)render();else drawPet()};
 // 三顆按鍵：選、確定、取消；玩猜左右時變成左和右
 function kbtn(i){if(petState().P.none)return pickDlg();lk=performance.now();if(kn<3){kn++;try{localStorage.setItem('doodle-kb',kn)}catch(e){}}if(G3){if(i!=1)guess(i?1:-1);return}if(act){act='';line=''}if(i==0){sel=(sel+1)%MENU.length;return menuSay()}if(i==2){sel=-1;return menuSay()}if(sel<0)return A.add($('#toy'));play1(MENU[sel][0])}
-function tapScr(e){if(petState().P.none)return pickDlg();const c=$('#l1').getBoundingClientRect(),x=(e.clientX-c.left)/c.width*50,y=(e.clientY-c.top)/c.height*40;lk=performance.now();if(G3)return guess(x<25?-1:1);if(y<11&&e.detail){sel=Math.max(0,Math.min(4,x/10|0));drawPet();return play1(MENU[sel][0])}if(!NH&&Math.random()<.25&&nhGo())return;NH=null;play1('pat')}
+function tapScr(e){if(petState().P.none)return pickDlg();const c=$('#l1').getBoundingClientRect(),x=(e.clientX-c.left)/c.width*50,y=(e.clientY-c.top)/c.height*40;lk=performance.now();if(G3)return guess(x<25?-1:1);if(y<11&&e.detail){sel=Math.max(0,Math.min(4,x/10|0));drawPet();return play1(MENU[sel][0])}tapPet()}
 const pick1=a=>a[Math.random()*a.length|0];
 function chat(){const ft=fest(today());if(ft&&Math.random()<.5)return ft.m;const e=S.filter(e=>e.d==today()&&e.t=='e'),n=ate(),b=[...e].sort((a,b)=>b.a-a.a)[0],v=[`${e.length?`今天吃了 ${e.length} 筆，好飽`:'今天還沒吃東西耶'}`,'嘿嘿，再摸一下','你今天也辛苦了'];if(b)v.push(`最大口的是${catOf(b).n}！`,`${catOf(b).n}的味道，不錯`);if(cook())v.push(`聞到餅乾了，有 ${cook()} 塊`);const nx=TRICK.find(t=>t[0]>n);if(nx)v.push(`再吃 ${nx[0]-n} 塊餅乾，我就會${nx[1]}`);return pick1(v)}
 function play1(k){const p=petState();if(p.P.none)return pickDlg();if(k=='dress'){sel=-1;line='';menuSay();return LATE.dress()}
@@ -1546,6 +1546,9 @@ const paintPl=()=>{const q=!!G3;['選','確定','取消'].forEach((n,i)=>{$('#kb
 function drawAct(L,p,k){const w=wd(k),H=SP[k].length,fr=at%2,c=20-(w>>1),y=29-H;const hearts=n=>{for(let i=0;i<n;i++)L.sp('heart',[2,33,5,30][i],[12,9,4,17][i]+(fr?1:0))};
  if(act=='egg')L.sp(k,c+(fr?1:-1),y);
  else if(act=='hop'){L.sp(k,c,y-(fr?4:0));hearts(2);L.sp('note',33,fr?18:20)}
+ else if(act=='yay'){L.sp(k,c-3,y-(p.s&&fr?2:0));if(!p.s&&fr)for(const d of[-1,1])L.line(c-3+(w>>1)+d*((w>>1)+2),y+2,c-3+(w>>1)+d*((w>>1)+3),y+1);L.sp(fr?'sun1':'sun0',32,6)}
+ else if(act=='nope'){L.sp(k,c+(fr?1:-1),y,{flip:fr});for(const[d,j]of[[-1,0],[1,1]])if(fr==j){const X=c+(w>>1)+d*((w>>1)+3);for(const q of[0,4,8])L.line(X,y+3+q,X+d*2,y+3+q)}}
+ else if(act=='roll'){L.sp(k,c,y,{flip:at<4});L.sp('zz',Math.min(35,c+w+2),fr?9:11)}
  else if(act=='spin'){L.sp(k,c,y-(at%4==1?2:0),{flip:at%2});L.line(c-3,27,c-5,24);L.line(c+w+2,27,c+w+4,24);hearts(2)}
  else if(act=='dance'){L.sp(k,c+[-5,0,5,0][at%4],y-(fr?2:0),{flip:at%4>1});L.sp('note',2,fr?6:9);L.sp('note',34,fr?10:7)}
  else if(act=='run'){const x=-w+(8-at)*11;L.sp(k,x,y-(fr?1:0));for(let i=0;i<3;i++)L.line(x-9+i,18+i*4,x-3,18+i*4,.6)}
@@ -1559,16 +1562,14 @@ function drawAct(L,p,k){const w=wd(k),H=SP[k].length,fr=at%2,c=20-(w>>1),y=29-H;
 const BGV=.87;
 const SIL={},sil=n=>SIL[n]??=(()=>{const R=SP[n],H=R.length,W=wd(n),seen=new Set,st=[[-1,-1]];while(st.length){const[x,y]=st.pop(),k=x+','+y;if(seen.has(k)||x<-1||y<-1||x>W||y>H||/[Kho]/.test(R[y]?.[x]||''))continue;seen.add(k);st.push([x+1,y],[x-1,y],[x,y+1],[x,y-1])}const I=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!seen.has(x+','+y))I.push([x,y]);return I})();
 const halo=(n,x,y)=>{for(const[i,j]of sil(n))for(const[a,b]of[[1,0],[-1,0],[0,-1]])if(y+j<29)L1.dim(x+i+a,y+j+b,.3);for(const[i,j]of sil(n))L1.dot(x+i,y+j,0)};
-/* 首頁點自己的寵物，偶爾會湊到螢幕前面。首頁只有自己的寵物，對方的只在牧場 */
-let NH=null,nhL='';
-function nhGo(){const p=petState();if(p.P.none)return false;const k=pick1(['big','kiss','knock'].filter(k=>k!=nhL)),now=performance.now();nhL=k;act='';hop=eat=0;
- NH={k,t:now,ms:RXM[k],mine:lookS(p)};const s=cfg().name+pick1(rxW({stay:!p.s},k));line=s;$('#mood').textContent=s;snd('step');
- const me=NH;for(const[ms,q]of{kiss:[[1150,'pat']],knock:[[700,'grb'],[950,'grb'],[1200,'grb']]}[k]||[])setTimeout(()=>{if(NH==me&&v0()=='day')snd(q)},ms);
- quick1(drawPet,NH.ms);setTimeout(()=>{if(NH!=me)return;NH=null;if(sel<0)line='';if(v0()=='day')render()},NH.ms+90);return true}
-function drawNH(){const n=NH,L=L0,now=performance.now(),p=petState();L.clear();if(wear('g')&&SP[wear('g')])L.sp(wear('g'),0,9,{v:BGV});frame(L1,p);rxFace(L,{k:n.mine,y:33,rx:{k:n.k,t:n.t,x:7,d:1}},now,{W:50,H:41,s:2,by:n.k=='kiss'?43:44});return L.show()}
+/* 首頁點寵物：跟老電子雞一樣只有兩格動畫。點一下開心，一直戳就搖頭，睡覺時翻身；牧場那些反應不放這裡 */
+let tpN=0,tpT=-9e9;function tapPet(){const p=petState(),now=performance.now(),hh=new Date().getHours(),nm=cfg().name;tpN=now-tpT<3500?tpN+1:1;tpT=now;
+ if(p.s&&(hh>=23||hh<6))return go('roll',6,'翻個身，繼續睡');
+ if(tpN>=4){tpN=0;return go('nope',7,p.s?pick1(['不要一直戳啦！',`${nm}搖搖頭`]):'蛋搖了搖，好像在說不要')}
+ go('yay',8,p.s?chat():'蛋亮了一下，好像很開心！')}
 /* 牧場放著不點，過一陣子牠們也會自己去找對方 */
 let rxA=0;function rxAuto(){const now=performance.now();if(GMq||R.pl||INV||still||!R.a||now<rxA||mateOn()&&me>PL||$('dialog[open]')||R.a.some(o=>o.go||rxOn(o,now)))return;rxA=now+14e3+Math.random()*1e4;const m=R.a.find(o=>o.me),q=R.a.find(o=>o.mt==1);if(!m||!q)return;const[b,f]=Math.random()<.5?[m,q]:[q,m],k=pick1(['nuz','smk','sec','nap','chs'].filter(k=>k!=rxN));b.tj=now;b.w=6;rxSet(b,k,f,1);rsay(b.rx.say=b.name+pick1(rxW(b,k)).replace('{}',f.name));rxTell(b,b.rx.say);quick1(drawRanch,(b.rx.ms||RXM[k])+300)}
-function drawPet(){if(NH&&!act&&performance.now()-NH.t<NH.ms)return drawNH();let L=L1;const p=petState(),k=look(p),hh=new Date().getHours(),sleep=p.s&&(hh>=23||hh<6)&&!eat&&!hop;L.clear();{const f=fest(today());if(f)deco(L,f.deco);else if(wear('g')&&SP[wear('g')]&&act!='ask'&&act!='show'){L0.sp(wear('g'),0,9,{v:BGV});L={...L1,bg:1,sp:(n,x,y,o)=>{if(n==k&&!o?.flip){halo(n,x,y);L1.sp(n,x,y,o)}else L1.sp(n,x,y,{mask:1,...o})}}}}if(act)return drawAct(L,p,k);
+function drawPet(){let L=L1;const p=petState(),k=look(p),hh=new Date().getHours(),sleep=p.s&&(hh>=23||hh<6)&&!eat&&!hop;L.clear();{const f=fest(today());if(f)deco(L,f.deco);else if(wear('g')&&SP[wear('g')]&&act!='ask'&&act!='show'){L0.sp(wear('g'),0,9,{v:BGV});L={...L1,bg:1,sp:(n,x,y,o)=>{if(n==k&&!o?.flip){halo(n,x,y);L1.sp(n,x,y,o)}else L1.sp(n,x,y,{mask:1,...o})}}}}if(act)return drawAct(L,p,k);
  const w=wd(k),fr=still?0:T%2,busy=eat||sleep||hop;let x=busy||still?2:2+Math.abs((T>>1)%14-7),y=29-SP[k].length;
  if(hop)y-=fr?3:0;if(!p.s){x+=4+(fr&&p.n?1:0)}
  const mk=p.P.none?'':wear('m'),up=Math.min(mup(mk),Math.max(0,y-5));if(mk){x=Math.max(x,(wd(mk)+1>>1)-4-(w>>1));y-=up;if(L.bg)halo(mk,Math.round(x+w/2-wd(mk)/2),29-SP[mk].length-(hop&&fr?3:0))}
