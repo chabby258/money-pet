@@ -29,6 +29,7 @@ img{display:block;max-width:100%;image-rendering:pixelated}
 [hidden]{display:none!important}
 .toy.quiet .k span{opacity:0}.toy .k:active{transform:translateY(2px)}
 </style>
+<style>#l9,#adv.raid #l3,#adv.raid :is(#ah,#al){display:none!important}#adv.raid #l9{display:block!important}#adv.raid :is(.pad,.abx){touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}@media(max-width:859px){#adv.raid .scrn{flex:0 0 auto}#adv.raid .scrn canvas{width:min(100%,calc((100dvh - 452px)*1.136))}#adv.raid .lp{height:54px;flex:none}#adv.raid #msg{white-space:nowrap;font-size:clamp(15px,4.9vw,20px)}#adv.raid .ctl{margin-top:auto}}@media(max-width:859px) and (max-height:740px){#adv.raid .scrn canvas{width:min(100%,calc((100dvh - 380px)*1.136))}#adv.raid .lp{height:46px}}</style>
 </head>
 <body data-v="day" class="boot" data-sh="teal">
 <script>try{document.body.dataset.sh=localStorage.getItem('mp-sh')||'teal'}catch(e){}</script>
@@ -114,7 +115,7 @@ body:not([data-v=day]) #day.pg,body:not([data-v=adv]) #adv,body:not([data-v=cal]
 </style>
 <section class="pg dev" id="adv" aria-label="冒險">
  <div class="top"><button class="btn back icb" data-a="home" aria-label="回電子雞"><img data-ic="toy" alt=""></button><h2 id="ad" style="white-space:nowrap"></h2><button class="btn c" id="amb" data-a="tab" data-v="mb">大魔王</button></div>
- <div class="scrn"><button data-a="hit" aria-label="攻擊" style="display:block;width:100%"><canvas id="l3" role="img" aria-label="液晶螢幕裡拿劍的小雞"></canvas></button>
+ <div class="scrn"><button data-a="hit" aria-label="攻擊" style="display:block;width:100%"><canvas id="l3" role="img" aria-label="液晶螢幕裡拿劍的小雞"></canvas><canvas id="l9" role="img" aria-label="兩隻寵物一起打大魔王"></canvas></button>
   <div class="lp"><p id="msg" aria-live="polite"></p><div id="ah"></div><div id="al"></div></div></div>
  <div class="bt" style="padding:8px 4px 0"><span id="aw"></span><span id="ae"></span></div>
  <div class="ctl"><div class="pw"><div class="pad"><i></i><button style="left:0;top:48px" data-a="prev" aria-label="左">◀</button><button style="right:0;top:48px" data-a="next" aria-label="右">▶</button><button style="left:48px;top:0" data-a="up" id="pu" aria-label="上">今</button><button style="left:48px;bottom:0" data-a="dn" id="pd" aria-label="下">回</button></div><span id="padl"></span></div>
@@ -162,8 +163,8 @@ body:not([data-v=day]) #day.pg,body:not([data-v=adv]) #adv,body:not([data-v=cal]
  <div class="scrn"><canvas id="l5" role="img" aria-label="牧場裡跑來跑去的寵物" style="cursor:pointer"></canvas><div class="lp"><p id="rs" style="font-size:20px;min-height:28px" aria-live="polite"></p></div></div><div class="ctl"><div class="pw"><div class="pad"><i></i><button style="left:0;top:48px" data-a="rkl" aria-label="上一種玩法">◀</button><button style="right:0;top:48px" data-a="rkr" aria-label="下一種玩法">▶</button><button style="left:48px;top:0" data-a="rku" aria-label="換我的寵物">▲</button><button style="left:48px;bottom:0" data-a="rkd" aria-label="換一起玩的寵物">▼</button></div><span>▲▼ 換寵物</span></div><div class="abx"><button class="ab g" data-a="rkB"><b id="rkb"></b></button><button class="ab x2" data-a="rkA" id="rkAb"><b id="rka">開始</b></button></div></div><p class="sub" id="plM" style="margin-top:8px;color:var(--ot);text-align:center"></p><div class="chips" id="rc" style="padding-top:10px"></div><div class="card" id="snC" style="margin-top:12px" hidden><div class="bt"><h3 style="padding:0">一起餵集點卡</h3><span id="snN"></span></div><div id="snG" aria-hidden="true"></div><p class="sub" id="snT"></p><button class="btn c w" id="snB" data-a="jdraw" style="margin-top:8px" hidden>抽點心</button></div><div class="box" id="gr" style="margin-top:12px"><div class="stg" id="stg"></div><p class="sub" id="skl" style="text-align:center;margin-top:6px"></p></div></section>
 <section class="pg dev" id="mb" aria-label="月底大魔王"><div class="top"><button class="btn back icb" data-a="home" aria-label="回電子雞"><img data-ic="toy" alt=""></button><h2 id="mbt"></h2><button class="btn c" data-a="tab" data-v="adv">冒險</button></div>
  <div class="scrn"><canvas id="l6" role="img" aria-label="這個月的大魔王"></canvas><div class="lp"><p id="mbn" style="font-size:20px"></p><div id="mbh" class="bt" style="border-top:3px dotted var(--lk);margin-top:5px;padding-top:4px"></div></div></div>
- <button class="btn c big w" id="mbf" data-a="mbf" style="margin-top:12px">決戰！</button><p id="mbw" style="text-align:center;padding:12px 0 0;font-size:20px"></p>
- <div class="card" style="margin-top:12px"><p>每天有記帳，就自動扣牠 2 格血。月底最後三天開放決戰，牠會變身兩次，你只有 5 顆心，揮空就少一顆。</p><p id="mbp" style="margin-top:6px"></p><p class="sub" style="margin-top:6px">只看天數，不看花多少。打贏一定有寶物，忙的話隔月 3 號前都能補打。</p><h3>獎盃櫃</h3><div class="dx" id="mbl"></div></div></section>
+ <button class="btn c big w" id="mbf" data-a="mbf" style="margin-top:12px">決戰！</button><button class="btn w" id="mbtr" data-a="mbtr" style="margin-top:10px">先練習</button><p id="mbw" style="text-align:center;padding:12px 0 0;font-size:20px"></p>
+ <div class="card" style="margin-top:12px"><p id="mbm"></p><p style="margin-top:8px">每天有記帳，就自動扣牠 2 格血。月底最後三天開放決戰，每人一天可以開 3 場，跟著對方打不算次數。打輸也不白打，牠會留著一半的傷。</p><p id="mbp" style="margin-top:6px"></p><p class="sub" style="margin-top:6px">一起打要兩個人都開著記帳本。對方不在，他的寵物會來幫忙。打贏一定有寶物，隔月 3 號前都能補打。</p><h3>獎盃櫃</h3><div class="dx" id="mbl"></div></div></section>
 <section class="pg dev" id="bag" aria-label="寶物"><div class="top"><button class="btn back icb" data-a="home" aria-label="回電子雞"><img data-ic="toy" alt=""></button><h2>寶物櫃</h2><span id="bn"></span></div><div class="tabs"><button class="btn" data-a="tab" data-v="ranch">牧場</button><button class="btn" data-a="tab" data-v="dex">圖鑑</button><button class="btn" data-a="tab" data-v="bag" aria-current=page>寶物</button></div>
  <div class="card"><p class="sub">打怪會隨機掉寶物，花費越大的怪獸越容易掉。點一下就用上，再點一次收起來。</p><p id="bdry" style="margin-top:6px"></p><div id="bagl"></div><button class="btn y w" id="xr" data-a="xagain" style="margin-top:12px" hidden>再看一次</button></div></section>
 <section class="pg dev" id="set" aria-label="設定"><div class="top"><button class="btn back icb" data-a="home" aria-label="回電子雞"><img data-ic="toy" alt=""></button><h2>設定</h2><button class="btn c icb" data-a="add" aria-label="記一筆"><img data-ic="pencil" alt=""></button></div>
@@ -237,6 +238,7 @@ dialog::backdrop{background:#3b3535aa}@media(min-width:600px){dialog{margin:auto
 <dialog id="idlg" aria-label="邀請另一半"><div class="bt"><h2>邀請另一半</h2><button class="btn" data-a="iclose" aria-label="關閉">✕</button></div><p style="margin-top:8px">把連結傳給對方，用自己的 Google 帳號登入就連上了。</p><output id="ic"></output><p class="sub" style="margin-bottom:10px">也可以請對方在「設定」輸入這組邀請碼，7 天內都是同一組。</p><button class="btn c w big" data-a="isend">傳連結</button></dialog>
 <dialog id="jdlg" aria-label="一起養"><h2 id="jn"></h2><p style="margin:8px 0">兩個人的寵物會住在同一座牧場，月底一起打大魔王。</p><p class="sub" style="margin-bottom:12px">對方看得到：今天有沒有記帳、寵物、獎盃。<br>對方看不到：金額、買了什麼、帳戶。</p><div class="two"><button class="btn" data-a="jno" style="justify-content:center;min-height:48px">先不要</button><button class="btn c" data-a="jyes" style="justify-content:center;min-height:48px">一起養</button></div></dialog>
 <dialog id="odlg" aria-label="搬家"><form id="fo"><div class="bt"><h2>從舊記帳本搬過來</h2><button type="button" class="btn" data-a="oclose" aria-label="關閉">✕</button></div><p class="sub" style="margin:8px 0">打開舊的記帳本，到「設定」最下面按「複製搬家碼」，再貼到這裡。</p><textarea class="in" id="ob" aria-label="搬家碼"></textarea><button class="btn c w big" style="margin-top:8px">搬過來</button></form></dialog>
+<dialog id="rdd" aria-label="一起打大魔王"><h2 id="rdn"></h2><p style="margin:8px 0 12px">十字鍵跑和跳，靠近牠按「攻擊」。牠出招前會先閃一下，看到就躲。</p><div class="two"><button class="btn" data-a="rdno" style="justify-content:center;min-height:48px">先不要</button><button class="btn c" data-a="rdyes" style="justify-content:center;min-height:48px">一起打</button></div></dialog>
 <dialog id="wdlg" aria-label="換裝"><div class="bt"><h2>換裝</h2><button class="btn" data-a="wclose" aria-label="關閉" style="min-height:40px">✕</button></div><div id="wl"></div></dialog>
 <dialog id="bdlg" aria-label="用備份還原"><h2>用備份還原</h2><p id="bi" style="margin:8px 0"></p><p class="sub" style="margin-bottom:10px">現在還在的帳不會變，只會把少掉的補回來。</p><button class="btn c w big" data-a="rst" data-n="0" style="font-size:22px">只補回帳目</button><button class="btn w" data-a="rst" data-n="1" style="margin-top:8px">帳目，加上寵物和設定</button><button class="btn w" data-a="bno" style="margin-top:8px">先不要</button></dialog>
 <div id="lg" class="w8"><h1>錢錢雞記帳本</h1><div style="position:relative"><img src="img/case-teal.png" alt=""><img src="icon/icon-192.png" alt="" style="position:absolute;left:20.66%;top:26.05%;width:58.68%;height:37.37%;object-fit:cover"></div><p id="lgi" hidden>有人邀請你一起養電子雞！</p><p id="lgw" hidden>這裡不能登入，請按右上角選「用瀏覽器開啟」</p><button class="btn c" id="lgb" data-a="login">用 Google 登入</button><p id="lge" role="alert" hidden></p><p id="lgz">正在叫醒牠…</p></div>
@@ -1238,7 +1240,7 @@ const OLD={gacha:['play','扭蛋'],doll:['play','娃娃'],drink:['food','飲料'
 /* ---------- 資料：一個月一份，逐筆合併，不會互相蓋掉 ---------- */
 let base={},pend={},conf={},cpend=null,S=[],zero={},mode='wait',col=null,cfgRef=null,late=false;
 const LS='doodle-ledger-v1',chain={};
-const mrg=(a,c)=>{const o={...a,...c};for(const k of['cats','accs','pets','loot','wear','mb','rec'])if(a?.[k]||c?.[k]){o[k]={...a?.[k]};for(const i in c?.[k])o[k][i]=c[k][i]&&{...o[k][i],...c[k][i]}}return o};
+const mrg=(a,c)=>{const o={...a,...c};for(const k of['cats','accs','pets','loot','wear','mb','mba','rec'])if(a?.[k]||c?.[k]){o[k]={...a?.[k]};for(const i in c?.[k])o[k][i]=c[k][i]&&{...o[k][i],...c[k][i]}}return o};
 const cfg=()=>{const c=mrg(conf,cpend||{});const bon=c.bon??!!c.budget;return{...c,bon,bud:c.budget||0,budget:bon&&c.budget||0,name:c.pet?.name||c.name||'錢錢雞',cats:c.cats||{}}};
 const allCats=()=>CATS.concat(Object.entries(cfg().cats).filter(([,v])=>v).map(([id,v])=>({id,i:v.i,n:v.n,t:v.t,off:v.off,mine:1})));
 const catOf=e=>e.t=='t'?{i:'swap',n:'轉帳'}:allCats().find(c=>c.id==e.c)||{i:'star',n:'其他',id:e.c};
@@ -1292,7 +1294,7 @@ let me='',who={},live=false,PL=null,PT=null,OQ={},lastPub='',pubT=0,cacheT=0,cla
 const U=p=>`users/${me}/${p}`,mate=()=>PT?.n||'另一半',nick=()=>cfg().nick||who.name?.split(/\s+/)[0]?.slice(0,8)||'我';
 const saveQ=()=>jset('mp-q',{u:me,q:OQ}),saveC=()=>{clearTimeout(cacheT);cacheT=setTimeout(()=>me&&jset('mp-c',{u:me,base,conf,pt:PT,pl:PL}),400)};
 // 設定是兩層合併，拆成一條一條的路徑寫，兩台裝置才不會互相蓋掉
-const cfgPaths=c=>{const o={};for(const k in c){if(['cats','accs','pets','loot','wear','mb','rec'].includes(k)&&c[k]){for(const i in c[k])if(c[k][i]==null)o[U(`settings/${k}/${i}`)]=null;else for(const f in c[k][i])if(c[k][i][f]!==undefined)o[U(`settings/${k}/${i}/${f}`)]=clean(c[k][i][f])}else if(c[k]!==undefined)o[U('settings/'+k)]=clean(c[k])}return o};
+const cfgPaths=c=>{const o={};for(const k in c){if(['cats','accs','pets','loot','wear','mb','mba','rec'].includes(k)&&c[k]){for(const i in c[k])if(c[k][i]==null)o[U(`settings/${k}/${i}`)]=null;else for(const f in c[k][i])if(c[k][i][f]!==undefined)o[U(`settings/${k}/${i}/${f}`)]=clean(c[k][i][f])}else if(c[k]!==undefined)o[U('settings/'+k)]=clean(c[k])}return o};
 function put(id,v,m=v.d.slice(0,7)){const k=m+'/'+id;pend[k]=v;OQ[k]=v;saveQ();build();render();return send(k,v)}
 function send(k,v){const m=k.slice(0,7),fin=()=>{if(OQ[k]===v){delete OQ[k];saveQ()}if(pend[k]===v)delete pend[k]};
  return chain[m]=(chain[m]||Promise.resolve()).then(async()=>{await isReady;await FB.update({[U('months/'+k)]:clean(v)});(base[m]??={})[k.slice(8)]=v;fin();saveC()}).catch(()=>{fin();build();render();toast('這筆沒有存成功，請再試一次')})}
@@ -1321,8 +1323,8 @@ function mates(){
   let once=neu;offP=FB.on('pub/'+p,d=>{PT=d;render();saveC();if(once&&d){once=0;toast(`開始和${mate()}一起養了！`)}share();claim();extra()},()=>{PT=null;render()});pub()},()=>{});
  FB.on('poke/'+me,k=>{onG(k?.g);if(!k||!k.at&&!k.q)return;FB.update({[`poke/${me}/at`]:null,[`poke/${me}/k`]:null,[`poke/${me}/q`]:null});if(k.q?.call&&Date.now()-k.q.call<6e5){hop=14;snd('call');toast(`${mate()}在牧場叫你，一起來玩！`)}const V=Object.keys(k.q||{}).filter(x=>PLY[x]&&Date.now()-k.q[x]<864e5*3);if(V.length){const v=jget('mp-vis',null);jset('mp-vis',{d:today(),l:[...new Set([...(v?.d==today()?v.l:[]),...V])]});hop=14;snd('call');const X=V.find(x=>x!='ball'&&x!='race');if(v0()=='ranch'&&X&&!GMq&&!R.pl)plgo(X,1);else toast(`${PT?.pet?.name||mate()}來找${cfg().name}，${V.map(x=>PLY[x][2]).join('、')}`);if(v0()=='ranch')rbtn()}else if(Date.now()-k.at<864e5*3){hop=14;snd('call');toast(k.k=='clap'?`${mate()}摸了摸${cfg().name}，說你好棒！`:`${mate()}戳了你一下：該餵牠囉！`)}},()=>{})}
 function pubOf(){const p=petState(),C=cfg(),all=[...logged()].sort(),days={};for(const m of[ym0(),shiftM(ym0(),-1)]){const o={};all.forEach(d=>{if(d.startsWith(m))o['d'+d.slice(8)]=1});days[m]=o}
- const mb={};for(const k in C.mb||{})if(C.mb[k])mb[k]=C.mb[k].d;
- return clean({n:nick(),d:all.at(-1)||'',days,mb,pet:p.P.none?null:{spr:p.spr,sp:p.sp,s:p.s,hab:p.hab,hat:wear('h'),fc:wear('f')||null,bd:wear('b')||null,mt:wear('m')||null,name:C.name,kind:p.kind},al:alumni().map(g=>({k:g.k,name:g.name,kind:g.kind,end:g.end}))})}
+ const mb={};for(const k in C.mb||{})if(C.mb[k])mb[k]=C.mb[k].d;const ba={};for(const k of[ym0(),shiftM(ym0(),-1)])if(C.mba?.[k])ba[k]=C.mba[k];
+ return clean({n:nick(),d:all.at(-1)||'',days,mb,mba:ba,pet:p.P.none?null:{spr:p.spr,sp:p.sp,s:p.s,hab:p.hab,hat:wear('h'),fc:wear('f')||null,bd:wear('b')||null,mt:wear('m')||null,w:wear('w')||null,name:C.name,kind:p.kind},al:alumni().map(g=>({k:g.k,name:g.name,kind:g.kind,end:g.end}))})}
 const ym0=()=>today().slice(0,7);
 // 只在一起養的時候才送出去
 function pub(){if(!PL||!live||mode!='db')return;clearTimeout(pubT);pubT=setTimeout(()=>{const o=pubOf(),s=JSON.stringify(o);if(s==lastPub)return;lastPub=s;FB.update({['pub/'+me]:o}).catch(()=>lastPub='')},900)}
@@ -1330,12 +1332,12 @@ const lookS2=q=>look2(q&&!q.s?{...q,spr:String(q.spr).replace('egg_','es_')}:q);
 const look2=q=>q&&SP[q.spr]?dress(q.spr,q.sp,q.s,q.hab,fest(today())?.hat||q.hat||'',q.fc||'',q.bd||''):'';
 const fed2=()=>PT?.d==today();
 // 對方先打倒大魔王，兩個人都有獎盃
-function claim(){const m=mbOf().m,w=PT?.mb?.[m];if(!w||cfg().mb?.[m]||claimed==m||B&&!B.done||!cfg().pet)return;claimed=m;const P=cfg().pet;putCfg({mb:{[m]:{d:w,by:1}},pet:{...P,cw:(P.cw||0)+3}});toast(`${mate()}打倒大魔王了！獎盃一起拿，再送 3 塊餅乾`)}
+function claim(){const m=mbOf().m,w=PT?.mb?.[m];if(!w||cfg().mb?.[m]||claimed==m||RD||B&&!B.done||!cfg().pet)return;claimed=m;const P=cfg().pet;putCfg({mb:{[m]:{d:w,by:1}},pet:{...P,cw:(P.cw||0)+3}});toast(`${mate()}打倒大魔王了！獎盃一起拿，再送 3 塊餅乾`)}
 async function invite(c){const r=await FB.get('codes/'+c).catch(()=>null);jset('mp-i',null);if(!r||r.u==me||Date.now()-r.at>6048e5){toast(r?.u==me?'這是你自己的邀請碼':'邀請碼過期了，請對方再給一次');return false}
  J={c,u:r.u};$('#jn').textContent=`和${r.n}一起養？`;$('#jdlg').showModal();return true}
 let J={};
 const share=async()=>{const A=accs().filter(a=>isSet(a)&&a.k!='loan');if(!A.length)return;const v=Math.round(A.reduce((s,a)=>s+bal(a),0));if(v!==share.v){share.v=v;await FB.update({[`aux/${me}/v`]:v}).then(extra).catch(()=>share.v=null)}};
-async function extra(){if(!PL||cfg().x0||extra.b||$('dialog[open]'))return;extra.b=1;await new Promise(r=>setTimeout(r,2000));const k=await FB.get('ex0').catch(()=>null);extra.b=0;if(k?.z&&!(B&&!B.done)&&!$('dialog[open]'))playX(k.z)}
+async function extra(){if(!PL||cfg().x0||extra.b||RD||$('dialog[open]'))return;extra.b=1;await new Promise(r=>setTimeout(r,2000));const k=await FB.get('ex0').catch(()=>null);extra.b=0;if(k?.z&&!RD&&!(B&&!B.done)&&!$('dialog[open]'))playX(k.z)}
 async function playX(z){if(extra.b)return;extra.b=1;try{const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),d=un((await(await fetch('img/x0.txt')).text()).trim()),k=await crypto.subtle.importKey('raw',un(z),'AES-GCM',false,['decrypt']),t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12)));
  const el=document.createElement('div');el.id='xx';document.body.append(el);new Function('o',t)({el,SP,still,snd,pets:[look(petState()),look2(PT?.pet)],done(){el.remove();extra.b=0;if(!cfg().x0)putCfg({x0:today(),xz:z});render()}})}catch(e){$('#xx')?.remove();extra.b=0}}
 const CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',mk8=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(x=>CH[x%32]).join('');
@@ -1519,7 +1521,7 @@ function drawKO(L,m,mw){const big=mw>21,H=SP[m].length,q=still?9:koT(),pre=koPre
 function drawLost(L,k){const q=still?9:(performance.now()-B.l0)/1000,big=0,[dx,an,up,sq]=fall(q,-1,0),H=SP[k].length,cx=Math.max(H/2+1,10+dx*.4),top=tilt(L,k,cx,an,up,sq);puff(L,cx,H,q-.5);if(q>1)dizzy(L,cx,Math.max(13,top-3));
  const u=Math.min(1,q/.6),sx=20+u*9,sy=39-Math.sin(u*Math.PI)*12,g=u*Math.PI*2.03;L.line(sx-Math.cos(g)*5,sy-Math.sin(g)*5,sx+Math.cos(g)*5,sy+Math.sin(g)*5);L.line(sx-Math.cos(g)*2-Math.sin(g)*2,sy-Math.sin(g)*2+Math.cos(g)*2,sx-Math.cos(g)*2+Math.sin(g)*2,sy-Math.sin(g)*2-Math.cos(g)*2)}
 let kl=0;const koLoop=ms=>{clearInterval(kl);if(still)return;const e=performance.now()+ms;let lt=0;const id=kl=setInterval(()=>go(),40),go=()=>{if(id!=kl)return false;if(!B||performance.now()>e){clearInterval(id);return false}if(performance.now()-lt>28){lt=performance.now();drawAdv()}return true},f=()=>{if(go())requestAnimationFrame(f)};requestAnimationFrame(f)};
-function drawAdv(){const p=petState(),k=lookS(p),L=L3,fr=still?0:T%2,w=wear('w'),at3=performance.now()-dT.t,idle=!B||B.done&&!B.lost&&!koing(),pt=idle&&dT.k=='pet'&&at3<HOP,sw=idle&&dT.k=='sw'&&at3<SWG;L.clear();const bt=B&&B.mo,t=bt?still?0:bT():0;
+function drawAdv(){if(RD)return;const p=petState(),k=lookS(p),L=L3,fr=still?0:T%2,w=wear('w'),at3=performance.now()-dT.t,idle=!B||B.done&&!B.lost&&!koing(),pt=idle&&dT.k=='pet'&&at3<HOP,sw=idle&&dT.k=='sw'&&at3<SWG;L.clear();const bt=B&&B.mo,t=bt?still?0:bT():0;
  if(bt)scene(L,B.mo[2],t);else{const c=B?0:T>>2;for(const[a,b]of[[12,14],[24,17],[46,13]]){const x=((a-c)%60+60)%60-2;L.line(x,b,x+6,b,.45);L.line(x+2,b-1,x+4,b-1,.45)}}
  const hit=B&&B.st>0,ow=B&&B.ow>0,ty=wkind(),hu=hit?still?.55:Math.min(1,(performance.now()-B.ht)/(B.hm*50)):0,wq0=!p.s?'t_'+(w||'sw'):p.s<3?w?'s_'+w:'sw1':w||'sw2',wq=hit&&B.su?x2('l_'+wq0):'l_'+wq0,tx0=B?57-wd(B.m)-(B.lv?0:3):50,mk=p.P.none?'':wear('m'),up=mup(mk),mx0=mk?Math.max(0,9-(wd(k)>>1)):0,x0=B?mx0+(ow?-2:1+(B.done&&!hit?0:B.px||0)):8+(mx0>>1),x1=Math.max(x0,FAR.test(ty)?x0:tx0+4-SP[wq].length-wd(k)-(p.s<3?2:0)+(ty=='bonk'?6:ty=='slash'?3:0)),x=hit?Math.round(x0+(x1-x0)*(ez(hu,0,.38)-ez(hu,.85,1))):x0,hh=hit&&!FAR.test(ty)&&ty!='sweep'?Math.round(Math.sin(ez(hu,0,.45)*Math.PI)*(ty=='bonk'?7:3)):0,jq=B&&B.jt&&!B.done?(performance.now()-B.jt)/360:1,y=41-up-SP[k].length-(B?hh:fr)-(pt?hopY(at3)>>1:0)-(jq<1?Math.round(Math.sin(jq*Math.PI)*(B.jy>0?9:-3)):0);
  const dead=B&&B.lost;if(dead){if(mk)mnt(L,mk,x0+wd(k)/2,41);drawLost(L,k)}else{L.sp(k,x,y,{mask:bt?1:0});if(mk)mnt(L,mk,x+wd(k)/2,y+SP[k].length+up)}const sx=x+wd(k)-(p.s?0:1),sy=33;
@@ -1577,9 +1579,10 @@ function beat(){if(v0()!='ranch'||document.hidden||!PL||!live)return;lastB=perfo
 function leave(){if(R.in){R.in=0;gs({bye:Date.now()})}}
 setInterval(()=>{if(v0()=='ranch'&&!document.hidden){if(performance.now()-lastB>4800)beat();const o=mateOn();if(o!=R.on){R.on=o;rbtn()}}else leave()},1000);document.addEventListener('visibilitychange',()=>{if(document.hidden){leave();gs({dn:Date.now()});lastU=-9e9}});
 function onG(g){const o=GG;GG=g||{};if(!o||!g)return;const nw=k=>g[k]&&JSON.stringify(g[k])!=JSON.stringify(o[k]),s=x=>String(x||'').slice(0,10);
- if(nw('on')){const was=mateOn();seenq=performance.now();if(!was){if(v0()=='ranch'){if(!GMq&&!R.pl&&!INV)rsay(`${mate()}也來牧場了！`);beat();snd('call');rbtn()}else if(performance.now()-hiT>6e5&&!(B&&!B.done)){hiT=performance.now();toast(`${mate()}在牧場，去找牠玩吧`)}}}
+ rdOn(g,nw);
+ if(nw('on')){const was=mateOn();seenq=performance.now();if(!was){if(v0()=='ranch'){if(!GMq&&!R.pl&&!INV)rsay(`${mate()}也來牧場了！`);beat();snd('call');rbtn()}else if(performance.now()-hiT>6e5&&!RD&&!(B&&!B.done)){hiT=performance.now();toast(`${mate()}在牧場，去找牠玩吧`)}}}
  if(nw('up')||nw('on'))upT=performance.now();if(nw('dn')&&!nw('up'))upT=-9e9;if(nw('bye')&&!nw('on'))seenq=-9e9,rbtn();
- if(nw('inv')&&/^(ball|race)$/.test(g.inv.k)){const i=g.inv;if(GMq?.ph=='wait'&&GMq.k==i.k){if(i.id<GMq.id){GMq.id=i.id;GMq.host=0;join(i)}}else if(GMq&&GMq.ph!='end'||B&&!B.done){}else{if(GMq)gEnd();INV={...i,n:s(i.n)};snd('call');clearTimeout(INV.t);const me0=INV;setTimeout(()=>{if(INV==me0){INV=null;if(v0()=='ranch')rline()}},15000);if(v0()=='ranch')rline();else toast(`${mate()}找你${PLY[i.k][0]}，快到牧場！`)}}
+ if(nw('inv')&&/^(ball|race)$/.test(g.inv.k)){const i=g.inv;if(GMq?.ph=='wait'&&GMq.k==i.k){if(i.id<GMq.id){GMq.id=i.id;GMq.host=0;join(i)}}else if(GMq&&GMq.ph!='end'||RD||B&&!B.done){}else{if(GMq)gEnd();INV={...i,n:s(i.n)};snd('call');clearTimeout(INV.t);const me0=INV;setTimeout(()=>{if(INV==me0){INV=null;if(v0()=='ranch')rline()}},15000);if(v0()=='ranch')rline();else toast(`${mate()}找你${PLY[i.k][0]}，快到牧場！`)}}
  if(nw('ok')&&GMq?.ph=='wait'&&g.ok.id==GMq.id){opp(g.ok);cd()}
  if(nw('no')&&GMq?.ph=='wait'&&g.no==GMq.id){const k=GMq.k;gEnd();rsay(`${mate()}現在沒空，先跟牠的寵物玩`);setTimeout(()=>{if(!GMq&&v0()=='ranch')gNew(k,0)},1500)}
  if(!GMq?.real)return;if(nw('quit')&&g.quit==GMq.id&&GMq.ph!='end')return gDone(null,`${mate()}先離開了`);
@@ -1728,18 +1731,181 @@ const MBH=80,PHS=['drift','swap','two','lag','rush','hide','fog','jaw','roll','s
 // 12/17 才開張：開張前那幾天，兩個人都當作有記，第一個月才公平
 const OPEN='2026-12-17';
 function mbOf(){const t=today(),dd=+t.slice(8),lm=shiftM(t.slice(0,7),-1),has=[...logged()],n=m=>has.filter(d=>d.startsWith(m)).length,w={...(PT?.mb||{}),...(cfg().mb||{})};let m=t.slice(0,7),open=0;
- if(dd<=3&&!w[lm]&&n(lm)){m=lm;open=1}const[y,q]=m.split('-').map(Number),z=new Date(y,q,0).getDate();if(m==t.slice(0,7))open=dd>=z-2;const hits=n(m),pd=PL&&PT?PT.days?.[m]||{}:{},both=has.filter(d=>d.startsWith(m)&&pd['d'+d.slice(8)]).length,h2=Object.keys(pd).length,mx=PL&&PT?MBH+60:MBH,pre=m==OPEN.slice(0,7)?+OPEN.slice(8)-1:0,old=m==OPEN.slice(0,7)?has.filter(d=>d.startsWith(m)&&d<OPEN).length:0,old2=pre?Object.keys(pd).filter(d=>+d.slice(1)<=pre).length:0,gift=pre?(pre-old)+(mx>MBH?pre-old2:0):0;return{pre,m,q,z,open,hits,both,h2,mx,hp:Math.max(0,mx-(hits+h2+gift)*2),won:w[m],mo:MB[q],left:z-2-dd}}
-function fightMB(){hy=0;const x=mbOf(),p=petState();B={e:{t:'mb',a:0},mb:x,m:'m_mb'+x.q,lv:2,mo:x.mo,g:x.mo[3],ar:x.mo[3]=='armor'?1:0,n2:0,st:0,ow:0,cb:0,fade:0,done:0,t0:performance.now(),s:p.a,egg:p.tp,sp:64*(p.tp=='star'&&p.s?.85:1),max:x.mx,hp:Math.max(12,x.hp-mbl*4),hv:5,ph:0};B.h0=B.hp;{const o=PHS.filter(g=>g!=B.g),i=x.q*5%o.length;B.gs=[B.g,o[i],o[(i+4)%o.length]]}snd('see2',1);aim();document.body.dataset.v='adv';render();scrollTo(0,0);drawAdv();play()}
+ if(dd<=3&&!w[lm]&&n(lm)){m=lm;open=1}const[y,q]=m.split('-').map(Number),z=new Date(y,q,0).getDate();if(m==t.slice(0,7))open=dd>=z-2;const hits=n(m),pd=PL&&PT?PT.days?.[m]||{}:{},both=has.filter(d=>d.startsWith(m)&&pd['d'+d.slice(8)]).length,h2=Object.keys(pd).length,mx=PL&&PT?MBH+60:MBH,pre=m==OPEN.slice(0,7)?+OPEN.slice(8)-1:0,old=m==OPEN.slice(0,7)?has.filter(d=>d.startsWith(m)&&d<OPEN).length:0,old2=pre?Object.keys(pd).filter(d=>+d.slice(1)<=pre).length:0,gift=pre?(pre-old)+(mx>MBH?pre-old2:0):0;return{pre,m,q,z,open,hits,both,h2,mx,hp:Math.max(1,Math.round(mx-(hits+h2+gift)*2-rdHurt(m))),won:w[m],mo:MB[q],left:z-2-dd}}
 function drawMB(){const L=L6,x=mbOf(),p=petState(),k=lookS(p),t=still?0:performance.now()/1000,fr=still?0:T%2,m='m_mb'+x.q,tt=performance.now()-mT.t,ph=mT.k=='pet'&&tt<HOP,bh=mT.k=='boss'&&tt<HOP,wb=bh&&!still?[0,-2,0,1][(tt/70|0)%4]:bh?-2:0;L.clear();scene(L,x.mo[2],t);
  L.sp(k,1,41-SP[k].length-(ph?hopY(tt):p.s?fr:0),{mask:1});if(ph)L.sp('heart',3+(wd(k)>>1)-2,Math.max(10,34-SP[k].length-(tt/400|0)-hopY(tt)),{mask:1});
  if(x.won){L.sp('cup',38,32-(bh?hopY(tt):fr),{mask:1});for(const[a,b]of[[32,20],[52,18],[43,24]]){const z=fr?1:2;L.line(a-z,b,a+z,b);L.line(a,b-z,a,b+z)}}else{L.sp(m,57-wd(m)+wb,41-SP[m].length-(bh?still?2:Math.abs(Math.round(Math.sin(tt/HOP*Math.PI*2)*2)):fr?1:0),{mask:1});if(bh)for(const[a,b]of[[0,14],[-3,20],[0,26]]){const u=57-wd(m)-3-(still?0:(tt/160|0)%3);L.line(u,b,u-5+a,b+(b-20)/3|0)}}
  L.box(0,0,57,9,0);L.line(0,9,56,9);L.line(3,2,53,2);L.line(3,6,53,6);L.line(2,3,2,5);L.line(54,3,54,5);const n=x.won?0:Math.ceil(51*x.hp/x.mx);if(n)L.box(3,3,n,3,1);L.line(0,41,56,41);L.show()}
+/* ---------- 月底大魔王：兩個人同時打，跑、跳、蹲、打、集氣、救人 ----------
+   出招表用同一個種子算，兩支手機會同時看到同一招；有沒有被打到，各自的手機自己判斷，網路慢也公平 */
+const RW=100,RH=88,RG=75,RDK=18,RTRY=3,RHP=5,REN=6,L9=LCD($('#l9'),RW,RH,8);
+// 每個月三招（第一招是牠的絕招）、怕哪兩種武器
+const RMV={1:['ball','drop','shot'],2:['quake','dash','wave'],3:['wind','drop','rain'],4:['ball','beam','shot'],5:['drop','dash','rain'],6:['beam','wave','ball'],7:['dash','ball','quake'],8:['suck','wind','beam'],9:['rain','wave','drop'],10:['dark','shot','beam'],11:['suck','dash','drop'],12:['shot','drop','quake']};
+const RWK={1:['sweep','stab'],2:['sing','fire'],3:['sweep','fire'],4:['bonk','slash'],5:['stab','sing'],6:['slash','bonk'],7:['bonk','slash'],8:['cast','sing'],9:['slash','stab'],10:['cast','fire'],11:['stab','sweep'],12:['fire','bonk']};
+// 招式：名字、提示、預告幾秒、打多久
+const RAT={drop:['掉東西','上面會掉東西，躲開閃的地方',1.15,1.15],rain:['滿天掉','只有框框裡安全，快跑進去',1.7,.9],quake:['震地板','地板要震了，準備跳！',1.15,.3],wave:['地波','地波來了，跳過去',.9,2.5],beam:['橫掃','上面要橫掃，按 ▼ 蹲下',1.2,.75],shot:['丟東西','低的跳過去，高的蹲下',.9,3],dash:['衝過來','牠要衝過來，跑到最左邊',1.5,1.1],ball:['彈彈球','球彈過來了，看準再跳或鑽過去',.9,3.2],suck:['吸過去','牠在吸你，往左跑！',.8,1.9],wind:['颳大風','風在吹，站穩躲掉下來的東西',.9,2.6],dark:['關燈','燈暗了，注意飛過來的東西',.9,3.1]};
+// 武器：名字、打多遠、傷害、隔多久能再打、特色
+const RWP={slash:['刀劍','很平均',14,2,.4],bonk:['敲打','慢，但最痛',12,3.3,.68],stab:['長槍','刺得比較遠',22,2,.46],sweep:['掃把','能掃掉飛過來的東西',16,1.7,.4],cast:['魔法','離很遠也打得到',48,1.35,.56],fire:['噴火','中距離，燒得痛',28,1.9,.54],sing:['唱歌','中距離，兩個人集氣都變快',34,1.25,.5]};
+let RD=null,RI=null,rdT=0,rdF=0,rdC={l:0,r:0,d:0,f:0},rdS={t:0,k:''};
+const rdRng=s=>{let a=0;for(const c of String(s))a=Math.imul(a^c.charCodeAt(0),2654435761)>>>0;return()=>{a=a+0x6D2B79F5>>>0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+// 整場的出招表和掉愛心的時間
+function rdPlan(id,q,bx){const r=rdRng(id),M=RMV[q],A=[],H=[];let t=2.2,last='';for(let i=0;i<150;i++){let k=i%4==0?M[0]:M[1+(r()*2|0)];if(k==last)k=M[(M.indexOf(k)+1)%3];last=k;const[,,tel,dur]=RAT[k],u=Math.max(.72,1-i*.013);
+  const a={i,k,t0:t,tel:tel*(k=='dash'||k=='suck'?1:u),dur,n:i>9?3:2,x:[],s:8+r()*(bx-34)|0,v:r()<.5?-1:1,hi:[r()<.4,r()<.4,r()<.5]};
+  {let g=5+r()*10;while(g<bx-5){a.x.push(g|0);g+=(k=='wind'?21:15)+r()*7}for(let z=a.x.length;z>1;){const j=r()*z--|0;[a.x[z],a.x[j]]=[a.x[j],a.x[z]]}a.x.length=Math.min(a.x.length,i>7?4:3)}
+  A.push(a);t+=a.tel+dur+Math.max(.45,1.5-i*.035)}
+ for(let i=0,z=13+r()*5;i<40;i++,z+=15+r()*7)H.push({i,t:z,x:8+r()*(bx-22)|0});return{A,H}}
+const rdKind=w=>w?WKD[w]||'bonk':'slash';
+function rdPet(o){return{k:SP[o.k]?o.k:'q',n:String(o.n||'').slice(0,8),w:o.w&&SP['l_'+o.w]?o.w:'',ty:rdKind(o.w&&SP['l_'+o.w]?o.w:''),g:Math.max(0,Math.min(4,+o.g||0)),a:Math.max(0,Math.min(2,+o.a||0)),x:16,v:0,f:1,j:-9,dk:0,hp:RHP,en:0,d:0,at:-9,nv:-9,dn:0,su:-9,res:0,cut:{},nj:0,na:0,nc:0,nr:0,nh:{},nz:0}}
+const rdMine=()=>{const p=petState();return{k:lookS(p),n:cfg().name,w:wear('w')||'',g:p.s,a:p.a}};
+const rdMate=()=>{const q=PT?.pet;return q&&{k:lookS2(q),n:q.name||mate(),w:q.w||'',g:q.s||0,a:(q.s||0)<1?0:q.s<3?1:2}};
+// 今天還能開幾場；打輸留下來的傷（兩個人的紀錄合起來，同一場只算一次）
+const rdLog=(m,o=cfg().mba)=>Object.entries(o?.[m]||{}).filter(([,v])=>v&&v.h!=null);
+const rdLeft=m=>Math.max(0,RTRY-rdLog(m).filter(([,v])=>v.s&&v.d==today()).length);
+const rdHurt=m=>{const o={};for(const[k,v]of[...rdLog(m,PT?.mba),...rdLog(m)])o[k]=Math.max(o[k]||0,Math.min(60,+v.h||0));return Object.values(o).reduce((s,x)=>s+x,0)};
+const rdOpp=()=>RD?.ma&&!RD.ma.dn;
+function rdNew(pr,id){const x=mbOf(),m='m_mb'+x.q;B=null;clearInterval(rdT);const ma=rdMate();RD={id:id||Date.now().toString(36)+Math.random().toString(36).slice(2,5),host:!id,pr:pr?1:0,real:0,ph:'wait',x,m,bw:wd(m),bh:SP[m].length,bx:RW-wd(m)-1,me:rdPet(rdMine()),ma:ma&&Object.assign(rdPet(ma),{bot:1,x:8}),t:0,msg:'',fx:[],bs:[],near:0,hb:-9};RD.me.x=24;Object.assign(rdC,{l:0,r:0,d:0,f:0});RD.p0=performance.now();document.body.dataset.v='adv';render();scrollTo(0,0);$('#adv').classList.add('raid')}
+// 找對方一起打，等不到就讓他的寵物幫忙
+function raid(pr){const x=mbOf();if(x.won&&!pr)return;if(!pr&&!x.open)return;if(!pr&&!rdLeft(x.m))return toast(`今天的 ${RTRY} 場打完了，明天再來`);if(RI)return rdYes();
+ rdNew(pr);if(PL&&live&&mateUp()){gs({ri:{id:RD.id,pr:RD.pr,...rdMine()}});RD.real=1;const g=RD;setTimeout(()=>{if(RD==g&&g.ph=='wait'){rdBot(`${mate()}沒有回應，他的寵物來幫忙`)}},20000);RD.msg=`等${mate()}按「一起打」…`;rdGo0();raidSay()}else rdStart()}
+function rdBot(t){if(!RD)return;if(RD.real)gs({rq:RD.id});RD.real=0;if(t)toast(t);if(RD.ph=='wait')rdStart();else if(RD.ma)RD.ma.bot=1}
+const rdHp=x=>Math.max(6,x.hp);
+function rdStart(h0){const g=RD,p=rdPlan(g.id,g.x.q,g.bx);g.A=p.A;g.H=p.H;g.gx=g.pr?24:rdHp(g.x);g.h0=g.hp=Math.round(h0||g.gx*RDK);g.ph='cd';g.t=-3;g.lt=performance.now();g.ls=performance.now();g.msg=`怕${RWK[g.x.q].map(k=>RWP[k][0]).join('、')}！`;snd('see2',1);rdGo0();raidSay()}
+function rdGo0(){clearInterval(rdT);cancelAnimationFrame(rdF);let z=0;const g=RD,go=()=>{if(RD!=g){return false}const n=performance.now();if(n-z<28)return true;z=n;rdTick(n);return true};rdT=setInterval(()=>{if(!go())clearInterval(rdT)},40);const f=()=>{if(go())rdF=requestAnimationFrame(f)};rdF=requestAnimationFrame(f)}
+function rdTick(n){const g=RD;if(g.ph=='cd'||g.ph=='go'){let dt=Math.min(.5,(n-g.lt)/1000);g.lt=n;while(dt>0&&RD==g&&(g.ph=='cd'||g.ph=='go')){const s=Math.min(.033,dt);dt-=s;rdStep(s)}if(RD!=g)return;if(g.real){rdSend();if(n-g.ls>7000&&g.ma){rdBot(`${mate()}斷線了，他的寵物來幫忙`)}}}if(RD==g){const k=g.msg+g.ph+(g.me.en|0)+(rdSav()?1:0)+(rdOpp()?1:0);if(k!=g.sk){g.sk=k;raidSay()}drawRaid()}}
+/* 這一刻哪些地方會受傷：一個一個方框 [左,右,上,下,編號]，高度從地板往上算 */
+function rdHaz(a,u,bx){const o=[],q=u-a.tel;if(q<0||q>a.dur)return o;const k=a.k;
+ if(k=='drop'||k=='wind'){a.x.forEach((x,i)=>{const z=q-i*(k=='wind'?.55:.2);if(z>0&&z<.62){const y=46*(1-(z/.55)**1.6);o.push([x-3,x+3,Math.max(0,y),y+6,i])}})}
+ else if(k=='rain'){if(q<.75){const y=44*(1-(q/.6)**1.5);if(y>-6){o.push([0,a.s-1,Math.max(0,y),y+6,0]);o.push([a.s+21,bx,Math.max(0,y),y+6,1])}}}
+ else if(k=='quake'){if(q<.2)o.push([0,bx+4,0,2,0])}
+ else if(k=='wave'){for(let i=0;i<a.n-1;i++){const x=bx-(q-i*.95)*52;if(x<bx&&x>-4)o.push([x-2,x+2,0,5,i])}}
+ else if(k=='beam'){o.push([0,bx,10,26,0])}
+ else if(k=='shot'||k=='dark'){for(let i=0;i<a.n;i++){const x=bx-(q-i*.8)*58;if(x<bx&&x>-4)o.push([x-2,x+2,a.hi[i]?11:1,a.hi[i]?15:5,i])}}
+ else if(k=='dash'){const x=rdDash(q,bx);if(q<.55)o.push([x,x+30,0,28,0])}
+ else if(k=='ball'){for(let i=0;i<a.n-1;i++){const z=q-i*1.1,x=bx-z*40;if(z>0&&x>-4){const y=Math.abs(Math.sin(z*3.3+i))*21;o.push([x-3,x+3,y,y+6,i])}}}
+ else if(k=='suck'){if(q>1.5)o.push([bx-20,bx,0,26,0])}
+ return o}
+const rdDash=(q,bx)=>q<0?bx:q<.3?bx-(bx-15)*(q/.3):q<.6?15:q<1.1?15+(bx-15)*((q-.6)/.5):bx;
+const rdCur=(g,t)=>{let c=g.ci||0;while(c<g.A.length-1&&t>=g.A[c+1].t0)c++;return g.A[g.ci=c]};
+const rdY=(p,t)=>{const u=(t-p.j)/.66;return u>=0&&u<1?Math.sin(u*Math.PI)*17:0};
+// 牠現在站在哪（衝過來的時候會跑到左邊）
+const rdBX=(g,t)=>{const a=rdCur(g,t),u=t-a.t0-a.tel;return a.k=='dash'&&u>0&&u<a.dur?rdDash(u,g.bx):g.bx};
+function rdJump(p,t){if(p.dn||p.dk||t<p.j+.68)return false;p.j=t;p.nj++;return true}
+const rdReach=(p,g,t)=>rdBX(g,t)-(p.x+5)<=RWP[p.ty][2];
+function rdHit(p,t,g){const w=RWP[p.ty];if(p.dn||t<p.at+w[4]||t<p.su+.6)return false;p.at=t;p.na++;if(!rdReach(p,g,t)){p.ms=1;return'far'}p.ms=0;const z=w[3]*(1+p.a*.12)*(RWK[g.x.q].includes(p.ty)?1.35:1)*(p.bot?.55:1);p.d+=z;p.en=Math.min(REN,p.en+(p.bot?.6:1)+(p.ty=='sing'||g.real&&(p==g.me?g.ma:g.me)?.ty=='sing'?.35:0));g.hb=t;
+ // 掃把順便掃掉旁邊飛來的東西
+ if(p.ty=='sweep'){const a=rdCur(g,t);for(const[x0,x1,,,i]of rdHaz(a,t-a.t0,g.bx))if(/shot|dark|ball|wave|drop|wind/.test(a.k)&&x0<p.x+16&&x1>p.x-6)p.cut[a.i+'-'+i]=1}
+ return'hit'}
+function rdOuch(p,t,g,why){if(p.dn||t<p.nv)return;p.hp--;p.nv=t+1.35;p.res=0;p.x=Math.max(5,p.x-5);if(p==g.me){snd('miss');g.msg=why}if(p.hp<=0){p.hp=0;p.dn=1;p.dt=t;p.en=0;if(p==g.me){snd('lose');g.msg=rdOpp()?`你倒下了！等${g.ma.n}來救你`:'你倒下了'}else{snd('lose');g.msg=`${p.n}倒下了！去旁邊按住救他`}}}
+// 電腦幫忙的寵物：看到預告會躲，偶爾會躲不掉
+function rdAI(p,t,g,o,dt,miss=.2){const a=rdCur(g,t),u=t-a.t0,q=u-a.tel,bx=g.bx,k=a.k,w=RWP[p.ty];if(p.dn)return;if(p.ai!=a.i){p.ai=a.i;p.bad=Math.random()<miss;p.off=Math.random()*5}
+ const rs=o&&o.dn&&!p.bad;let tx=rs?o.x:Math.max(8,bx-w[2]-3+p.off*(p.bot?.2:.9)),jump=0,duck=0;
+ if(q<a.dur&&u>.35&&!p.bad){const H=rdHaz(a,u,bx),soon=(f,z=.3)=>rdHaz(a,u+z,bx).some(f);
+  if(k=='drop'||k=='wind'){let b=99,c=tx;for(let x=6;x<bx-5;x+=3){const m=Math.min(...a.x.map(v=>Math.abs(v-x))),s=Math.abs(x-p.x)+Math.abs(x-tx)*.4+(m<9?200:0);if(s<b+(b==99?999:0)){b=s;c=x}}tx=c}
+  else if(k=='rain')tx=a.s+10;else if(k=='quake'){if(q>-.3&&q<.05)jump=1}
+  else if(k=='beam'){if(q>-.25)duck=1}
+  else if(k=='dash'){if(q<.6)tx=6}
+  else if(k=='suck')tx=6;
+  else{const at=(y,l)=>{if(y>7)duck=1;else if(l)jump=1};for(const z of[0,.1,.2])for(const[x0,x1,y0]of z?rdHaz(a,u+z,bx):H)if(x0<p.x+5&&x1>p.x-5)at(y0,z);if(duck&&jump)jump=H.some(h=>h[2]<=7&&h[0]<p.x+14)?1:0}}
+ p.dk=duck&&rdY(p,t)<=0?1:0;if(jump)rdJump(p,t);const d=tx-p.x;p.v=p.dk||Math.abs(d)<1.5?0:Math.sign(d);
+ if(rs&&Math.abs(o.x-p.x)<10){p.v=0;p.hold=1}else{p.hold=0;if(rdReach(p,g,t)&&!p.dk&&t>p.at+w[4]*1.5)rdHit(p,t,g)}}
+function rdStep(dt){const g=RD,t=g.t+=dt,p=g.me,o=g.ma;if(g.ph=='cd'){const c=Math.ceil(-t);if(c!=g.c){g.c=c;if(c>0)snd('poke')}if(t<0)return;g.ph='go';g.msg='開打！';snd('see2',1);raidSay()}
+ const a=rdCur(g,t),u=t-a.t0,q=u-a.tel;if(g.li!=a.i&&u>=0){g.li=a.i;g.msg=RAT[a.k][1];snd('ask');raidSay()}
+ if(g.lq!=a.i&&q>=0){g.lq=a.i;if(a.k=='quake'||a.k=='dash')snd('roar');else if(a.k!='rain')snd('jump')}
+ // 自己
+ if(g.auto)rdAI(p,t,g,o,dt,g.auto-1);else if(!p.dn){p.dk=rdC.d&&rdY(p,t)<=0?1:0;p.v=p.dk?0:rdC.r-rdC.l;p.hold=rdC.f}
+ if(o?.bot)rdAI(o,t,g,p,dt);
+ for(const z of[p,o])if(z&&(z==p||z.bot)&&!z.dn){const pull=a.k=='suck'&&q>0&&q<1.5?17:a.k=='wind'&&q>0&&q<2.4?a.v*11:0;if(z.v)z.f=z.v;z.x=Math.max(5,Math.min(g.bx-3,z.x+(z.v*40+pull)*dt));
+  const y=rdY(z,t),h=z.dk?8:z.g<3?11:14;for(const[x0,x1,y0,y1,i]of rdHaz(a,u,g.bx))if(!z.cut[a.i+'-'+i]&&x1>z.x-3.5&&x0<z.x+3.5&&y1>y+1&&y0<y+h){rdOuch(z,t,g,'被打到了！');break}
+  // 站太近會被揮開
+  if(z==p){g.near=z.x>g.bx-9&&a.k!='dash'?g.near+dt:Math.max(0,g.near-dt*2);if(g.near>1.5&&!g.sw){g.sw=t+.5;g.msg='站太近了，牠要揮手！';snd('ask');raidSay()}if(g.sw&&t>g.sw){if(z.x>g.bx-11&&y<9)rdOuch(z,t,g,'站太近，被揮開了！');g.sw=0;g.near=0}}
+  for(const b of g.H)if(b.t<t&&t<b.t+6.5&&!z.nh[b.i]&&!b.got&&t>b.t+.8&&Math.abs(b.x-z.x)<7&&z.hp<RHP){z.nh[b.i]=1;b.got=1;z.hp++;if(z==p){snd('loot');g.msg='撿到愛心，補一顆！'}}}
+ if(!o?.bot&&o){const s=o.tx-o.x;o.x+=Math.sign(s)*Math.min(Math.abs(s),(Math.abs(s)>14?120:44)*dt)}
+ // 救人：站在旁邊按住
+ const save=(z,w)=>{if(z&&w&&w.dn&&!z.dn&&z.hold&&Math.abs(z.x-w.x)<11){z.res+=dt;if(z.res>=1.4){z.res=0;z.nr++;if(w==p||w.bot)rdUp(w,t,g);g.msg=`救起${w==p?'你':w.n}了！`;snd('full')}}else if(z)z.res=0};save(p,o);if(o?.bot)save(o,p);
+ if(!p.dn&&p.hold&&!(o&&o.dn&&Math.abs(p.x-o.x)<11)&&!g.auto)rdAtk(t);
+ // 電腦幫忙的也會放大招
+ if(o?.bot&&o.en>=REN&&!o.dn&&(p.en>=REN-.5||p.cq||t>(o.sq||0)+14)){if(p.cq&&t-p.cq<2.6){rdBoth(t)}else if(p.en<REN-.5){o.en=0;o.sq=t;o.d+=7;o.su=t;snd('super')}}
+ if(g.auto&&p.en>=REN&&!p.cq)rdSup();
+ if(p.cq&&t-p.cq>2.9){p.cq=0;p.en=0;p.d+=9*(1+p.a*.12);p.su=t;snd('super');g.msg='大招！';g.hb=t}
+ g.hp=Math.max(0,g.h0-p.d-(o?.d||0));
+ if(g.hp<=0)return rdWin();if(p.dn&&(!o||o.dn))return rdLose()}
+function rdAtk(t=RD.t){const g=RD,r=rdHit(g.me,t,g);if(r=='hit')snd('h_'+g.me.ty);else if(r=='far'&&!g.fr){g.fr=1;g.msg='太遠了，靠近一點才打得到'}if(r=='hit'&&g.me.en>=REN&&!g.fl){g.fl=1;snd('full',1)}if(r)raidSay()}
+function rdUp(w,t,g){w.dn=0;w.hp=2;w.nv=t+2;w.en=0}
+function rdBoth(t){const g=RD;for(const z of[g.me,g.ma]){z.cq=0;z.en=0;z.su=t;if(z==g.me||z.bot)z.d+=(z.bot?14:18)*(1+z.a*.12)}g.me.en=0;g.fl=0;g.bo=t;g.hb=t;g.msg='合體大招！！';snd('super');snd('crit',1);raidSay()}
+function rdSup(){const g=RD,p=g?.me;if(!g||g.ph!='go'||p.dn)return;if(p.en<REN){g.msg=`再打中 ${Math.ceil(REN-p.en)} 下就集滿了`;snd('no');return raidSay()}if(p.cq)return;g.fl=0;p.nc++;if(g.ma&&!g.ma.bot&&g.ma.cr&&g.t-g.ma.cr<2.6){g.ma.cr=0;rdBoth(g.t);return rdSend(1)}
+ if(g.ma&&!g.ma.dn){p.cq=g.t;g.msg=g.ma.bot?'集氣中…':`集滿了！等${mate()}一起按`;snd('grow')}else{p.cq=g.t-3}raidSay();rdSend(1)}
+/* 傳給對方：位置和次數，一秒最多七次 */
+function rdSend(f){const g=RD;if(!g?.real)return;const p=g.me,n=performance.now(),s={id:g.id,x:Math.round(p.x),v:p.v,h:p.hp,e:Math.round(p.en*10)/10,d:Math.round(p.d*10),j:p.nj,a:p.na,c:p.nc,r:p.nr,k:p.dk,z:p.nz},k=JSON.stringify(s);if(!f&&(n-rdS.t<140||k==rdS.k&&n-rdS.t<2000))return;rdS={t:n,k};gs({rs:{...s,t:Date.now()}})}
+function rdOn(g,nw){const s=RD;if(nw('ri')||nw('ro')||nw('rs'))upT=performance.now();
+ if(nw('ri')){const i=g.ri;if(s?.ph=='wait'&&s.real&&!!s.pr==!!i.pr&&s.host){if(i.id<s.id)rdJoin(i)}else if(s?.ph=='cd'&&!s.real&&!!s.pr==!!i.pr)rdJoin(i);else if(s&&!/win|lose/.test(s.ph)||B&&!B.done)gs({rx:i.id});else{RI={...i,at:performance.now()};snd('call');const r=RI,t=`${mate()}找你一起${i.pr?'練習打':'打'}大魔王！`;setTimeout(()=>{if(RI==r){RI=null;$('#rdd').open&&$('#rdd').close();render()}},20000);if($('dialog[open]'))toast(t+'到打怪的大魔王那頁按一起打');else{$('#rdn').textContent=t;$('#rdd').showModal()}render()}}
+ if(nw('rx')&&s?.ph=='wait'&&g.rx==s.id)rdBot(`${mate()}現在沒空，他的寵物來幫忙`);
+ if(nw('ro')&&s?.ph=='wait'&&s.host&&g.ro.id==s.id){s.real=1;s.ma=Object.assign(rdPet(g.ro),{x:8,tx:8});const h=Math.round(Math.min(s.pr?24:rdHp(s.x),s.pr?24:+g.ro.hp||999)*RDK*1.25);gs({rg:{id:s.id,h0:h}});setTimeout(()=>{if(RD==s&&s.ph=='wait')rdStart(h)},110)}
+ if(nw('rg')&&s?.ph=='wait'&&!s.host&&g.rg.id==s.id)rdStart(+g.rg.h0||0);
+ if(nw('rq')){if(RI?.id==g.rq){RI=null;$('#rdd').open&&$('#rdd').close();render()}if(s?.real&&g.rq==s.id&&/cd|go|wait/.test(s.ph)){s.real=0;if(s.ph=='wait')return rdStart();if(s.ma){s.ma.bot=1;toast(`${mate()}先離開了，他的寵物繼續幫忙`)}}}
+ if(nw('rs')&&s?.real&&s.ma&&g.rs.id==s.id){const m=g.rs,o=s.ma,n=k=>+m[k]||0,t=s.t;s.ls=performance.now();o.tx=Math.max(5,Math.min(s.bx,n('x')));o.v=n('v');if(o.v)o.f=o.v;o.dk=n('k');if(n('j')>o.nj){o.nj=n('j');o.j=t}if(n('a')>o.na){o.na=n('a');o.at=t}
+  const d=n('d')/10;if(d>o.d){o.d=d;s.hb=t}o.en=n('e');if(n('c')>o.nc){o.nc=n('c');if(s.me.cq&&t-s.me.cq<2.95)rdBoth(t);else{o.cr=t;if(s.me.en>=REN){s.msg=`${mate()}集滿了！快按合體！`;snd('full');raidSay()}}}
+  const h=n('h');if(!o.dn&&h<=0){o.dn=1;o.dt=t;snd('lose');s.msg=`${o.n}倒下了！去旁邊按住救他`;raidSay()}else if(o.dn&&h>0)o.dn=0;if(h<o.hp)o.nv=t+1.3;o.hp=h;if(n('r')>o.nr){o.nr=n('r');if(s.me.dn){rdUp(s.me,t,s);s.msg=`${o.n}救了你！`;snd('full');raidSay()}}if(n('z')&&s.ph=='go')rdWin()}}
+function rdJoin(i){RI=null;$('#rdd').open&&$('#rdd').close();rdNew(i.pr,i.id);RD.real=1;RD.host=0;RD.ma=Object.assign(rdPet(i),{x:8,tx:8});RD.msg='連線中…';gs({ro:{id:i.id,hp:rdHp(RD.x),...rdMine()}});const g=RD;setTimeout(()=>{if(RD==g&&g.ph=='wait'){raidEnd();toast('沒連上，再試一次')}},7000);rdGo0();raidSay()}
+function rdYes(){const i=RI;if(!i)return;RI=null;if($('#rdd').open)$('#rdd').close();rdJoin(i)}
+// 這場打掉的血，留一半到下一場；自己開的場才算次數
+function rdSave(){const g=RD;if(g.pr||g.sv||!g.h0||g.t<4)return 0;g.sv=1;const h=Math.round((1-g.hp/g.h0)*g.gx/2*10)/10;putCfg({mba:{[g.x.m]:{[g.id]:{d:today(),h,s:g.host?1:0}}}});return h}
+function rdWin(){const g=RD;if(!/cd|go/.test(g.ph))return;g.hp=0;g.me.nz=1;rdSend(1);g.ph='win';if(g.pr){snd('win');g.msg='練習打贏了！';return raidSay()}
+ const x=g.x;rdSave();clearInterval(rdT);RD=null;$('#adv').classList.remove('raid');if(!(cfg().mb||{})[x.m])putCfg({mb:{[x.m]:{d:today()}}});const p=petState();B={e:{t:'mb',a:0},mb:x,m:g.m,lv:2,mo:x.mo,g:'',ar:0,n2:0,st:0,ow:0,cb:0,fade:4,done:1,t0:performance.now()-9e3,s:p.a,egg:p.tp,sp:64,max:x.mx,hp:0,h0:1,ph:2,k0:performance.now()};koLoop(koLen()+1100);drop();render();say();snd('win',1)}
+function rdLose(){const g=RD;g.me.nz=0;g.ph='lose';const h=rdSave();if(g.real)rdSend(1);snd('lose');g.msg=g.pr?'練習輸了，再來一次！':`打掉 ${Math.round((1-g.hp/g.h0)*g.gx)} 格血${h?`，牠留著 ${h} 格的傷`:''}`;raidSay()}
+function raidEnd(to='mb'){const g=RD;if(!g)return;if(/cd|go/.test(g.ph))rdSave();if(g.real&&!/win|lose/.test(g.ph))gs({rq:g.id});RD=null;clearInterval(rdT);Object.assign(rdC,{l:0,r:0,d:0,f:0});$('#adv').classList.remove('raid');if(to&&v0()=='adv')tab(to)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&RD){if(RD.real&&/cd|go|wait/.test(RD.ph)){gs({rq:RD.id});RD.real=0;if(RD.ma)RD.ma.bot=1}}else if(RD)RD.lt=performance.now()});
+// 按鈕和文字
+const rdSav=()=>RD?.ph=='go'&&RD.ma?.dn&&!RD.me.dn;
+function raidSay(){const g=RD;if(!g)return;const f=g.ph=='go'||g.ph=='cd',e=/win|lose/.test(g.ph),p=g.me;$('#msg').textContent=g.msg;$('#bA').textContent=g.ph=='wait'?g.host?'先開打':'等等':e?'再一次':rdSav()?'救他':'攻擊';const a=$('#kA'),b=$('.ab.g');a.classList.toggle('x2',$('#bA').textContent.length<3);a.classList.remove('go');const full=p.en>=REN;$('#bG').innerHTML=e?'回去':!f?'回去':full?rdOpp()?'合體':'大招':`集氣<br>${Math.floor(p.en)}/${REN}`;b.classList.toggle('lo',f&&!full);b.classList.toggle('go',f&&full&&!calm&&!still);$('#kB').hidden=!f;$('#bB').textContent='撤退';$('#nof').hidden=true;$('#pu').textContent='▲';$('#pd').textContent='▼';$('#padl').textContent='▲ 跳　▼ 蹲';$('#amb').style.visibility='hidden';$('#adv').classList.remove('qt');
+ $('#aw').textContent=f?`${RWP[p.ty][0]}：${RWP[p.ty][1]}`:'';$('#ae').textContent=f?RWK[g.x.q].includes(p.ty)?'牠怕這把！':g.pr?'練習':'' :''}
+function drawRaid(){const g=RD,L=L9,t=g.t,n=performance.now()/1000,bl=(n*8|0)%2;L.clear();const sh=(dx,dy)=>({dot:(x,y,v)=>{y=(y|0)+dy;if(y>14)L.dot((x|0)+dx,y,v)},line:(a,b,c,d,v)=>{const m=Math.max(Math.abs(c-a),Math.abs(d-b));for(let i=0;i<=m;i++){const y=Math.round(b+(d-b)*i/(m||1))+dy;if(y>14)L.dot(Math.round(a+(c-a)*i/(m||1))+dx,y,v)}},box:(x,y,w,h,v)=>{for(let j=0;j<h;j++)if(y+j+dy>14)L.box(x+dx,y+j+dy,w,1,v)},sp:(k,x,y,o)=>L.sp(k,x+dx,y+dy,o)});
+ const sc=sh(0,RG-41);scene(sc,g.x.mo[2],n*.6,.22);scene(sh(50,RG-41),g.x.mo[2],n*.6+3,.22);L.box(0,15,RW,0,0);
+ const run=g.ph=='go'||g.ph=='cd',a=g.A?rdCur(g,Math.max(0,t)):null,u=a&&t>0?t-a.t0:-9,q=a?u-a.tel:-9,tel=u>=0&&q<0,act=a&&q>=0&&q<a.dur,bx=g.A&&t>0?rdBX(g,t):g.bx;
+ // 大魔王
+ {let[mx,my]=still?[0,0]:moMove(g.x.mo[1],n,1);if(tel){mx=bl?1:-1;my=a.k=='quake'?-7*Math.min(1,u/a.tel*1.3):a.k=='dash'?0:-2*bl;if(a.k=='dash')mx=1+u/a.tel*3}if(act&&a.k=='quake')my=0;if(act&&a.k=='suck')mx=-3+bl;const hurt=t-g.hb<.14;L.sp(g.m,Math.round(bx+mx+(hurt?2:0)),Math.round(RG-g.bh+Math.min(0,my)),{v:hurt&&bl?.5:1,mask:1});if(tel)for(const dx of[0,3]){L.box(bx+4+dx*2,RG-g.bh-7,2,3,1);L.box(bx+4+dx*2,RG-g.bh-3,2,1,1)}if(g.sw&&run){L.line(bx-9,RG-20,bx-2,RG-12,bl?1:.4);L.line(bx-10,RG-12,bx-2,RG-8,bl?1:.4)}}
+ // 寵物
+ for(const p of[g.ma,g.me])if(p){const me=p==g.me,S=SP[p.k],w=wd(p.k),hh=S.length,y=run?rdY(p,t):0;
+  if(p.dn){const X=Math.round(p.x);L.box(X-(hh>>1)-1,RG-w,hh+2,w,0);S.forEach((r,j)=>[...r].forEach((c,i)=>{if(c=='K'||c=='h')L.dot(X-(hh>>1)+hh-1-j,RG-w+i,c=='K'?1:.35)}));L.sp('star5',X-7+((n*6|0)%3)*4,RG-w-6);const z=(me?g.ma:g.me);if(z?.res>0){L.box(X-9,RG-w-11,18,3,.3);L.box(X-9,RG-w-11,Math.round(18*z.res/1.4),3,1)}continue}
+  if(t<p.nv&&run&&bl)continue;const sq=p.dk,q_=sq?sqz(sqz(p.k)):p.k,H=SP[q_].length,mv=run&&p.v&&!y&&!still?(n*9|0)%2:0,hit=run&&t-p.at<.32,hu=hit?(t-p.at)/.32:0,lx=Math.round(p.x-w/2),by=sh(lx,RG-41-Math.round(y)-mv);by.sp(q_,0,41-H,{mask:1,flip:p.f<0&&!hit?1:0});
+  const wq='l_'+(!p.g?'t_'+(p.w||'sw'):p.g<3?p.w?'s_'+p.w:'sw1':p.w||'sw2'),W=SP[wq]?wq:'l_sw1';if(!sq){const hx=w+(p.g<3?2:1),hy=p.g<3?37:34;if(hit)swing(by,W,p.ty,hu,hx,hy,Math.max(hx+4,Math.round(bx-lx)),0);else if(p.f>0)by.sp(W,w+(p.g<1?1:p.g<3?0:-1),(p.g<1?39:p.g<3?38:35)-SP[W].length);else by.sp(W,-wd(W)+(p.g<3?1:2),(p.g<1?39:p.g<3?38:35)-SP[W].length,{flip:1})}
+  if(me&&g.ma)L.sp('arr2',Math.round(p.x)-1,Math.max(16,RG-Math.round(y)-H-5));if(p.cq)for(let i=0;i<6;i++){const z=i*1.05+n*5;L.dot(Math.round(p.x+Math.cos(z)*12),Math.round(RG-9-y+Math.sin(z)*11),1)}
+  if(run&&t-p.su<.6){const z=(t-p.su)/.6;for(let i=0;i<9;i++)L.box(Math.round(p.x+(bx+10-p.x)*z)+i*3-12,RG-8-((i*11+(n*30|0))%22),3,2,1)}}
+ // 預告
+ if(tel){const k=a.k;if(k=='drop'||k=='wind')for(const x of a.x){L.box(x-4,RG-3,9,3,bl?1:.45);if(bl)for(const y of[17,20])L.sp('arr2',x-1,y);for(let y=24;y<RG-4;y+=4)L.dot(x,y+(n*12|0)%4,.5)}
+  else if(k=='rain'){for(let x=a.s-1;x<=a.s+21;x++)if((x+(n*6|0))%4<2)L.dot(x,RG-22,1);for(let y=RG-22;y<RG;y++)if((y+(n*6|0))%4<2){L.dot(a.s-1,y,1);L.dot(a.s+21,y,1)}if(bl)for(let x=4;x<g.bx-2;x+=9)if(x<a.s-4||x>a.s+22)L.sp('arr2',x,17)}
+  else if(k=='quake'){for(let x=0;x<g.bx;x+=6)L.line(x,RG-1-(bl?1:0),x+3,RG-1-(bl?0:1),.8)}
+  else if(k=='beam'){for(let x=bl;x<g.bx;x+=3){L.dot(x,RG-26,.9);L.dot(x,RG-10,.9)}}
+  else if(k=='dash'){for(let i=0;i<3;i++){const x=g.bx-8-i*13-(n*20%13|0);if(x>14)L.sp('pg2',x,RG-16,{flip:1,v:.6})}for(let y=RG-18;y<RG;y+=3)L.dot(14,y,1)}
+  else if(k=='suck')for(let i=0;i<5;i++){const x=(n*60+i*17)%g.bx|0;L.line(x,RG-6-i*5,x+5,RG-6-i*5,.6)}
+  else if(k=='shot'||k=='dark'){const h=a.hi[0]?13:4;for(let x=g.bx-(n*40%6|0);x>2;x-=6)L.box(x,RG-h,3,1,bl?1:.5);for(let i=0;i<3;i++)L.line(g.bx-8+i,RG-h-3+i,g.bx-8+i,RG-h+3-i,1)}}
+ // 招式
+ if(act){const k=a.k,S=g.x.mo[4],sw=wd(S);if(k=='wind')for(let i=0;i<7;i++){const x=((a.v*n*55+i*23)%RW+RW)%RW|0;L.line(x,20+i*5,x+7,20+i*5,.5)}if(k=='suck')for(let i=0;i<7;i++){const x=(n*80+i*19)%g.bx|0;L.line(x,RG-3-i*4,x+6,RG-3-i*4,.7)}
+  if(k=='quake'&&q<.3)for(let x=0;x<g.bx;x+=5){const z=3+(x*7%5);L.line(x,RG-1,x+2,RG-z,1);L.line(x+2,RG-z,x+4,RG-1,1)}
+  for(const[x0,x1,y0,y1,i]of rdHaz(a,u,g.bx)){if(g.me.cut[a.i+'-'+i])continue;if(k=='rain'){for(let x=x0+2;x<x1-3;x+=7)L.sp(S,x,Math.round(RG-y1),{mask:1});continue}if(k=='beam'){for(let y=0;y<16;y++)if(y<2||y>13||(y+(n*30|0))%3)L.box(0,RG-26+y,g.bx,1,y<2||y>13?1:.6);continue}if(k=='dash'||k=='quake')continue;if(k=='suck'){for(const y of[RG-22,RG-5])for(let x=x0;x<x1;x+=4)L.line(x,y,x+2,y+(y<RG-9?4:-4),1);continue}
+   if(k=='wave'){const x=Math.round(x0);L.line(x-1,RG-1,x+1,RG-5,1);L.line(x+1,RG-5,x+4,RG-4,1);L.line(x+3,RG-1,x+3,RG-3,1);L.line(x+6,RG-1,x+8,RG-3,.5);continue}
+   const X=Math.round((x0+x1)/2),Y=Math.round(RG-y1);if(k=='ball'||k=='drop'||k=='wind'){L.box(X-3,Y+1,7,5,0);L.box(X-2,Y,5,7,0);for(const[i,j]of[[-1,0],[0,0],[1,0],[-3,2],[-3,3],[-3,4],[3,2],[3,3],[3,4],[-2,1],[2,1],[-2,5],[2,5],[-1,6],[0,6],[1,6]])L.dot(X+i,Y+j,1);L.sp(S,X-(sw>>1),Y+2)}else{L.box(X-2,Y-1,5,7,0);L.box(X-3,Y,7,5,0);for(const[i,j]of[[-1,-1],[0,-1],[1,-1],[-2,0],[2,0],[-3,1],[-3,2],[-3,3],[3,1],[3,2],[3,3],[-2,4],[2,4],[-1,5],[0,5],[1,5]])L.dot(X+i,Y+j,1);L.sp(S,X-(sw>>1),Y+1);L.line(X+5,Y+1,X+10,Y+1,.7);L.line(X+5,Y+3,X+8,Y+3,.5)}}
+  if(k=='dark')for(let y=15;y<RG;y++)for(let x=0;x<g.bx;x++){const D=Math.min(...[g.me,g.ma].filter(Boolean).map(z=>Math.hypot(x-z.x,y-RG+8)));if(D>19&&(x+y)%2||D>24)L.dot(x,y,.75)}}
+ // 掉下來的愛心
+ if(g.H&&run)for(const b of g.H)if(t>b.t&&t<b.t+6.5&&!b.got&&!(t>b.t+5&&bl)){const z=Math.min(1,(t-b.t)/.8);L.sp('heart',b.x-2,Math.round(17+(RG-24)*z*z)-(z==1&&bl?1:0),{mask:1})}
+ if(g.bo&&t-g.bo<.9){const z=(t-g.bo)/.9;for(let i=0;i<18;i++){const r=z*46+i%3*5,c=i*.349;L.box(Math.round(bx+17+Math.cos(c)*r),Math.round(RG-16+Math.sin(c)*r*.7),2,2,1)}for(let y=-3;y<=3;y++)L.line(20,RG-14+y,bx+4,RG-16+y,bl?1:.5)}
+ // 上面：牠的血、兩個人的心；下面：兩個人的氣
+ L.box(0,0,RW,15,0);L.line(0,14,RW-1,14);L.line(3,1,RW-4,1);L.line(3,5,RW-4,5);L.line(2,2,2,4);L.line(RW-3,2,RW-3,4);const fr=g.h0?g.hp/g.h0:1,nb=Math.ceil((RW-6)*fr);if(nb>0)L.box(3,2,nb,3,1);for(let i=0;i<RHP;i++){L.sp('heart',2+i*6,8,{v:i<g.me.hp?1:.22});if(g.ma)L.sp('heart',RW-7-i*6,8,{v:i<g.ma.hp?1:.22})}
+ L.box(0,RG,RW,RH-RG,0);L.line(0,RG,RW-1,RG);const bar=(x,p)=>{for(let i=0;i<REN;i++){const f=p.en>=REN?still||bl?1:.55:i<Math.floor(p.en)?1:.18;L.box(x+i*7,RG+5,6,4,f)}};bar(3,g.me);if(g.ma)bar(RW-45,g.ma);if(g.ma)L.sp('heart',48,RG+5,{v:g.me.en>=REN&&g.ma.en>=REN?bl?1:.4:.2});
+ if(g.ph=='cd'&&t<0)dig(L,Math.ceil(-t),38,26,1);else if(g.ph=='wait'){for(let i=0;i<3;i++)L.box(40+i*6,30,3,3,(n*3|0)%3==i?1:.3)}else if(g.ph=='win'){L.sp('cup',30,28,{mask:1})}
+ if(g.bo&&t-g.bo<.12&&!calm)L.inv();L.show()}
+// 按住十字鍵一直跑；攻擊鍵按住會一直打，也是救人
+{const D={prev:'l',next:'r',dn:'d'},on=e=>{if(!RD)return;const b=e.target.closest('#adv .pad [data-a]');if(!b)return;e.preventDefault();wake();const a=b.dataset.a;try{b.setPointerCapture(e.pointerId)}catch(x){}if(a=='up'){if(RD.ph=='go'&&rdJump(RD.me,RD.t)){snd('jump');rdSend(1)}}else{rdC[D[a]]=1;b.dataset.h=D[a]}},off=e=>{const b=e.target.closest?.('[data-h]');if(b){rdC[b.dataset.h]=0;delete b.dataset.h}};
+ const P=$('#adv .pad');P.addEventListener('pointerdown',on);for(const k of['pointerup','pointercancel','lostpointercapture'])P.addEventListener(k,off);P.addEventListener('contextmenu',e=>{if(RD)e.preventDefault()});
+ // 手指滑到另一邊也算
+ P.addEventListener('pointermove',e=>{if(!RD||!(rdC.l||rdC.r))return;const r=P.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;if(e.target.dataset.h=='d')return;rdC.l=x<.42?1:0;rdC.r=x>.58?1:0});P.addEventListener('pointerup',()=>{rdC.l=rdC.r=0});P.addEventListener('pointercancel',()=>{rdC.l=rdC.r=0});
+ const A_=$('#kA');A_.addEventListener('pointerdown',e=>{if(RD?.ph!='go')return;e.preventDefault();wake();rdC.f=1;try{A_.setPointerCapture(e.pointerId)}catch(x){}if(!rdSav())rdAtk()});for(const k of['pointerup','pointercancel','lostpointercapture'])A_.addEventListener(k,()=>{rdC.f=0});A_.addEventListener('contextmenu',e=>{if(RD)e.preventDefault()});
+ const K={ArrowLeft:'l',ArrowRight:'r',ArrowDown:'d',' ':'f',a:'l',d:'r',s:'d'};addEventListener('keydown',e=>{if(!RD||$('dialog[open]')||RD.ph!='go')return;if(e.key=='ArrowUp'||e.key=='w'){e.preventDefault();if(!e.repeat&&rdJump(RD.me,RD.t)){snd('jump');rdSend(1)}}else if(K[e.key]){e.preventDefault();rdC[K[e.key]]=1}else if(e.key=='Enter'||e.key=='x'){e.preventDefault();rdSup()}});addEventListener('keyup',e=>{if(K[e.key])rdC[K[e.key]]=0})}
 function fight(e){hy=0;const p=petState();if(!p.P.none&&(p.s>=3&&!p.P.hab||!p.P.sp))putCfg({pet:{...p.P,sp:p.P.sp||(p.n<=3?roll1():p.P.egg),hab:p.P.hab||(p.s>=3?p.hab:null)}});
  if(e.t=='t'){const k=accs(1).find(a=>a.id==e.to)?.k;if(k!='card'&&k!='loan'){toast('錢搬好了');return}}
  if(skipDay()){toast(`記好了，${cfg().name}吃飽了`);return}
  const lv=lvOf(e),mk=e.t=='i'?'':moOf(e),mo=mk&&MO[mk];let m=mk?'m_'+mk:'chest';if(lv)m=x2(m);
  B={e,m,lv,mo,g:mo?mo[3]:'',ar:mo&&mo[3]=='armor'?1:0,n2:0,st:0,ow:0,cb:0,fade:0,done:0,t0:performance.now(),s:p.a,egg:p.tp,sp:[46,54,64][lv]*(p.tp=='star'&&p.s?.85:1)};B.max=B.hp=e.t=='i'?1:[5,11,20][lv];snd(e.t=='i'?'find':'see'+lv,1);aim();document.body.dataset.v='adv';render();scrollTo(0,0);drawAdv();play()}
-let AW=['',''];function say(){const m=$('#msg'),f=B&&!B.done;$('#bA').textContent=f?(B.max==1?'打開':'攻擊'):koing()?'好耶':B?.lost?'再打一次':B?.loot&&!B.worn?(({w:'裝備',r:'擺上',g:'擺上',m:'騎上'})[LOOT[B.loot][1]]||'戴上'):'記一筆';$('#kB').hidden=!f;{const n=f&&B.max>1,k=n?Math.max(0,EN()-(B.en||0)):0,a=$('.ab.g');$('#bG').innerHTML=n?k?`集氣<br>${B.en||0}/${EN()}`:'大招':f?'打開':'看月曆';a.classList.toggle('lo',!!k);a.classList.toggle('go',n&&!k&&!calm&&!still)}$('#al').hidden=f;$('#adv').classList.toggle('qt',!B);$('#adv').classList.toggle('mtd',!!mup(wear('m')));$('#nof').hidden=f?!!B.mb:!skipDay();$('#nofb').textContent=f?'今天不打了':'恢復打怪';{const a=$('#kA'),q=f&&B.max>1;a.classList.toggle('go',!!q&&!calm&&!still);a.classList.toggle('x2',$('#bA').textContent.length<3);$('#pu').textContent=f?'▲':'今';$('#pd').textContent=f?'▼':'回';$('#padl').textContent=f?'讓牠動一動':'換日期';$('#amb').style.visibility=f?'hidden':'';$('#aw').textContent=q?'線跑到黑格，就按「攻擊」':AW[0];$('#ae').textContent=q?'':AW[1]}
+let AW=['',''];function say(){if(RD)return raidSay();const m=$('#msg'),f=B&&!B.done;$('#bA').textContent=f?(B.max==1?'打開':'攻擊'):koing()?'好耶':B?.lost?'再打一次':B?.loot&&!B.worn?(({w:'裝備',r:'擺上',g:'擺上',m:'騎上'})[LOOT[B.loot][1]]||'戴上'):'記一筆';$('#kB').hidden=!f;{const n=f&&B.max>1,k=n?Math.max(0,EN()-(B.en||0)):0,a=$('.ab.g');$('#bG').innerHTML=n?k?`集氣<br>${B.en||0}/${EN()}`:'大招':f?'打開':'看月曆';a.classList.toggle('lo',!!k);a.classList.toggle('go',n&&!k&&!calm&&!still)}$('#al').hidden=f;$('#adv').classList.toggle('qt',!B);$('#adv').classList.toggle('mtd',!!mup(wear('m')));$('#nof').hidden=f?!!B.mb:!skipDay();$('#nofb').textContent=f?'今天不打了':'恢復打怪';{const a=$('#kA'),q=f&&B.max>1;a.classList.toggle('go',!!q&&!calm&&!still);a.classList.toggle('x2',$('#bA').textContent.length<3);$('#pu').textContent=f?'▲':'今';$('#pd').textContent=f?'▼':'回';$('#padl').textContent=f?'讓牠動一動':'換日期';$('#amb').style.visibility=f?'hidden':'';$('#aw').textContent=q?'線跑到黑格，就按「攻擊」':AW[0];$('#ae').textContent=q?'':AW[1]}
  if(!B)return m.textContent=day==today()?'今天的冒險':'那天的冒險';
  const nm=B.mo?(B.lv==1?'巨大':'')+B.mo[0]+(B.lv==2&&!B.mb?'大魔王':''):'';
  m.textContent=koing()?`把${nm}打趴了！`:B.lost?B.msg:B.done?(B.loot?`${B.e.t=='i'?'寶箱裡有':'掉了寶物'}：${LOOT[B.loot][0]}！`:B.e.t=='i'?`打開寶箱，拿到 ${$$$(B.e.a)}！`:`打倒${nm}了！`)+(B.dry!=null&&!B.loot?`\n${dryTx(B.dry)}`:''):B.msg||(B.e.t=='i'?'發現一個寶箱！':`${nm}出現！`)}
@@ -1842,7 +2008,7 @@ function render(){
  /* 月底大魔王 */
  {const x=mbOf(),W=C.mb||{},go=x.open&&!x.won;$('#mbgo').hidden=wait||!go||!$('#grad').hidden;$('#mbgo').textContent='決戰大魔王！';$('#kr').classList.toggle('n2',!$('#mbgo').hidden||!$('#grad').hidden);
  $('#mbt').textContent=`${x.q}月大魔王`;$('#mbn').textContent=x.won?`打倒${x.mo[0]}了！`:x.mo[0];$('#mbh').innerHTML=x.won?'<span>下個月會有新的大魔王</span>':`<span>剩 ${x.hp} / ${x.mx} 格血</span><span>${x.mx>MBH?`一起記 ${x.both} 天`:`記帳 ${x.hits} 天`}</span>`;$('#mbp').textContent=x.mx>MBH?`和${mate()}一起打：你記了 ${x.hits} 天，${mate()}記了 ${x.h2} 天。兩個人同一天都有記，那天傷害加倍。誰先打倒，獎盃都一起拿。`:'';if(x.pre)$('#mbp').textContent+=`這個月 ${+OPEN.slice(8)} 號才開張，前面 ${x.pre} 天都算有記。`;
- $('#mbf').hidden=!go;$('#mbw').hidden=go;$('#mbw').textContent=x.won?'這個月的獎盃拿到了':x.left>0?`再 ${x.left} 天決戰（${x.q}/${x.z-2} 到 ${x.q}/${x.z}）`:'';
+ $('#mbf').hidden=!go;$('#mbw').hidden=false;{const k=RI&&!RI.pr,n=rdLeft(x.m);$('#mbf').textContent=k?`和${mate()}一起打！`:'決戰！';$('#mbtr').textContent=RI?.pr?`和${mate()}一起練習！`:'先練習（不算次數）';$('#mbtr').classList.toggle('c',!!RI?.pr);$('#mbm').innerHTML=`會用：${RMV[x.q].map(k=>RAT[k][0]).join('、')}<br>怕的武器：${RWK[x.q].map(k=>RWP[k][0]).join('、')}`}$('#mbw').textContent=go?rdLeft(x.m)?`今天還可以開 ${rdLeft(x.m)} 場`:'今天的 3 場打完了，明天再來':x.won?'這個月的獎盃拿到了':x.left>0?`再 ${x.left} 天決戰（${x.q}/${x.z-2} 到 ${x.q}/${x.z}）`:'';
  $('#mbl').innerHTML=Object.keys(W).filter(k=>W[k]).sort().reverse().map(k=>{const q=+k.slice(5);return`<div><img src="${spu('m_mb'+q)}" alt="">${k.replace('-','/')}<br>${MB[q][0]}</div>`}).join('')||'<p style="grid-column:1/-1">還沒有獎盃。第一座等你來拿！</p>'}
  if(!wait&&!hg0&&!p.P.none){const f=fest(t);if(f&&!f.q&&C.hg!=t){hg0=1;setTimeout(()=>{const P=cfg().pet;if(!P||cfg().hg==t)return;putCfg({hg:t,pet:{...P,cw:(P.cw||0)+2}});toast(`${f.n}禮物：2 塊餅乾！`)},900)}}
  if(document.activeElement!=$('#bd'))$('#bd').value=C.bd?`${+C.bd.slice(0,2)}/${+C.bd.slice(3)}`:'';
@@ -2007,7 +2173,7 @@ $('#csv').hidden=false;
 const table=s=>[['日期','類型','分類','金額','備註','帳戶','轉到'],...[...S].reverse().map(e=>[e.d,e.t=='t'?'轉帳':e.t=='i'?'收入':'支出',catOf(e).n,e.a,e.n||'',accN(e.ac)||e.p||'',accN(e.to)])].map(r=>r.map(x=>{x=String(x);if(/^[=+@-]/.test(x))x="'"+x;return s==','?`"${x.replace(/"/g,'""')}"`:x.replace(/[\t\n]/g,' ')}).join(s)).join('\r\n');
 /* ---------- 新分類 ---------- */
 let N={t:'e',i:'cat'};const paintC=()=>{$$('#cdlg [data-a=ctype]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==N.t));$('#icons').innerHTML=Object.keys(ICON).filter(k=>!['stamp','cal','chart','egg','baby','big','king','swap','stock','bank','cash','card','owe','more','paw','sword'].includes(k)).map((k,q)=>`<button type="button" data-a="icon" data-i="${k}" aria-label="圖案 ${q+1}" aria-pressed="${k==N.i}"><img src="${ic(k)}" alt=""></button>`).join('')};
-const tab=v=>{if(document.body.dataset.v=='day'&&v!='day')hy=scrollY;B=null;act='';line='';sel=-1;G3=null;paintPl();if(v=='day'){day=today();ym=day.slice(0,7)}document.body.dataset.v=v;render();scrollTo(0,v=='day'?hy:0);if(v=='day')hy=0};
+const tab=v=>{if(RD&&v!='adv')raidEnd('');if(document.body.dataset.v=='day'&&v!='day')hy=scrollY;B=null;act='';line='';sel=-1;G3=null;paintPl();if(v=='day'){day=today();ym=day.slice(0,7)}document.body.dataset.v=v;render();scrollTo(0,v=='day'?hy:0);if(v=='day')hy=0};
 
 /* ---------- 娃娃機：拉桿左右移動爪子，往下拉夾娃娃 ---------- */
 {const W=$('#clw'),C=$('#cl'),R=$('#rl'),K=$('#lev'),Ds=$$('#clw .dl'),wt=ms=>new Promise(r=>setTimeout(r,ms));let cx=.5,dir=0,dn=null,busy=0,tm=0,mv=0;
@@ -2076,9 +2242,9 @@ function rvShow(m){rvt.forEach(clearTimeout);rvt=[];const d=RV={...rvData(m),t0:
 Object.assign(LATE,{rvo(b){const m=b.dataset.m||b.closest('#rvr')?.dataset.m||ym;if(m==rvDue())putCfg({rv:m});if(!$('#rvd').open)$('#rvd').showModal();rvShow(m)},rvp(b){rvShow(shiftM(RV.m,+b.dataset.n))},rvx(){$('#rvd').close()},rvc(b){const m=RV.m;$('#rvd').close();ym=m;inC=b.dataset.id;tab('stat')}});
 const A={...LATE,
  tab:b=>tab(b.dataset.v),home(){tab('day')},
- prev(){if(step2(-1))return;B=null;day=shift(day,-1);ym=day.slice(0,7);render()},next(){if(step2(1))return;B=null;day=shift(day,1);ym=day.slice(0,7);render()},
- dn(){if(!step2(0,-1))tab('day')},
- up(){if(step2(0,1))return;B=null;day=today();ym=day.slice(0,7);render()},
+ prev(){if(RD||step2(-1))return;B=null;day=shift(day,-1);ym=day.slice(0,7);render()},next(){if(RD||step2(1))return;B=null;day=shift(day,1);ym=day.slice(0,7);render()},
+ dn(){if(!RD&&!step2(0,-1))tab('day')},
+ up(){if(RD||step2(0,1))return;B=null;day=today();ym=day.slice(0,7);render()},
  pm(){ym=shiftM(ym,-1);render()},nm(){ym=shiftM(ym,1);render()},
  go(b){B=null;day=b.dataset.d;document.body.dataset.v='adv';render();scrollTo(0,0)},
  add(b){sheet(null,b.closest('#adv')&&day)},edit(b){if($('#adlg').open)$('#adlg').close();const e=S.find(e=>e.id==b.dataset.id);if(e)sheet(e)},
@@ -2089,10 +2255,10 @@ const A={...LATE,
  pat(b,e){tapScr(e)},kb(b){kbtn(+b.dataset.n)},
  recnew(){recDlg()},trade(b){tradeDlg(b.dataset.id,+b.dataset.n)},sclose(){$('#sdlg').close()},sdone(b){TQ.done=b.dataset.v=='1';paintT()},rty(b){if(RQ.t!=b.dataset.t){RQ.t=b.dataset.t;RQ.c=RQ.ac=RQ.to='';paintR()}},recedit(b){recDlg(recs().find(r=>r.id==b.dataset.id))},rclose(){$('#rdlg').close()},recoff(){const id=RQ.id;$('#rdlg').close();putCfg({rec:{[id]:{off:true}}});toast('刪掉了，以前記的帳還在',()=>putCfg({rec:{[id]:{off:false}}}))},
  recfill(){const r=recs().find(r=>r.id==RQ.id),o=r&&dcaMiss(r),a=num($('#rfa').value);if(!o)return;if(a<=0)return toast('填這次實際扣了多少');$('#rdlg').close();dcaPut(r,o,a)},recskip(b){const id=b.dataset.id;putCfg({rec:{[id]:{sk:b.dataset.m||today().slice(0,7)}}});toast('這個月跳過',()=>putCfg({rec:{[id]:{sk:''}}}))},
-hit(b,e){if(B&&!B.done)strike();else if(!B?.lost&&!koing())hiAdv(e)},
- btnA(b){if(B&&!B.done)strike();else if(koing()){B.k0=1;say()}else if(B?.lost)fightMB();else if(B?.loot&&!B.worn){B.worn=1;putCfg({wear:{[LOOT[B.loot][1]]:{v:B.loot}}});toast('穿戴好了，去看看牠');say()}else{const x=B;B=null;sheet(null,day)}},
- btnG(){if(B&&!B.done)superHit();else if(koing()){B.k0=1;say()}else tab('cal')},
- btnB(){if(koing()){B.k0=1;say();return}if(B&&!B.done){const m=B.mb;B=null;if(m){tab('mb');toast('先撤退，決戰日都可以再來')}else{render();toast('跳過了，帳已經記好')}}else tab('cal')},
+hit(b,e){if(RD)return;if(B&&!B.done)strike();else if(!B?.lost&&!koing())hiAdv(e)},
+ btnA(b){if(RD){if(RD.ph=='wait')RD.host&&rdBot();else if(/win|lose/.test(RD.ph)){const q=RD.pr;if(!q&&!rdLeft(RD.x.m)){raidEnd();return toast(`今天的 ${RTRY} 場打完了，明天再來`)}RD=null;raid(q)}return}if(B&&!B.done)strike();else if(koing()){B.k0=1;say()}else if(B?.loot&&!B.worn){B.worn=1;putCfg({wear:{[LOOT[B.loot][1]]:{v:B.loot}}});toast('穿戴好了，去看看牠');say()}else{const x=B;B=null;sheet(null,day)}},
+ btnG(){if(RD)return RD.ph=='go'?rdSup():raidEnd();if(B&&!B.done)superHit();else if(koing()){B.k0=1;say()}else tab('cal')},
+ btnB(){if(RD)return raidEnd();if(koing()){B.k0=1;say();return}if(B&&!B.done){const m=B.mb;B=null;if(m){tab('mb');toast('先撤退，決戰日都可以再來')}else{render();toast('跳過了，帳已經記好')}}else tab('cal')},
  nofight(){const on=skipDay();try{on?localStorage.removeItem(skipKey):localStorage.setItem(skipKey,today())}catch(e){}B=null;render();toast(on?'又可以打怪了':'今天記完帳不會跳打怪')},
  wear(b){const k=b.dataset.k,s=LOOT[k][1];putCfg({wear:{[s]:{v:wear(s)==k?'':k}}})},
  zero(){const d=today();if(zero[d])put(zero[d],null,d.slice(0,7));else{eat=10;put('z'+d,{d,z:1});toast(cfg().name+'也吃飽了')}},
@@ -2103,7 +2269,7 @@ hit(b,e){if(B&&!B.done)strike();else if(!B?.lost&&!koing())hiAdv(e)},
  move(){sheet();F.t='t';F.ac=accs().find(a=>a.k=='bank')?.id||'cash';paint()},newacc(){accDlg()},banks(){GK='bank';$('#gdlg').showModal();render();$('#gdlg').scrollTop=0},debts(){GK='debt';$('#gdlg').showModal();render();$('#gdlg').scrollTop=0},gclose(){$('#gdlg').close()},newbank(){newA('bank','新增銀行','例如 郵局、台新')},newcard(){newA('card','新增信用卡','例如 國泰 Cube')},newloan(){newA('loan','新增貸款','例如 車貸、學貸')},acc(b){accDlg(accs().find(a=>a.id==b.dataset.id))},aclose(){$('#adlg').close()},akind(b){Q.k=b.dataset.k;paintA()},
  offacc(){const id=Q.id;$('#adlg').close();putCfg({accs:{[id]:{off:true}}});toast('帳戶收起來了',()=>putCfg({accs:{[id]:{off:false}}}))},
  rmax(b){rmax=+b.dataset.n;R.W=0;setRanch()}, pick(){pickDlg()},swap(){pickDlg(0,1)},grad(){snd('grad');pickDlg(1)},pclose(){$('#pdlg').close()},egg(b){K.egg=b.dataset.e;paintP()},
- mbf(){if(mbOf().open)fightMB()},
+ mbf(){RI&&!RI.pr?rdYes():raid(0)},mbtr(){RI?.pr?rdYes():raid(1)},rdyes(){rdYes()},rdno(){$('#rdd').close();if(RI){gs({rx:RI.id});RI=null;render()}},
  shell(b){if($('#pdlg').open){K.shell=b.dataset.s;paintP()}else{const P=cfg().pet;if(P)putCfg({pet:{...P,shell:b.dataset.s}});else pickDlg()}},
  key(b){key(b.dataset.k)},
  cash(b){if(rg)return;const n=+b.dataset.n,v=(fresh?0:calc(F.x))+n;if(String(v).length>8)return;CS.push(fresh?'':F.x);fresh=false;F.x=String(v);snd(n>=100?'bil':'cn');amt()},uncash(){if(!CS.length)return toast('沒有可以退的');F.x=CS.pop();amt()},
@@ -2118,7 +2284,7 @@ hit(b,e){if(B&&!B.done)strike();else if(!B?.lost&&!koing())hiAdv(e)},
  async csv(){if(!S.length)return toast('還沒有帳目');await saveFile(`記帳_${today()}.csv`,'\ufeff'+table(','),'text/csv')},
  async copy(){if(!S.length)return toast('還沒有帳目');try{await navigator.clipboard.writeText(table('\t'));toast('複製好了，可以貼到試算表')}catch(e){toast('這個瀏覽器不讓我複製')}}
 };
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){const a=b.dataset.a;if(a=='key')snd(b.dataset.k=='好'?'tap':'num');else if(!/^(btnA|btnG|hit|tap|poke|sv|dol|cash|drw|zout)$/.test(a)&&!(B&&!B.done&&/^(prev|next|up|dn)$/.test(a))||/^btn[AG]$/.test(a)&&(!B||B.done))snd('tap');A[a](b,e)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){const a=b.dataset.a;if(a=='key')snd(b.dataset.k=='好'?'tap':'num');else if(!(RD&&/cd|go/.test(RD.ph))&&!/^(btnA|btnG|hit|tap|poke|sv|dol|cash|drw|zout)$/.test(a)&&!(B&&!B.done&&/^(prev|next|up|dn)$/.test(a))||/^btn[AG]$/.test(a)&&(!B||B.done))snd('tap');A[a](b,e)}});
 addEventListener('keydown',e=>{if(e.key=='Tab')document.body.classList.add('kbd')},true);addEventListener('pointerdown',()=>document.body.classList.remove('kbd'),true);
 document.addEventListener('keydown',e=>{if(e.key==' '&&B&&!B.done&&!$('dialog[open]')){e.preventDefault();if(!e.repeat)strike();return}if(!$('#dlg').open||$('#zdlg').open||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
  if(e.target.id=='note'){if(e.key=='Enter'){e.preventDefault();save()}return}
