@@ -1570,7 +1570,7 @@ function drawNH(){const n=NH,L=L0,now=performance.now(),t=now-n.t,G=32,p=petStat
  const wf=wd(n.fk),hf=SP[n.fk].length,x=Math.max(1,(50-w-wf)>>1),to=xTo(n.fk,n.mine,x,1),q=xPose(n.k,t,5,5),z=q.b.z,fx=Math.round(52+(to-52)*(z>1?2-z:z)),G1=G+1;
  xPut(L,n.mine,x,G1-q.f.y,q.f.f<0,q.f.l,q.f.s);xPut(L,n.fk,fx,G1-q.b.y,q.b.f>0,-q.b.l,q.b.s);xFx(L,q.fx,to+xpd(n.fk)-1.5,G1-hf-q.b.y,G1-h-q.f.y,x+w/2,9);frame(L1,p);return L.show()}
 /* 牧場放著不點，過一陣子牠們也會自己去找對方 */
-let rxA=0;function rxAuto(){const now=performance.now();if(GMq||R.pl||INV||still||!R.a||now<rxA||$('dialog[open]')||R.a.some(o=>o.go||rxOn(o,now)))return;rxA=now+14e3+Math.random()*1e4;const m=R.a.find(o=>o.me),q=R.a.find(o=>o.mt==1);if(!m||!q)return;const[b,f]=Math.random()<.5?[m,q]:[q,m],k=pick1(['nuz','smk','sec','nap','chs'].filter(k=>k!=rxN));b.tj=now;b.w=6;rxSet(b,k,f,1);rsay(b.rx.say=b.name+pick1(rxW(b,k)).replace('{}',f.name));quick1(drawRanch,(b.rx.ms||RXM[k])+300)}
+let rxA=0;function rxAuto(){const now=performance.now();if(GMq||R.pl||INV||still||!R.a||now<rxA||mateOn()&&me>PL||$('dialog[open]')||R.a.some(o=>o.go||rxOn(o,now)))return;rxA=now+14e3+Math.random()*1e4;const m=R.a.find(o=>o.me),q=R.a.find(o=>o.mt==1);if(!m||!q)return;const[b,f]=Math.random()<.5?[m,q]:[q,m],k=pick1(['nuz','smk','sec','nap','chs'].filter(k=>k!=rxN));b.tj=now;b.w=6;rxSet(b,k,f,1);rsay(b.rx.say=b.name+pick1(rxW(b,k)).replace('{}',f.name));rxTell(b,b.rx.say);quick1(drawRanch,(b.rx.ms||RXM[k])+300)}
 function drawPet(){if(NH&&!act&&performance.now()-NH.t<NH.ms)return drawNH();let L=L1;const p=petState(),k=look(p),hh=new Date().getHours(),sleep=p.s&&(hh>=23||hh<6)&&!eat&&!hop;L.clear();{const f=fest(today());if(f)deco(L,f.deco);else if(wear('g')&&SP[wear('g')]&&act!='ask'&&act!='show'){L0.sp(wear('g'),0,9,{v:BGV});L={...L1,bg:1,sp:(n,x,y,o)=>{if(n==k&&!o?.flip){halo(n,x,y);L1.sp(n,x,y,o)}else L1.sp(n,x,y,{mask:1,...o})}}}}if(act)return drawAct(L,p,k);
  const w=wd(k),fr=still?0:T%2,busy=eat||sleep||hop;let x=busy||still?2:2+Math.abs((T>>1)%14-7),y=29-SP[k].length;
  if(hop)y-=fr?3:0;if(!p.s){x+=4+(fr&&p.n?1:0)}
@@ -1682,7 +1682,7 @@ const gs=o=>{if(PL&&live)return FB.update(Object.fromEntries(Object.entries(o).m
 function beat(){if(v0()!='ranch'||document.hidden||!PL||!live)return;lastB=performance.now();R.in=1;gs({on:Date.now()})}
 function leave(){if(R.in){R.in=0;gs({bye:Date.now()})}}
 setInterval(()=>{if(v0()=='ranch'&&!document.hidden){if(performance.now()-lastB>4800)beat();rxAuto();const o=mateOn();if(o!=R.on){R.on=o;rbtn()}}else leave()},1000);document.addEventListener('visibilitychange',()=>{if(document.hidden){leave();gs({dn:Date.now()});lastU=-9e9}});
-function onG(g){const o=GG;GG=g||{};if(!o||!g)return;const nw=k=>g[k]&&JSON.stringify(g[k])!=JSON.stringify(o[k]),s=x=>String(x||'').slice(0,10);
+function onG(g){const o=GG;GG=g||{};if(!o||!g)return;const nw=k=>g[k]&&JSON.stringify(g[k])!=JSON.stringify(o[k]),s=x=>String(x||'').slice(0,10);if(nw('pz'))rxSee(g.pz);
  rdOn(g,nw);cOn(g,nw);
  if(nw('on')){const was=mateOn();seenq=performance.now();if(!was){if(v0()=='ranch'){if(!GMq&&!R.pl&&!INV)rsay(`${mate()}也來牧場了！`);beat();snd('call');rbtn()}else if(performance.now()-hiT>6e5&&!RD&&!(B&&!B.done)){hiT=performance.now();toast(`${mate()}在牧場，去找牠玩吧`)}}}
  if(nw('up')||nw('on'))upT=performance.now();if(nw('dn')&&!nw('up'))upT=-9e9;if(nw('bye')&&!nw('on'))seenq=-9e9,rbtn();
@@ -1911,7 +1911,14 @@ RXS={spin:'turn',dash:'step',dance:'call',high:'jump',love:'pat',sq:'duck',gift:
 RXT={hop:['好開心！','再摸一下！','跳跳跳！'],spin:['轉圈圈～','看我轉！'],dash:['衝啊！','跑一圈給你看！'],dance:['跳舞給你看！','啦啦啦～'],high:['跳超高！','看我飛起來！'],love:['最喜歡你了！','愛你喔！'],sq:['被壓扁了…','軟軟的～'],ask:['咦？誰在戳我？','嗯？怎麼了？'],gift:['這朵花送你！','撿到花花給你！'],tick:['哈哈哈好癢！','不要搔我癢啦！'],dizzy:['頭好暈…','眼冒金星…'],flee:['不理你了！跑走！','你點太多下了啦！'],all:['大家都來了！一起跳！']},
 RXE={hop:['蛋跳了一下！'],tick:['蛋晃來晃去！','裡面有聲音！'],sq:['蛋縮了一下！'],love:['蛋暖暖的～']};
 Object.assign(SP,{rxn:['..KK','..K.K','..K..','KKK..','KKK..'].map(l=>l.padEnd(5,'.')),rxq:['.KKK.','K...K','...K.','..K..','.....','..K..'],rxm:['K.K..','.K.KK','KK.K.','..K.K']});
-let rxL='';function rxGo(b){const now=performance.now();{const l=b.rx?.k=='w'&&b.rx.t==b.tj?R.a.find(o=>o.id==b.rx.ld):b,q=l?.rx;if(q&&XD[q.k]&&q.t==l.tj&&now-q.t<xT(q.n)+XD[q.k]){b.tl=now;return{c:cry(b.k),n:2,k:q.k,near:1,say:q.say||$('#rs').textContent,ms:q.ms-(now-q.t)+350}}}b.tc=now-(b.tl||-9e9)<1900?(b.tc||0)+1:1;b.tl=now;const n=b.tc,eg=b.stay;let k=n==4?'tick':n==8?'dizzy':n==12&&!eg?'flee':n==16?'all':'';
+/* 兩個人都在牧場：這邊發生的互動傳過去，對方的畫面也演一次。
+   m 我的、p 他的、a 我畢業的第幾隻、b 他畢業的第幾隻；到了對方那邊剛好反過來 */
+const rxTag=o=>o.me?'m':o.mt==1?'p':o.mt==2?'b'+o.id.slice(1):'a'+alumni().findIndex(g=>g.id==o.id),rxUn=t=>{t=String(t||'');const i=+t.slice(1),id=t=='m'?'q':t=='p'?'me':t[0]=='a'?'q'+i:t[0]=='b'?alumni()[i]?.id:'';return R.a?.find(o=>o.id==id)};
+function rxTell(b,say){if(!mateOn()||!b.rx)return;const k=b.rx.k,f=b.rx.fid!=null?R.a.find(o=>o.id==b.rx.fid):b.rx.f;gs({pz:{i:Date.now().toString(36)+Math.random().toString(36).slice(2,4),k,b:rxTag(b),f:f?rxTag(f):null,s:String(say).slice(0,40)}})}
+function rxSee(e){if(GMq||R.pl||INV||v0()!='ranch'||document.hidden||!R.a)return;const b=rxUn(e.b),f=e.f?rxUn(e.f):null,k=e.k,now=performance.now();if(!b||!Object.hasOwn(RXM,k)||rxOn(b,now)&&XD[b.rx?.k]||/^(nuz|smk|sec|nap|chs)$/.test(k)&&(!f||f==b))return;
+ R.a.forEach(o=>o.go=0);b.w=6;b.tj=now;rxA=now+12e3;const say=String(e.s||'').slice(0,40);if(RXN[k])rxSet(b,k,f);else{b.rx={k,t:now,x:b.x,d:b.dx};if(k=='flee')b.rx.to=b.x+wd(b.k)/2>R.W/2?2:R.W-wd(b.k)-3;if(k=='all')for(const o of R.a)if(o!=b){o.rx=null;o.w=6;o.tj=now+Math.random()*260}}
+ b.rx.say=say;if(RXS[k])snd(RXS[k],0,1);rsay(say);quick1(drawRanch,(b.rx.ms||RXM[k])+350)}
+let rxL='';function rxGo(b){const now=performance.now();{const l=b.rx?.k=='w'&&b.rx.t==b.tj?R.a.find(o=>o.id==b.rx.ld):b,q=l?.rx;if(q&&XD[q.k]&&q.t==l.tj&&now-q.t<xT(q.n)+XD[q.k]){b.tl=now;return{c:cry(b.k),n:2,k:q.k,near:1,old:1,say:q.say||$('#rs').textContent,ms:q.ms-(now-q.t)+350}}}b.tc=now-(b.tl||-9e9)<1900?(b.tc||0)+1:1;b.tl=now;const n=b.tc,eg=b.stay;let k=n==4?'tick':n==8?'dizzy':n==12&&!eg?'flee':n==16?'all':'';
  if(!k){const l=(eg?['hop','tick','sq','love']:['hop','spin','dash','dance','high','love','sq','ask','gift']).filter(x=>x!=b.rx?.k&&x!=rxL);k=l[Math.random()*l.length|0]}b.go=0;b.w=6;b.tj=now;let fr=null;if((n<4||n%4)&&(rxZ>0||Math.random()<.5))[k,fr]=rxNear(b);rxZ=RXN[k]?0:rxZ+1;rxA=now+12e3;rxL=k;if(RXN[k])rxSet(b,k,fr);else b.rx={k,t:now,x:b.x,d:b.dx};
  const c=cry(b.k);if(RXS[k])snd(RXS[k],0,1);if(k=='flee')b.rx.to=b.x+wd(b.k)/2>R.W/2?2:R.W-wd(b.k)-3;
  if(k=='all'){b.tc=0;for(const o of R.a){if(o==b||o.go)continue;o.rx=null;o.w=6;o.tj=now+Math.random()*260}}
@@ -2023,7 +2030,7 @@ const TAUNT=['就這樣？','有本事就天天記帳！','我等你來決戰！
 let fT=0;function quick1(draw,ms){clearInterval(fT);draw(1);const t0=performance.now();if(still){fT=setTimeout(()=>draw(1),ms+60);return}fT=setInterval(()=>{draw(1);if(performance.now()-t0>ms)clearInterval(fT)},draw==drawRanch||draw==drawPet?33:60)}
 const spIn=k=>Object.keys(SPE).find(q=>new RegExp(`^(n|c|big)_${q}(?![a-z0-9])`).test(k)),cry=k=>{const q=spIn(k);snd(SND['v_'+q]?'v_'+q:'pat');return CRY[q]||'咿！'};
 function hiRanch(e){if(!R.a?.length||R.pl)return;if(GMq){if(GMq.ph=='end')gEnd();return}const c=$('#l5').getBoundingClientRect(),x=(e.clientX-c.left)/c.width*R.W,y=(e.clientY-c.top)/c.height*(R.H+BAR);if(y>=R.H){const i=Math.max(0,Math.min(5,x/R.W*6|0));if(INV)return;if(SEL.k==i)return go1(PK[i]);SEL.k=i;snd('tap');rline();return drawRanch(1)}let b,m=1e9;for(const o of R.a){const d=Math.hypot(o.x+wd(o.k)/2-x,o.y-SP[o.k].length/2-y);if(d<m){m=d;b=o}}{const o=R.a.find(o=>rxFc(o)&&o.rx.t==o.tj&&rxOn(o,performance.now()));if(o){b=o;m=0}}
- const hi=()=>{const r=rxGo(b),q=r.c;if(b.mt)SEL.b=b.id;else if(b!=pB()||!R.a.some(o=>o.mt))SEL.a=b.id;if(r.near)(b.rx||{}).say??=b.name+r.t;rsay(r.near?r.say||b.name+r.t:r.n>1||r.k=='all'?`${b.name}：${r.t}`:q+(b.mt?`${b.name}・${b.kind}・${mate()}${b.mt>1?'畢業的':'養的'}`:b.me?`${b.name}・${b.kind}・還在養`:`${b.name}・${b.kind}・${b.end.replaceAll('-','/')} 畢業`));quick1(drawRanch,r.ms)};
+ const hi=()=>{const r=rxGo(b),q=r.c;if(b.mt)SEL.b=b.id;else if(b!=pB()||!R.a.some(o=>o.mt))SEL.a=b.id;if(r.near)(b.rx||{}).say??=b.name+r.t;if(!r.old)rxTell(b,r.near?b.rx?.say||b.name+r.t:r.n>1||r.k=='all'?`${b.name}：${r.t}`:`${nick()}摸了摸${b.name}`);rsay(r.near?r.say||b.name+r.t:r.n>1||r.k=='all'?`${b.name}：${r.t}`:q+(b.mt?`${b.name}・${b.kind}・${mate()}${b.mt>1?'畢業的':'養的'}`:b.me?`${b.name}・${b.kind}・還在養`:`${b.name}・${b.kind}・${b.end.replaceAll('-','/')} 畢業`));quick1(drawRanch,r.ms)};
  // 點到空地：最近的那隻跑過來，到了再打招呼
  if(m<=15||still)return hi();R.a.forEach(o=>o.go=0);const x0=b.x,y0=b.y,x1=Math.max(1,Math.min(R.W-wd(b.k)-1,x-wd(b.k)/2)),y1=Math.max(28,Math.min(R.H-2,y+SP[b.k].length/2)),ms=Math.min(900,Math.hypot(x1-x0,y1-y0)*22),t0=performance.now();b.go=1;b.dx=x1<x0?-1:1;snd('step');clearInterval(fT);let n=0;
  fT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);b.x=x0+(x1-x0)*k;b.y=y0+(y1-y0)*k;if(++n%3==0)snd('step');if(k<1)drawRanch(1);else{clearInterval(fT);hi()}},60)}
@@ -2085,7 +2092,7 @@ function drawMB(){const L=L6,x=mbOf(),p=petState(),k=lookS(p),t=still?0:performa
  L.box(0,0,57,9,0);L.line(0,9,56,9);L.line(3,2,53,2);L.line(3,6,53,6);L.line(2,3,2,5);L.line(54,3,54,5);const n=x.won?0:Math.ceil(51*x.hp/x.mx);if(n)L.box(3,3,n,3,1);L.line(0,41,56,41);L.show()}
 /* ---------- 月底大魔王：兩個人同時打，跑、跳、蹲、打、集氣、救人 ----------
    出招表用同一個種子算，兩支手機會同時看到同一招；有沒有被打到，各自的手機自己判斷，網路慢也公平 */
-const RW=100,RH=88,RG=75,RDK=18,RTRY=3,RHP=5,REN=6,L9=LCD($('#l9'),RW,RH,8);
+const RW=100,RH=88,RG=75,RDK=21,RTRY=3,RHP=5,REN=6,L9=LCD($('#l9'),RW,RH,8);
 // 每個月三招（第一招是牠的絕招）、怕哪兩種武器
 const RMV={1:['ball','drop','shot'],2:['quake','dash','wave'],3:['wind','drop','rain'],4:['ball','beam','shot'],5:['drop','dash','rain'],6:['beam','wave','ball'],7:['dash','ball','quake'],8:['suck','wind','beam'],9:['rain','wave','drop'],10:['dark','shot','beam'],11:['suck','dash','drop'],12:['shot','drop','quake']};
 const RWK={1:['sweep','stab'],2:['sing','fire'],3:['sweep','fire'],4:['bonk','slash'],5:['stab','sing'],6:['slash','bonk'],7:['bonk','slash'],8:['cast','sing'],9:['slash','stab'],10:['cast','fire'],11:['stab','sweep'],12:['fire','bonk']};
@@ -2116,7 +2123,7 @@ function raid(pr){const x=mbOf();if(x.won&&!pr)return;if(!pr&&!x.open)return;if(
  rdNew(pr);if(PL&&live&&mateUp()){gs({ri:{id:RD.id,pr:RD.pr,...rdMine()}});RD.real=1;const g=RD;setTimeout(()=>{if(RD==g&&g.ph=='wait'){rdBot(`${mate()}沒有回應，他的寵物來幫忙`)}},20000);RD.msg=`等${mate()}按「一起打」…`;rdGo0();raidSay()}else rdStart()}
 function rdBot(t){if(!RD)return;if(RD.real)gs({rq:RD.id});RD.real=0;if(t)toast(t);if(RD.ph=='wait')rdStart();else if(RD.ma)RD.ma.bot=1}
 const rdHp=x=>Math.max(6,x.hp);
-function rdStart(h0){const g=RD,p=rdPlan(g.id,g.x.q,g.bx);g.A=p.A;g.H=p.H;g.gx=g.pr?24:rdHp(g.x);g.h0=g.hp=Math.round(h0||g.gx*RDK);g.ph='cd';g.t=-3;g.lt=performance.now();g.ls=performance.now();g.msg=`怕${RWK[g.x.q].map(k=>RWP[k][0]).join('、')}！`;snd('mt'+g.x.q,0,1);rdGo0();raidSay()}
+function rdStart(h0){const g=RD,p=rdPlan(g.id,g.x.q,g.bx);g.A=p.A;g.H=p.H;g.gx=g.pr?21:rdHp(g.x);g.h0=g.hp=Math.round(h0||g.gx*RDK);g.ph='cd';g.t=-3;g.lt=performance.now();g.ls=performance.now();g.msg=`怕${RWK[g.x.q].map(k=>RWP[k][0]).join('、')}！`;snd('mt'+g.x.q,0,1);rdGo0();raidSay()}
 function rdGo0(){clearInterval(rdT);cancelAnimationFrame(rdF);let z=0;const g=RD,go=()=>{if(RD!=g){return false}const n=performance.now();if(n-z<28)return true;z=n;rdTick(n);return true};rdT=setInterval(()=>{if(!go())clearInterval(rdT)},40);const f=()=>{if(go())rdF=requestAnimationFrame(f)};rdF=requestAnimationFrame(f)}
 function rdTick(n){const g=RD;if(g.ph=='cd'||g.ph=='go'){let dt=Math.min(.5,(n-g.lt)/1000);g.lt=n;while(dt>0&&RD==g&&(g.ph=='cd'||g.ph=='go')){const s=Math.min(.033,dt);dt-=s;rdStep(s)}if(RD!=g)return;if(g.real){rdSend();if(n-g.ls>7000&&g.ma){rdBot(`${mate()}斷線了，他的寵物來幫忙`)}}}if(RD==g){const k=g.msg+g.ph+(g.me.en|0)+(rdSav()?1:0)+(rdOpp()?1:0);if(k!=g.sk){g.sk=k;raidSay()}drawRaid()}}
 /* 這一刻哪些地方會受傷：一個一個方框 [左,右,上,下,編號]，高度從地板往上算 */
@@ -2187,7 +2194,7 @@ function rdSend(f){const g=RD;if(!g?.real)return;const p=g.me,n=performance.now(
 function rdOn(g,nw){const s=RD;if(nw('ri')||nw('ro')||nw('rs'))upT=performance.now();
  if(nw('ri')){const i=g.ri;if(s?.ph=='wait'&&s.real&&!!s.pr==!!i.pr&&s.host){if(i.id<s.id)rdJoin(i)}else if(s?.ph=='cd'&&!s.real&&!!s.pr==!!i.pr)rdJoin(i);else if(s&&!/win|lose/.test(s.ph)||B&&!B.done)gs({rx:i.id});else{RI={...i,at:performance.now()};snd('call');const r=RI,t=`${mate()}找你一起${i.pr?'練習打':'打'}大魔王！`;setTimeout(()=>{if(RI==r){RI=null;$('#rdd').open&&$('#rdd').close();render()}},20000);if($('dialog[open]'))toast(t+'到打怪的大魔王那頁按一起打');else{$('#rdn').textContent=t;$('#rdd').showModal()}render()}}
  if(nw('rx')&&s?.ph=='wait'&&g.rx==s.id)rdBot(`${mate()}現在沒空，他的寵物來幫忙`);
- if(nw('ro')&&s?.ph=='wait'&&s.host&&g.ro.id==s.id){s.real=1;s.ma=Object.assign(rdPet(g.ro),{x:8,tx:8});const h=Math.round(Math.min(s.pr?24:rdHp(s.x),s.pr?24:+g.ro.hp||999)*RDK*1.25);gs({rg:{id:s.id,h0:h}});setTimeout(()=>{if(RD==s&&s.ph=='wait')rdStart(h)},110)}
+ if(nw('ro')&&s?.ph=='wait'&&s.host&&g.ro.id==s.id){s.real=1;s.ma=Object.assign(rdPet(g.ro),{x:8,tx:8});const h=Math.round(Math.min(s.pr?21:rdHp(s.x),s.pr?21:+g.ro.hp||999)*RDK*1.25);gs({rg:{id:s.id,h0:h}});setTimeout(()=>{if(RD==s&&s.ph=='wait')rdStart(h)},110)}
  if(nw('rg')&&s?.ph=='wait'&&!s.host&&g.rg.id==s.id)rdStart(+g.rg.h0||0);
  if(nw('rq')){if(RI?.id==g.rq){RI=null;$('#rdd').open&&$('#rdd').close();render()}if(s?.real&&g.rq==s.id&&/cd|go|wait/.test(s.ph)){s.real=0;if(s.ph=='wait')return rdStart();if(s.ma){s.ma.bot=1;toast(`${mate()}先離開了，他的寵物繼續幫忙`)}}}
  if(nw('rs')&&s?.real&&s.ma&&g.rs.id==s.id){const m=g.rs,o=s.ma,n=k=>+m[k]||0,t=s.t;s.ls=performance.now();o.tx=Math.max(5,Math.min(s.bx,n('x')));o.v=n('v');if(o.v)o.f=o.v;o.dk=n('k');if(n('j')>o.nj){o.nj=n('j');o.j=t}if(n('a')>o.na){o.na=n('a');o.at=t}
