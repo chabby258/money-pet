@@ -1578,7 +1578,7 @@ const v0=()=>document.body.dataset.v,mateOn=()=>!!PL&&performance.now()-seenq<14
 const pA=()=>R.a?.find(o=>o.id==SEL.a&&!o.mt)||R.a?.find(o=>o.me),pB=()=>{const a=pA(),l=(R.a||[]).filter(o=>o!=a);return l.find(o=>o.id==SEL.b)||l.find(o=>o.mt==1)||l.find(o=>o.mt)||l[0]};
 // 下面那行字：說幾秒就換回「誰和誰、要玩什麼」
 function rsay(t,ms=3500){R.say=1;$('#rs').textContent=t;clearTimeout(RT);if(ms)RT=setTimeout(rline,ms)}
-function rline(){if(GMq||R.pl)return;R.say=0;const a=pA(),b=pB();$('#rs').textContent=INV?`${mate()}找你${PLY[INV.k][0]}！`:!b?`現在只有${cfg().name}。再養一隻，就能一起玩`:`${a.name}和${b.name}：${PLY[PK[SEL.k]][0]}`;rbtn()}
+function rline(){if(GMq||R.pl)return;R.say=0;const a=pA(),b=pB();$('#rs').textContent=INV?`${mate()}找你${INV.k=="ball"?"打":""}${PLY[INV.k][0]}！`:!b?`現在只有${cfg().name}。再養一隻，就能一起玩`:`${a.name}和${b.name}：${PLY[PK[SEL.k]][0]}`;rbtn()}
 function rbtn(){const g=GMq,p=g?.ph;$('#rkh').textContent=g&&p!='end'&&g.k=='ball'?'◀▶ 跑位':g&&p!='end'&&g.k=='pull'?'◀▶ 搖蘿蔔':'▲▼ 換寵物';$('#rka').textContent=INV&&!g?'一起玩':!g?'開始':p=='end'?'再一次':p=='go'?g.k=='race'?'衝':g.k=='pull'?'拔':'打':p=='wait'?'等等':'準備';$('#rkb').textContent=INV&&!g?'先不要':g?'不玩了':PT?.pet?'呼叫':'打招呼';$('#rkAb').classList.toggle('x2',$('#rka').textContent.length<3);$('#rkAb').classList.toggle('go',!calm&&!still&&(!!INV&&!g||p=='go'));$('#plM').hidden=!!g;const v=jget('mp-vis',null);$('#plM').textContent=PT?.pet?mateOn()?`${mate()}也在牧場！現在排球、賽跑、拔蘿蔔，是你們兩個真的在玩`:mateUp()?`${mate()}現在開著記帳本，按「呼叫」找他來牧場`:v&&v.d==today()?`今天${PT.pet.name||mate()+'的寵物'}來找過${cfg().name}：${v.l.map(k=>PLY[k]?.[0]).filter(Boolean).join('、')}`:`${mate()}也打開牧場的時候，排球、賽跑、拔蘿蔔會變成兩個人真的一起玩`:''}
 /* 兩支手機互相傳：寫在對方的 poke 底下，對方一離開就當作不在 */
 const gs=o=>{if(PL&&live)return FB.update(Object.fromEntries(Object.entries(o).map(([k,v])=>[`poke/${PL}/g/${k}`,v]))).catch(()=>{})};
@@ -1589,7 +1589,7 @@ function onG(g){const o=GG;GG=g||{};if(!o||!g)return;const nw=k=>g[k]&&JSON.stri
  rdOn(g,nw);cOn(g,nw);
  if(nw('on')){const was=mateOn();seenq=performance.now();if(!was){if(v0()=='ranch'){if(!GMq&&!R.pl&&!INV)rsay(`${mate()}也來牧場了！`);beat();snd('call');rbtn()}else if(performance.now()-hiT>6e5&&!RD&&!(B&&!B.done)){hiT=performance.now();toast(`${mate()}在牧場，去找牠玩吧`)}}}
  if(nw('up')||nw('on'))upT=performance.now();if(nw('dn')&&!nw('up'))upT=-9e9;if(nw('bye')&&!nw('on'))seenq=-9e9,rbtn();
- if(nw('inv')&&/^(ball|race|pull)$/.test(g.inv.k)){const i=g.inv;if(GMq?.ph=='wait'&&GMq.k==i.k){if(i.id<GMq.id){GMq.id=i.id;GMq.host=0;join(i)}}else if(GMq&&GMq.ph!='end'||RD||B&&!B.done){}else{if(GMq)gEnd();INV={...i,n:s(i.n)};snd('call');clearTimeout(INV.t);const me0=INV;setTimeout(()=>{if(INV==me0){INV=null;if(v0()=='ranch')rline()}},15000);if(v0()=='ranch')rline();else toast(`${mate()}找你${PLY[i.k][0]}，快到牧場！`)}}
+ if(nw('inv')&&/^(ball|race|pull)$/.test(g.inv.k)){const i=g.inv;if(GMq?.ph=='wait'&&GMq.k==i.k){if(i.id<GMq.id){GMq.id=i.id;GMq.host=0;join(i)}}else if(GMq&&GMq.ph!='end'||RD||B&&!B.done){}else{if(GMq)gEnd();INV={...i,n:s(i.n)};snd('call');clearTimeout(INV.t);const me0=INV;setTimeout(()=>{if(INV==me0){INV=null;if(v0()=='ranch')rline()}},15000);if(v0()=='ranch')rline();else toast(`${mate()}找你${i.k=="ball"?"打":""}${PLY[i.k][0]}，快到牧場！`)}}
  if(nw('ok')&&GMq?.ph=='wait'&&g.ok.id==GMq.id){opp(g.ok);cd()}
  if(nw('no')&&GMq?.ph=='wait'&&g.no==GMq.id){const k=GMq.k;gEnd();rsay(`${mate()}現在沒空，先跟牠的寵物玩`);setTimeout(()=>{if(!GMq&&v0()=='ranch')gNew(k,0)},1500)}
  if(!GMq?.real)return;if(nw('quit')&&g.quit==GMq.id&&GMq.ph!='end')return gDone(null,`${mate()}先離開了`);
