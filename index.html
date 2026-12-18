@@ -1949,10 +1949,10 @@ function strike(sup){pump();if(!B||B.done||B.st>2||B.ow||B.n2>0)return;
  else if(B.lv==2&&!B.mb&&!B.mad&&B.hp>0&&B.hp<=B.max/2){B.mad=1;B.msg='大魔王生氣了！線變快了'}
  if(B.hp<=0){B.done=1;B.fade=4;if(B.mo){B.k0=performance.now()+B.st*50;koLoop(koLen()+1100)}if(B.mb)mbl=0,putCfg({mb:{[B.mb.m]:{d:today()}}});drop();render()}say();
  if(B.max==1)snd('chest');else{snd(sup?'super':'h_'+wkind());if(B.crit&&!sup)snd('crit',1);if(B.done)snd('win',1);else if(B.ph!=ph0||B.mad&&!md||B.ag==1&&B.n2==16)snd('grow',1);else if(en0<EN()&&B.en>=EN())snd('full',1)}if(B.done&&B.loot)snd('loot',1)}
-// 寶物純隨機，跟花多少錢沒關係：每隻怪、寶箱、沒花錢的日子都是兩成五，月底大魔王一定掉；還沒有的才會掉，點心不會掉
+// 寶物純隨機，跟花多少錢沒關係：每隻怪、寶箱、沒花錢的日子都是三成五，月底大魔王一定掉；還沒有的才會掉，點心不會掉
 const DRY=5,dry=()=>cfg().dry??DRY,dryTx=n=>n>=DRY?'下一隻一定掉寶物':`再 ${DRY-n+1} 隻一定掉寶物`;
 function rollLoot(ch){const own=cfg().loot||{},left=Object.keys(LOOT).filter(k=>!own[k]&&LOOT[k][1]!='s');if(!left.length)return{};const n=dry();if(n<DRY&&Math.random()>=ch){putCfg({dry:n+1});return{dry:n+1}}const k=left[Math.random()*left.length|0];putCfg({dry:0,loot:{[k]:{d:today()}}});return{loot:k}}
-function drop(){const r=rollLoot((B.mb?1:.25)+(B.egg=='dot'&&B.s?.1:0));if(r.loot)B.loot=r.loot;else if(r.dry!=null)B.dry=r.dry}
+function drop(){const r=rollLoot((B.mb?1:.35)+(B.egg=='dot'&&B.s?.1:0));if(r.loot)B.loot=r.loot;else if(r.dry!=null)B.dry=r.dry}
 // 看單筆金額決定大小
 const big1=()=>cfg().m1||2000,big2=()=>cfg().m2||5000,lvOf=e=>e.t=='i'?0:e.a>=big2()?2:e.a>=big1()?1:0;
 /* 月底大魔王：每個月有記帳的每一天，自動扣牠 1 格血；最後三天決戰，隔月 3 號前都還能補打 */
@@ -2584,7 +2584,7 @@ hit(b,e){if(RD)return;if(B&&!B.done)strike();else if(!B?.lost&&!koing())hiAdv(e)
  btnB(){if(RD)return raidEnd();if(koing()){B.k0=1;say();return}if(B&&!B.done){const m=B.mb;B=null;if(m){tab('mb');toast('先撤退，決戰日都可以再來')}else{render();toast('跳過了，帳已經記好')}}else tab('cal')},
  nofight(){const on=skipDay();try{on?localStorage.removeItem(skipKey):localStorage.setItem(skipKey,today())}catch(e){}B=null;render();toast(on?'又可以打怪了':'今天記完帳不會跳打怪')},
  wear(b){const k=b.dataset.k,s=LOOT[k][1];putCfg({wear:{[s]:{v:wear(s)==k?'':k}}})},
- zero(){const d=today();if(zero[d])put(zero[d],null,d.slice(0,7));else{eat=10;put('z'+d,{d,z:1});const p=petState(),r=cfg().zd==d?{}:(putCfg({zd:d}),rollLoot(.25+(p.tp=='dot'&&p.s?.1:0)));if(r.loot)snd('loot');toast(r.loot?`今天沒花錢，${cfg().name}撿到${LOOT[r.loot][0]}！`:cfg().name+'也吃飽了')}},
+ zero(){const d=today();if(zero[d])put(zero[d],null,d.slice(0,7));else{eat=10;put('z'+d,{d,z:1});const p=petState(),r=cfg().zd==d?{}:(putCfg({zd:d}),rollLoot(.35+(p.tp=='dot'&&p.s?.1:0)));if(r.loot)snd('loot');toast(r.loot?`今天沒花錢，${cfg().name}撿到${LOOT[r.loot][0]}！`:cfg().name+'也吃飽了')}},
  type(b){if(b.dataset.t=='t'&&F.t!='t'&&!F.id){const A0=accs();if(A0.find(a=>a.id==F.ac)?.k=='card')F.ac=A0.find(a=>a.k=='bank')?.id||'cash'}F.t=b.dataset.t;paint()},close(){$('#dlg').close()},
  cat(b){F.c=b.dataset.id;if(F.more){F.more=0;return paint()}$$('#cats button').forEach(x=>x.setAttribute('aria-pressed',x==b));tips()},
  paybk(b){const k=b.dataset.k,q=accs().filter(a=>a.k==k),l=q.some(a=>a.id!='card')?q.filter(a=>a.id!='card'):q;if(!l.length)return A[k=='card'?'newcard':'newbank']();if(!l.some(a=>a.id==F.ac))F.ac=(l.find(a=>a.id==jget('mp-'+k,''))||l[0]).id;paint()},
