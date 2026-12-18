@@ -2693,6 +2693,13 @@ $('#fo').addEventListener('submit',async e=>{e.preventDefault();let o;try{o=JSON
 $('#fc').addEventListener('submit',e=>{e.preventDefault();const n=$('#cname').value.trim();if(!n)return;$('#cdlg').close();putCfg({cats:{['my-'+Date.now().toString(36)]:{n,i:N.i,t:N.t}}});toast('新分類加好了')});
 const roll=()=>{const t=today();if(t!=last){B=null;if(day==last){day=t;ym=t.slice(0,7)}last=t;render()}};
 document.addEventListener('visibilitychange',roll);setInterval(roll,60000);
+/* 放在主畫面開的時候，手機常常只是叫回舊的畫面，不會重新載入。所以每次回來都問一下網站有沒有新版 */
+let nvT=-9e9,nvN='';const nvB=()=>GMq||RD||B||CE||R.pl||$('dialog[open]')||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'');
+async function nvC(back){if(document.hidden||location.protocol!='https:'&&!window.UPT||!back&&performance.now()-nvT<24e4)return;nvT=performance.now();try{const r=await fetch('./',{method:'HEAD',cache:'no-store'}),v=r.ok&&r.headers.get('last-modified'),n=Date.parse(v),o=Date.parse(document.lastModified);if(!(n>o+2000))return;
+ let t='';try{t=sessionStorage.getItem('mp-up')||''}catch(e){}
+ if(back&&t!=v&&!nvB()&&/^(day|ranch)$/.test(v0())){try{sessionStorage.setItem('mp-up',v)}catch(e){return nvS(v)}return location.reload()}nvS(v)}catch(e){}}
+function nvS(v){if(GMq||RD||B||CE||nvN==v&&!$('#toast').hidden)return;nvN=v;toast('有新版本');const u=document.createElement('button');u.textContent='更新';u.onclick=()=>location.reload();$('#toast').append(u);clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,15000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)nvC(1)});addEventListener('pageshow',e=>{if(e.persisted)nvC(1)});setInterval(nvC,60000);setTimeout(nvC,4000);
 $$('[data-ic]:not([data-ic=toy])').forEach(x=>x.src=ic(x.dataset.ic));toyIc(document.body.dataset.sh);render();open();addEventListener('pageshow',e=>{if(e.persisted&&!me)login()});if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
