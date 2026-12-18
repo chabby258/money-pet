@@ -1531,7 +1531,7 @@ Object.assign(SP,{cookie:'.KKK./KK.KK/K.KKK/KKK.K/.KKK.'.split('/')},Object.from
 const menuSay=()=>{const p=petState();$('#mood').textContent=line=sel<0?'':MENU[sel][1]+(sel==0?`，還有 ${cook()} 塊`:sel==4&&p.s?`，會${[...TRICK].reverse().find(t=>ate()>=t[0])[1]}`:'');if(sel<0)render();else drawPet()};
 // 三顆按鍵：選、確定、取消；玩猜左右時變成左和右
 function kbtn(i){if(petState().P.none)return pickDlg();lk=performance.now();if(kn<3){kn++;try{localStorage.setItem('doodle-kb',kn)}catch(e){}}if(G3){if(i!=1)guess(i?1:-1);return}if(act){act='';line=''}if(i==0){sel=(sel+1)%MENU.length;return menuSay()}if(i==2){sel=-1;return menuSay()}if(sel<0)return A.add($('#toy'));play1(MENU[sel][0])}
-function tapScr(e){if(petState().P.none)return pickDlg();const c=$('#l1').getBoundingClientRect(),x=(e.clientX-c.left)/c.width*50,y=(e.clientY-c.top)/c.height*40;lk=performance.now();if(G3)return guess(x<25?-1:1);if(y<11&&e.detail){sel=Math.max(0,Math.min(4,x/10|0));drawPet();return play1(MENU[sel][0])}if(NH&&NHT[NH.k]&&performance.now()-NH.t<xT(5)+XD[NH.k])return cry(lookS(petState()));if(Math.random()<(NH?.45:.65)&&nhGo())return;NH=null;play1('pat')}
+function tapScr(e){if(petState().P.none)return pickDlg();const c=$('#l1').getBoundingClientRect(),x=(e.clientX-c.left)/c.width*50,y=(e.clientY-c.top)/c.height*40;lk=performance.now();if(G3)return guess(x<25?-1:1);if(y<11&&e.detail){sel=Math.max(0,Math.min(4,x/10|0));drawPet();return play1(MENU[sel][0])}if(!NH&&Math.random()<.25&&nhGo())return;NH=null;play1('pat')}
 const pick1=a=>a[Math.random()*a.length|0];
 function chat(){const ft=fest(today());if(ft&&Math.random()<.5)return ft.m;const e=S.filter(e=>e.d==today()&&e.t=='e'),n=ate(),b=[...e].sort((a,b)=>b.a-a.a)[0],v=[`${e.length?`今天吃了 ${e.length} 筆，好飽`:'今天還沒吃東西耶'}`,'嘿嘿，再摸一下','你今天也辛苦了'];if(b)v.push(`最大口的是${catOf(b).n}！`,`${catOf(b).n}的味道，不錯`);if(cook())v.push(`聞到餅乾了，有 ${cook()} 塊`);const nx=TRICK.find(t=>t[0]>n);if(nx)v.push(`再吃 ${nx[0]-n} 塊餅乾，我就會${nx[1]}`);return pick1(v)}
 function play1(k){const p=petState();if(p.P.none)return pickDlg();if(k=='dress'){sel=-1;line='';menuSay();return LATE.dress()}
@@ -1559,16 +1559,13 @@ function drawAct(L,p,k){const w=wd(k),H=SP[k].length,fr=at%2,c=20-(w>>1),y=29-H;
 const BGV=.87;
 const SIL={},sil=n=>SIL[n]??=(()=>{const R=SP[n],H=R.length,W=wd(n),seen=new Set,st=[[-1,-1]];while(st.length){const[x,y]=st.pop(),k=x+','+y;if(seen.has(k)||x<-1||y<-1||x>W||y>H||/[Kho]/.test(R[y]?.[x]||''))continue;seen.add(k);st.push([x+1,y],[x-1,y],[x,y+1],[x,y-1])}const I=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!seen.has(x+','+y))I.push([x,y]);return I})();
 const halo=(n,x,y)=>{for(const[i,j]of sil(n))for(const[a,b]of[[1,0],[-1,0],[0,-1]])if(y+j<29)L1.dim(x+i+a,y+j+b,.3);for(const[i,j]of sil(n))L1.dot(x+i,y+j,0)};
-/* 首頁點寵物也會靠近：臉貼到螢幕上，或是對方的寵物跑過來找牠 */
-let NH=null,nhL='';const NHT={nuz:'跑來蹭蹭{}',smk:'跑來親了{}一下！',sec:'跑來跟{}講悄悄話',nap:'跑來靠著{}睡著了'};
-function nhGo(){const p=petState();if(p.P.none)return false;const q=PT?.pet,fk=q?lookS2(q):null,has=fk&&SP[fk],l=(has&&Math.random()<.65?['nuz','smk','sec','nap']:['big','kiss','knock']).filter(k=>k!=nhL),k=pick1(l),now=performance.now(),nm=cfg().name;nhL=k;act='';hop=eat=0;
- NH={k,t:now,n:5,ms:NHT[k]?xMs(k,5,5):RXM[k],mine:lookS(p),fk};const s=NHT[k]?q.name+NHT[k].replace('{}',nm):nm+pick1(rxW({stay:!p.s},k));line=s;$('#mood').textContent=s;snd('step');
- const me=NH;for(const[ms,q]of{kiss:[[1150,'pat']],knock:[[700,'grb'],[950,'grb'],[1200,'grb']],...Object.fromEntries(Object.entries({smk:[[650,'pat'],[1320,'jump']],nuz:[[640,'pat']],sec:[[1960,'find']],nap:[[200,'duck']]}).map(([k,l])=>[k,[...[0,1,2,3,4].map(i=>[XA+(i+.88)*XH,'step']),...l.map(([a,c])=>[xT(5)+a,c])]]))}[k]||[])setTimeout(()=>{if(NH==me&&v0()=='day')snd(q)},ms);
+/* 首頁點自己的寵物，偶爾會湊到螢幕前面。首頁只有自己的寵物，對方的只在牧場 */
+let NH=null,nhL='';
+function nhGo(){const p=petState();if(p.P.none)return false;const k=pick1(['big','kiss','knock'].filter(k=>k!=nhL)),now=performance.now();nhL=k;act='';hop=eat=0;
+ NH={k,t:now,ms:RXM[k],mine:lookS(p)};const s=cfg().name+pick1(rxW({stay:!p.s},k));line=s;$('#mood').textContent=s;snd('step');
+ const me=NH;for(const[ms,q]of{kiss:[[1150,'pat']],knock:[[700,'grb'],[950,'grb'],[1200,'grb']]}[k]||[])setTimeout(()=>{if(NH==me&&v0()=='day')snd(q)},ms);
  quick1(drawPet,NH.ms);setTimeout(()=>{if(NH!=me)return;NH=null;if(sel<0)line='';if(v0()=='day')render()},NH.ms+90);return true}
-function drawNH(){const n=NH,L=L0,now=performance.now(),t=now-n.t,G=32,p=petState(),sm=SP[n.mine],w=wd(n.mine),h=sm.length;L.clear();if(wear('g')&&SP[wear('g')])L.sp(wear('g'),0,9,{v:BGV});
- if(!NHT[n.k]){frame(L1,p);rxFace(L,{k:n.mine,y:G+1,rx:{k:n.k,t:n.t,x:7,d:1}},now,{W:50,H:41,s:2,by:n.k=='kiss'?43:44});return L.show()}
- const wf=wd(n.fk),hf=SP[n.fk].length,x=Math.max(1,(50-w-wf)>>1),to=xTo(n.fk,n.mine,x,1),q=xPose(n.k,t,5,5),z=q.b.z,fx=Math.round(52+(to-52)*(z>1?2-z:z)),G1=G+1;
- xPut(L,n.mine,x,G1-q.f.y,q.f.f<0,q.f.l,q.f.s);xPut(L,n.fk,fx,G1-q.b.y,q.b.f>0,-q.b.l,q.b.s);xFx(L,q.fx,to+xpd(n.fk)-1.5,G1-hf-q.b.y,G1-h-q.f.y,x+w/2,9);frame(L1,p);return L.show()}
+function drawNH(){const n=NH,L=L0,now=performance.now(),p=petState();L.clear();if(wear('g')&&SP[wear('g')])L.sp(wear('g'),0,9,{v:BGV});frame(L1,p);rxFace(L,{k:n.mine,y:33,rx:{k:n.k,t:n.t,x:7,d:1}},now,{W:50,H:41,s:2,by:n.k=='kiss'?43:44});return L.show()}
 /* 牧場放著不點，過一陣子牠們也會自己去找對方 */
 let rxA=0;function rxAuto(){const now=performance.now();if(GMq||R.pl||INV||still||!R.a||now<rxA||mateOn()&&me>PL||$('dialog[open]')||R.a.some(o=>o.go||rxOn(o,now)))return;rxA=now+14e3+Math.random()*1e4;const m=R.a.find(o=>o.me),q=R.a.find(o=>o.mt==1);if(!m||!q)return;const[b,f]=Math.random()<.5?[m,q]:[q,m],k=pick1(['nuz','smk','sec','nap','chs'].filter(k=>k!=rxN));b.tj=now;b.w=6;rxSet(b,k,f,1);rsay(b.rx.say=b.name+pick1(rxW(b,k)).replace('{}',f.name));rxTell(b,b.rx.say);quick1(drawRanch,(b.rx.ms||RXM[k])+300)}
 function drawPet(){if(NH&&!act&&performance.now()-NH.t<NH.ms)return drawNH();let L=L1;const p=petState(),k=look(p),hh=new Date().getHours(),sleep=p.s&&(hh>=23||hh<6)&&!eat&&!hop;L.clear();{const f=fest(today());if(f)deco(L,f.deco);else if(wear('g')&&SP[wear('g')]&&act!='ask'&&act!='show'){L0.sp(wear('g'),0,9,{v:BGV});L={...L1,bg:1,sp:(n,x,y,o)=>{if(n==k&&!o?.flip){halo(n,x,y);L1.sp(n,x,y,o)}else L1.sp(n,x,y,{mask:1,...o})}}}}if(act)return drawAct(L,p,k);
