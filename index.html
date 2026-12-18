@@ -1903,7 +1903,8 @@ let rxL='';function rxGo(b){const now=performance.now();b.tc=now-(b.tl||-9e9)<19
 const RXN={big:['湊過來看你！','整張臉貼上來了！'],kiss:['親了你一下！啾～'],knock:['跑來敲螢幕：叩叩叩！'],nuz:['跑去蹭蹭{}','跟{}擠在一起'],smk:['跑去親了{}一下！'],sec:['跟{}講悄悄話'],nap:['靠著{}睡著了'],chs:['追著{}跑！']};
 Object.assign(RXM,{big:2600,kiss:2600,knock:2400,nuz:2600,smk:2400,sec:2600,nap:3400,chs:3000});Object.assign(RXS,{big:'step',kiss:'step',knock:'step',nuz:'step',smk:'step',sec:'step',nap:'step',chs:'jump'});
 const rxS=(b,ms,s)=>{const t=b.tj;setTimeout(()=>{if(b.tj==t&&v0()=='ranch'&&!GMq&&!R.pl)snd(s,0,1)},ms)};
-function rxNear(b){const f=R.a.filter(o=>o!=b&&!o.go&&!rxOn(o,b.tj)).sort((p,q)=>Math.hypot(p.x-b.x,p.y-b.y)-Math.hypot(q.x-b.x,q.y-b.y))[0],l=['big','kiss','knock',...(f?['nuz','smk','sec','nap',...(f.stay?[]:['chs'])]:[])].filter(k=>k!=rxN);return[l[Math.random()*l.length|0],f]}
+// 大多是去找對方的寵物：我的找他的、他的找我的；找誰、做什麼都是隨機
+function rxNear(b){const F=R.a.filter(o=>o!=b&&!o.go&&!rxOn(o,b.tj)).sort((p,q)=>Math.hypot(p.x-b.x,p.y-b.y)-Math.hypot(q.x-b.x,q.y-b.y)),o=F.filter(o=>!!o.mt!=!!b.mt),z=o.find(o=>o.mt==1||o.me)||o[0],f=z&&Math.random()<.85?z:F[0],l=(f&&Math.random()<.75?['nuz','smk','sec','nap',...(f.stay?[]:['chs'])]:['big','kiss','knock']).filter(k=>k!=rxN);return[l[Math.random()*l.length|0],f]}
 let rxN='';function rxSet(b,k,f){const now=b.tj;rxN=k;b.rx={k,t:now,x:b.x,y:b.y,d:b.dx};for(const[ms,s]of{kiss:[[1150,'pat']],knock:[[700,'grb'],[950,'grb'],[1200,'grb']],smk:[[1100,'pat']],nuz:[[900,'pat']],sec:[[1700,'find']],nap:[[1200,'duck']]}[k]||[])rxS(b,ms,s);
  if(RXN[k][0].includes('{}')){const wb=wd(b.k),wf=wd(f.k),sd=b.x+wb/2<=f.x+wf/2?f.x-wb+2>=1?-1:1:f.x+wf+wb-2<=R.W-1?1:-1;b.rx.f=f;b.rx.sd=sd;b.rx.to=sd<0?f.x-wb+2:f.x+wf-2;f.tj=now;f.w=6;if(k!='chs')f.dx=sd;f.rx={k:'w',a:k,t:now,x:f.x,y:f.y,ms:RXM[k],d:f.dx}}}
 const rxC=(o,r,a)=>{const w=wd(o.k),A=(R.W-w-4)/2,c=2+A,q=Math.asin(Math.max(-1,Math.min(1,(r.x-c)/A)));return[c+A*Math.sin(q+a),Math.cos(q+a)]};
