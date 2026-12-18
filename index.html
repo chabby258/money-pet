@@ -1564,12 +1564,12 @@ const SIL={},sil=n=>SIL[n]??=(()=>{const R=SP[n],H=R.length,W=wd(n),seen=new Set
 const halo=(n,x,y)=>{for(const[i,j]of sil(n))for(const[a,b]of[[1,0],[-1,0],[0,-1]])if(y+j<29)L1.dim(x+i+a,y+j+b,.3);for(const[i,j]of sil(n))L1.dot(x+i,y+j,0)};
 /* 首頁點寵物：跟老電子雞一樣只有兩格動畫。點一下開心，一直戳就搖頭，睡覺時翻身；牧場那些反應不放這裡 */
 let tpN=0,tpT=-9e9;function tapPet(){const p=petState(),now=performance.now(),hh=new Date().getHours(),nm=cfg().name;tpN=now-tpT<3500?tpN+1:1;tpT=now;
- if(p.s&&(hh>=23||hh<6))return go('roll',6,'翻個身，繼續睡');
+ if(p.s&&hh<6)return go('roll',6,'翻個身，繼續睡');
  if(tpN>=4){tpN=0;return go('nope',7,p.s?pick1(['不要一直戳啦！',`${nm}搖搖頭`]):'蛋搖了搖，好像在說不要')}
  go('yay',8,p.s?chat():'蛋亮了一下，好像很開心！')}
 /* 牧場放著不點，過一陣子牠們也會自己去找對方 */
 let rxA=0;function rxAuto(){const now=performance.now();if(GMq||R.pl||INV||still||!R.a||now<rxA||mateOn()&&me>PL||$('dialog[open]')||R.a.some(o=>o.go||rxOn(o,now)))return;rxA=now+14e3+Math.random()*1e4;const m=R.a.find(o=>o.me),q=R.a.find(o=>o.mt==1);if(!m||!q)return;const[b,f]=Math.random()<.5?[m,q]:[q,m],k=pick1(['nuz','smk','sec','nap','chs'].filter(k=>k!=rxN));b.tj=now;b.w=6;rxSet(b,k,f,1);rsay(b.rx.say=b.name+pick1(rxW(b,k)).replace('{}',f.name));rxTell(b,b.rx.say);quick1(drawRanch,(b.rx.ms||RXM[k])+300)}
-function drawPet(){let L=L1;const p=petState(),k=look(p),hh=new Date().getHours(),sleep=p.s&&(hh>=23||hh<6)&&!eat&&!hop;L.clear();{const f=fest(today());if(f)deco(L,f.deco);else if(wear('g')&&SP[wear('g')]&&act!='ask'&&act!='show'){L0.sp(wear('g'),0,9,{v:BGV});L={...L1,bg:1,sp:(n,x,y,o)=>{if(n==k&&!o?.flip){halo(n,x,y);L1.sp(n,x,y,o)}else L1.sp(n,x,y,{mask:1,...o})}}}}if(act)return drawAct(L,p,k);
+function drawPet(){let L=L1;const p=petState(),k=look(p),hh=new Date().getHours(),sleep=p.s&&hh<6&&!eat&&!hop;L.clear();{const f=fest(today());if(f)deco(L,f.deco);else if(wear('g')&&SP[wear('g')]&&act!='ask'&&act!='show'){L0.sp(wear('g'),0,9,{v:BGV});L={...L1,bg:1,sp:(n,x,y,o)=>{if(n==k&&!o?.flip){halo(n,x,y);L1.sp(n,x,y,o)}else L1.sp(n,x,y,{mask:1,...o})}}}}if(act)return drawAct(L,p,k);
  const w=wd(k),fr=still?0:T%2,busy=eat||sleep||hop;let x=busy||still?2:2+Math.abs((T>>1)%14-7),y=29-SP[k].length;
  if(hop)y-=fr?3:0;if(!p.s){x+=4+(fr&&p.n?1:0)}
  const mk=p.P.none?'':wear('m'),up=Math.min(mup(mk),Math.max(0,y-5));if(mk){x=Math.max(x,(wd(mk)+1>>1)-4-(w>>1));y-=up;if(L.bg)halo(mk,Math.round(x+w/2-wd(mk)/2),29-SP[mk].length-(hop&&fr?3:0))}
