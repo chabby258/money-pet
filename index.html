@@ -1564,7 +1564,7 @@ function pgPlay(k,p){const nm=cfg().name;
  // 摸摸：每天喜歡被摸的地方不一樣，找到了今天就都會很開心
  if(cfg().p5==today()){trI=Math.min(trI,trN()-1);return pgGo({k:'tk'},`要看牠表演什麼？${TRICK[trI][1]}　${trI+1} / ${trN()}`)}
  pgGo({k,n:0},'今天想被摸哪裡？頭、肚子還是腳')}
-function pgTrick(p,t){if(!p.s)return go('yay',8,t);const i=pick1(TRICK.map((t,i)=>i).filter(i=>ate()>=TRICK[i][0]));go(TRA[i],i==5?10:8,t)}
+function pgTrick(p,t){if(!p.s)return go('yay',8,t);const i=pick1(TRICK.map((t,i)=>i).filter(i=>ate()>=TRICK[i][0]));trGo(i,t)}
 function pgPat(i){const p=petState(),g=CARE,nm=cfg().name;if(g.k!='pat'||g.rt&&performance.now()-g.rt<700)return;g.rt=performance.now();g.r=i;g.n++;if(i==spotOf()){const t=g.n==1?`一次就猜中！今天最喜歡被摸${SPOT[i]}`:`找到了！今天最喜歡被摸${SPOT[i]}`;CARE=null;clearInterval(pgT);paintPl();putCfg({p5:today()});pgTrick(p,t);return cMark('pat')}
  snd(i==1?'jump':'no');pgSay(p.s?[['頭毛亂掉了啦，換一個地方'],['哈哈好癢，不是這裡'],['踢了一下！腳不行']][i][0]:['蛋的上面涼涼的，不是這裡','蛋晃了一下，好像不是','蛋差點滾走，不是這裡'][i])}
 function pgDrop(){const g=CARE;if(g.f)return;g.f=performance.now();snd('tap');pgSay('丟！')}
@@ -1586,7 +1586,7 @@ function drawPG(L,p,k){if(DEEP[CARE.k])return drawDeep(L,p,k);const g=CARE,w=wd(
   const i=a<900?g.r:(n/700|0)%3,Y=y+[H*.15,H*.55,H*.9][i]|0,X=c+w+3+(fr?1:0);['..KK','.KKK','KKKK','.KKK','..KK'].forEach((r,j)=>[...r].forEach((q,x)=>{if(q=='K')L.dot(X+x,Y-2+j)}));if(a<600){const z=g.r===0?'drop':g.r===1?'note':'rxm';L.sp(z,c-7,Math.max(5,y))}}
  frame(L,p)}
 /* 第二層：餅乾可以餵、可以讓牠出門；遊戲有三種；洗澡會遇到跳蚤；摸摸可以點把戲；蛋是敲敲蛋 */
-const TRA=['hop','spin','dance','run','flip','magic','sing','dead'],trN=()=>TRICK.filter(t=>ate()>=t[0]).length,pgCk=n=>{const P=cfg().pet;if(n&&P)putCfg({pet:{...P,cw:(P.cw||0)+n}})};
+const TRA=['t0','t1','t2','t3','t4','t5','t6','t7'],trN=()=>TRICK.filter(t=>ate()>=t[0]).length,pgCk=n=>{const P=cfg().pet;if(n&&P)putCfg({pet:{...P,cw:(P.cw||0)+n}})};
 Object.assign(SP,Object.fromEntries(Object.entries({h_sc:'.K...K.../.KK.KK.../..K.K..../..KKK..../.K...KKK./K......K./K.KKK..K./K......K./.KKKKKK..',h_st:'........./........./.KKKKKKK./K.K.K.K.K/K.K.K.K.K/K.......K/K.KKKK..K/K.......K/.KKKKKKK.',h_pa:'..K.K.K../.K.K.K.K./.K.K.K.K./.K.K.K.K./.K.....KK/K.......K/K......K./.K....K../..KKKK...',envl:'KKKKKKKKK/KK.....KK/K.K...K.K/K..K.K..K/K...K...K/K.......K/KKKKKKKKK',door:'.KKKKKKK./K.......K/K.KKKKK.K/K.K...K.K/K.K...K.K/K.KKKKK.K/K.......K/K.....K.K/K.......K/K.......K/K.......K',osign:'........K......../.......K.K......./KKKKKKKKKKKKKKKKK/K...............K/K.KKK.K.K.KKK...K/K.K.K.K.K..K....K/K.K.K.K.K..K....K/K.KKK.KKK..K....K/K...............K/KKKKKKKKKKKKKKKKK',flea:'K.K/KKK/K.K'}).map(([k,v])=>[k,v.split('/')])));
 // 出門：花 3 塊餅乾，一個小時後帶一個故事回來
 const OUTMS=36e5,OUTC=3,TALE=[['在公園跟鴿子搶麵包','鴿子贏了'],['排隊買雞蛋糕','排到牠剛好賣完，老闆送牠一個邊邊'],['在圖書館睡著了','被阿姨蓋了一條小毯子'],['坐公車坐過站','在終點站看到很漂亮的夕陽'],['在河邊練習打水漂','最高紀錄：一下'],['幫阿嬤拿菜','阿嬤一直說牠好乖'],['跟便利商店的門玩了很久','叮咚、叮咚、叮咚'],['想去看海','走到一半覺得好遠，改去看水溝'],['撿到一片形狀像愛心的葉子','一路捧回來，有點皺了'],['在夾娃娃機前面看了很久','什麼都沒夾，只是覺得自己很像'],['參加了別人的野餐','吃到一顆草莓'],['遇到一隻很兇的狗','最後變成朋友'],['在草地上滾來滾去','全身都是草，記得幫牠洗澡'],['迷路了','跟著香味走，走到麵包店'],['爬上小山坡大叫你的名字','有回音，牠嚇了一跳'],['跟影子賽跑','平手'],['幫螞蟻搬餅乾屑','螞蟻隊長跟牠敬禮'],['在雨裡跳水坑','開心到忘記回家'],['想幫你買禮物','發現自己沒有錢包'],['跟{}約在巷口','兩個一起看了一個小時的雲'],['在路上遇到{}','兩個都假裝很忙'],['跟{}比賽誰先眨眼','牠輸了，不服氣'],['偷偷去看你上班','你沒發現，牠很得意'],['坐在長椅上等你','等一等就睡著了']];
@@ -1608,7 +1608,7 @@ let pgCkLate=0,trI=0;
 // 敲敲蛋：牠敲幾下，你就敲幾下
 function knNew(r){const g=CARE;g.r=r;g.n=1+r+(Math.random()*3|0);g.t0=performance.now()+500;g.c=0;g.i=0;g.ph=0;pgSay(['蛋裡面有人在敲…聽聽看敲幾下','又敲了，這次幾下','最後一次，仔細聽'][r])}
 function knHit(){const g=CARE;if(g.ph!=1)return;g.c++;g.lt=g.jt=performance.now();snd('poke')}
-function trickGo(){const n=trN(),i=trI,oops=n>1&&Math.random()<.12,j=oops?(i+1+(Math.random()*(n-1)|0))%n:i;CARE=null;pgEnd(TRA[j],j==5?10:9,oops?`聽錯了！變成${TRICK[j][1]}`:pick1([`${TRICK[j][1]}！`,`${TRICK[j][1]}，厲害吧`,`看我${TRICK[j][1]}！`]),'pat')}
+function trickGo(){const n=trN(),i=trI,oops=n>1&&Math.random()<.12,j=oops?(i+1+(Math.random()*(n-1)|0))%n:i;CARE=null;cMark('pat');trGo(j,oops?`聽錯了！變成${TRICK[j][1]}`:pick1([`${TRICK[j][1]}！`,`${TRICK[j][1]}，厲害吧`,`看我${TRICK[j][1]}！`]))}
 const DEEP={ck:{lab:()=>['丟餅乾','出門玩','不玩了'],key:i=>i==2?pgStop():i==1?outGo():pgFeed(),tap:x=>x<25?pgFeed():outGo()},
  gm:{lab:()=>['猜左右','猜拳','比大小'],key:i=>{if(i==0){CARE=null;clearInterval(pgT);G3={r:0,w:0};gPeek();return paintPl()}if(i==1){pgGo({k:'rps',r:0,wn:0},'看牠在想什麼，停比較久的就是牠要出的');rpsNew();return}pgGo({k:'hl',n:0},'下一個數字會比較大還是比較小？1 到 9');hlNew(1)},tap:x=>DEEP.gm.key(x<17?0:x<33?1:2)},
  rps:{lab:()=>['剪刀','石頭','布'],key:i=>rpsHit(i),tap:x=>rpsHit(x<17?0:x<33?1:2)},hl:{lab:()=>['比較小','',"比較大"],key:i=>i!=1&&hlHit(i?1:-1),tap:x=>hlHit(x<25?-1:1)},
@@ -1636,17 +1636,61 @@ function gPeek(){const g=G3,r=Math.random()<.5?-1:1;g.d=r;const l=g.r<2?[r,r,r,-
 function guess(d){if(!G3||act!='ask')return;const r=G3.d;G3.r++;const y=r==d;if(y)G3.w++;G3.y=y;go('show',5,y?pick1(['對！','猜對了！被你看穿了','對！眼睛真利']):pick1(['錯～牠在偷笑','錯～被騙了吧','錯！牠好得意']));paintPl()}
 function actEnd(){if(act=='show'){if(G3.r<3){gPeek();paintPl();return}const w=G3.w,nm=cfg().name;G3=null;paintPl();go(w>1?petState().s?'dance':'yay':'haha',8,w>2?'三題全對！贏兩塊餅乾！':w>1?'猜對 2 題，贏一塊餅乾！':w?`只對 1 題，${nm}贏了！`:`全錯！${nm}笑到打滾`);if(w>1){const P=cfg().pet;putCfg({pet:{...P,cw:(P.cw||0)+w-1}})}cMark('game');return}if(pgG){pgG=0;return go('gift',11,'五件事都陪牠做了，牠送你一塊餅乾！')}act='';line='';if(sel>=0)menuSay();else render()}
 const paintPl=()=>{const q=!!G3,g=CARE?{snack:['丟','丟','不玩了'],pat:SPOT,bath:CARE.F?['抓',CARE.c?'沖水':'抓','抓']:['搓左邊',CARE.c?'沖水':'搓一搓','搓右邊']}[CARE.k]||DEEP[CARE.k].lab():0;['選','確定','取消'].forEach((n,i)=>{$('#kb'+i).textContent=g?g[i]:q?['◀ 左','猜','右 ▶'][i]:n})};
-function drawAct(L,p,k){if(act=='pg')return CARE?drawPG(L,p,k):(act='',drawPet());const w=wd(k),H=SP[k].length,fr=at%2,c=20-(w>>1),y=29-H;const hearts=n=>{for(let i=0;i<n;i++)L.sp('heart',[2,33,5,30][i],[12,9,4,17][i]+(fr?1:0))};
+/* 八種把戲：身體真的會蹲、拉長、歪、轉身、倒下；每一招有自己的道具。全部從那隻寵物自己的點點變形出來 */
+Object.assign(SP,Object.fromEntries(Object.entries({t_mic:'.KKK./KhKhK/KKhKK/KhKhK/.KKK./..K../..K../..K../..K../..K../..K../..K../KKKKK',t_ball:'....K..../....K..../..KKKKK../.KhKhKhK./KhKKhKKhK/KKhKKhKKK/KhKKhKKhK/.KhKhKhK./..KKKKK..',t_hat:'.KKKKKKK./.KKKKKKK./.KKKKKKK./.KKKKKKK./.K.....K./.KKKKKKK./KKKKKKKKK',t_star:'..K../..K../KKKKK/.KKK./.K.K.',t_st1:'K.K/.K./K.K',t_gho:'..KKKK../.K....K./K......K/K.K..K.K/K......K/K..KK..K/K......K/K.K..K.K/.K.KK.K.',t_halo:'.KKKK./K....K/.KKKK.',t_flag:'KKKKK/KK.KK/K.K.K/KKKKK/K..../K..../K..../K..../K..../K..../K..../K..../K....',t_10:'KKKKKKKKKKK/K.........K/K..K.KKK..K/K.KK.K.K..K/K..K.K.K..K/K..K.K.K..K/K..K.KKK..K/K.........K/KKKKKKKKKKK/.....K...../.....K.....'}).map(([k,v])=>[k,v.split('/')])));
+let trT0=0,trZ=0,trB=-1;const TRD=[3.2,4.4,5,4.4,4.2,5.2,5,6],trGo=(i,t)=>{trT0=performance.now();trZ=0;trB=-1;go(TRA[i],40,t);quick1(drawPet,TRD[i]*1e3+200)},
+ trS=(n,s)=>{if(n>trB){trB=n;snd(s)}},
+ tBk=(k,w=wd(k),h=SP[k].length)=>{w=Math.max(5,Math.round(w));const n=k+'|b'+w+','+h;SP[n]??=(()=>{const W=wd(k),H=SP[k].length,f=new Set(sil(k).map(p=>p+'')),on=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&f.has(Math.round(x*(W-1)/(w-1))+','+Math.round(y*(H-1)/(h-1)));return Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>on(x,y)&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>!on(x+a,y+b))?'K':'.').join(''))})();return n},
+ tSc=(k,w,h)=>{w=Math.max(4,Math.round(w));h=Math.max(3,Math.round(h));const n=k+'|s'+w+','+h;SP[n]??=(()=>{const R=SP[k],W=wd(k),H=R.length;return Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>R[Math.round(y*(H-1)/(h-1))]?.[Math.round(x*(W-1)/(w-1))]||'.').join(''))})();return n},
+ tLn=(k,d)=>{if(!d)return k;const n=k+'|l'+d;SP[n]??=(()=>{const R=SP[k],W=wd(k),H=R.length,a=Math.abs(d);return R.map((r,y)=>{const s=Math.round((H-1-y)/(H-1)*a),q=d>0?s:a-s;return'.'.repeat(q)+r.padEnd(W,'.')+'.'.repeat(a-q)})})();return n},
+ tRt=(k,q)=>{q=(q%4+4)%4;if(!q)return k;const n=k+'|r'+q;SP[n]??=(()=>{const W=wd(k),R=SP[k].map(r=>r.padEnd(W,'.')),H=R.length;return q==2?[...R].reverse().map(r=>[...r].reverse().join('')):Array.from({length:W},(_,i)=>Array.from({length:H},(_,j)=>q==1?R[H-1-j][i]:R[j][W-1-i]).join(''))})();return n};
+function drawTrick(L,p,k){const t=(performance.now()-trT0)/1e3,i=TRA.indexOf(act),D=TRD[i],w=wd(k),H=SP[k].length,S=(n,x,b,o)=>L.sp(n,Math.round(x-wd(n)/2),Math.round(b-SP[n].length),{mask:1,...o}),si=Math.sin,PI=Math.PI,q=n=>(t*n|0);
+ if(t>=D&&at<90)at=1;
+ if(i==0){ // 跳一下：蹲低、彈很高、落地壓扁
+  const u=(t%1.6)/1.6;if(u<.28){trS(q(1/1.6)*2,'tap');const z=si(u/.28*PI/2);S(tSc(k,w+z*5,H*(1-z*.34)),20,29);}
+  else if(u<.78){trS(q(1/1.6)*2+1,'yes');const v=(u-.28)/.5,y=si(v*PI)*Math.max(6,22-H);S(v<.3?tSc(k,w,H+3):k,20,29-y);const s=Math.round(w*(.5-si(v*PI)*.28));L.line(20-s,28,20+s,28,.6);if(v<.3)for(const d of[-1,0,1])L.line(20+d*(w/2|0),26,20+d*(w/2|0),28,.6)}
+  else{const z=si((u-.78)/.22*PI);S(tSc(k,w+z*6,H*(1-z*.3)),20,29);const r=w/2+3+(u-.78)*30;for(const d of[-1,1]){L.box(20+d*r|0,26,2,2,1);L.box(20+d*(r+3)|0,24,1,1,1)}}}
+ else if(i==1){ // 轉圈圈：正面→側面→背面→側面，越轉越快，最後頭暈
+  if(t<3.1){const a=t*t*2.1+t*1.5,c=Math.cos(a),f=Math.abs(c),W=Math.max(5,w*Math.max(.34,f));trS(a/PI|0,'miss');if(f>.8&&c>0)S(k,20,29);else{S(tBk(k,W),20,29);if(c>0){const e=20+(si(a)>0?1:-1)*(W*.22);L.box(Math.round(e),29-Math.round(H*.6),1,2,1)}else if(f>.6)L.box(19,25,3,2,1)}
+   for(let j=0;j<7;j++){const b=a+j*.32;if(si(b)>-.1||f<.5)L.dot(20+Math.cos(b)*(w/2+5)|0,24+si(b)*3.5|0,j/7+.15)}for(let j=0;j<5;j++){const b=a+PI+j*.32;L.dot(20+Math.cos(b)*(w/2+4)|0,14+si(b)*2.5|0,j/5+.2)}}
+  else{trS(99,'bad');const d=Math.round(si(t*5)*3);S(tLn(k,d),20+d,29);const y=Math.max(8,29-H-3);for(let j=0;j<3;j++){const b=t*5+j*2.1;L.sp('t_st1',(20+Math.cos(b)*9|0)-1,(y+si(b)*2|0)-1)}}}
+ else if(i==2){ // 跳舞：閃亮球、燈光、地板，身體左右歪
+  const b=q(2.6),m=b%8;trS(b,b%2?'tap':'poke');const g=t*9|0;L.sp('t_ball',16,3);for(const d of[-1,1])for(let j=0;j<3;j++)if((g+j)%3){const x=20+d*(8+j*5);L.line(20+d*6,10,x+d*((g%4)-1),11+j*6,.35)}
+  for(let j=0;j<8;j++)if((j+b)%2)L.box(-5+j*6+(j>4?1:0),28,6,1,1);const u=t*2.6%1,y=si(u*PI)*2;
+  if(m==3||m==7){S(tSc(k,w+4,H*.76),20,28)}else if(m==6)S(tBk(k),20,28-y*2);else{const d=b%2?4:-4;S(tLn(k,d),20+d*1.7,28-y)}}
+ else if(i==3){ // 衝刺：原地起跑、衝出去、從左邊回來衝破終點線
+  if(t<1.3){trS(q(8),'miss');S(tLn(k,-3),8+(q(16)%2),29);for(let j=0;j<4;j++){const r=(t*3+j*.25)%1;L.box(8-w/2-2-r*7|0,28-r*5-j%2|0,2,2,1-r*.6)}L.sp('t_flag',34,16)}
+  else if(t<1.8){trS(90,'yes');const x=8+(t-1.3)*110;S(tLn(tSc(k,w+4,H-1),4),x,29);for(let j=0;j<5;j++)L.line(x-w/2-14-j%2*5|0,29-H+j*3,x-w/2-4|0,29-H+j*3,j%2?.5:1)}
+  else if(t<2.3){for(let j=0;j<4;j++)L.line(-4+j*3,14+j*4,40-(t-1.8)*80-j*4|0,14+j*4,.5);L.line(30,29-H,30,28);L.line(31,29-H,31,28,.4)}
+  else if(t<2.9){const x=-8+(t-2.3)*63;S(tLn(tSc(k,w+4,H-1),4),x,29);for(let j=0;j<5;j++)L.line(x-w/2-14-j%2*5|0,29-H+j*3,x-w/2-4|0,29-H+j*3,j%2?.5:1);if(x+w/2<30){L.line(30,12,30,28);L.line(31,12,31,28,.4)}}
+  else{trS(95,'loot');const v=t-2.9,b=Math.abs(si(v*7))*3;S(k,26,29-b);for(let j=0;j<10;j++){const X=(j*13%46)-4,Y=8+(v*(9+j%3*4)+j*3)%20;L.box(X,Y|0,j%2?2:1,j%2?1:2,1)}L.line(26-w/2-1,29-H*.45-b|0,26+w/2,29-H*.45-b-1|0)}}
+ else if(i==4){ // 後空翻：蹲、翻兩圈、舉 10 分
+  if(t<.7){const z=si(t/.7*PI/2);S(tSc(k,w+z*5,H*(1-z*.34)),30,29)}
+  else if(t<2.5){trS(1,'yes');const v=(t-.7)/1.8,X=30-v*20,Y=si(v*PI)*Math.max(3,Math.min(14,25-H)),r=Math.min(7,v*8|0),n=tRt(k,-r),h=SP[n].length;S(n,X,Math.min(29,29-Y));for(let j=1;j<7;j++){const a=v-j*.045;if(a>0)L.dot(30-a*20|0,29-H/2-si(a*PI)*Math.max(3,Math.min(14,25-H))|0,1-j*.13)}}
+  else if(t<2.8)S(tSc(k,w+5,H*.7),10,29);else{trS(5,'loot');S(k,10,29-(q(5)%2));const v=Math.min(1,(t-2.8)*4);L.sp('t_10',26,Math.round(29-v*15));if(q(4)%2){L.sp('t_star',20,8);L.sp('t_star',38,7)}else{L.sp('t_st1',21,9);L.sp('t_st1',39,8)}}}
+ else if(i==5){ // 變不見：布幕關起來、打開沒有人、再關、從帽子冒出來
+  const cu=t<.6?0:t<1.2?(t-.6)/.6:t<1.6?1:t<2.1?1-(t-1.6)/.5:t<3?0:t<3.5?(t-3)/.5:t<3.8?1:t<4.2?1-(t-3.8)/.4:0;
+  if(t<1.4)S(k,20,29-(t<.6&&q(5)%2?1:0));else if(t<3.6){if(t>2.1){trS(2,'no');S('rxq',20,17);for(const[x,y]of[[8,22],[31,20],[13,12],[28,11]])if((q(5)+x)%2)L.box(x,y,2,2,1)}}
+  else{const v=Math.min(1,Math.max(0,(t-4.1)/.35)),up=Math.round(v*Math.min(H,13));if(up){const R=SP[k].slice(0,up),n='tr_up';SP[n]=R;L.sp(n,20-(w>>1),22-up,{mask:1});if(v==1){trS(6,'loot');for(const[x,y]of[[3,10],[35,12],[6,21],[33,23]])L.sp(q(5)%2?'t_star':'t_st1',x+(q(5)%2?0:1),y+(q(5)%2?0:1))}}L.box(14,22,13,7,1);L.box(11,21,19,2,1);L.box(14,25,13,1,0)}
+  if(cu>0){trS(t<2.5?1:4,'miss');const W=Math.round(cu*25);for(let x=0;x<W;x++)for(const X of[-5+x,44-x])for(let y=6;y<29;y++)L.dot(X,y,x==W-1?1:x%4==0?.9:x%4==1?.08:.3)}L.box(-5,5,50,1,1)}
+ else if(i==6){ // 唱歌：麥克風、聚光燈，身體拉長縮短，聲波跟音符
+  const b=q(3),o=t*3%1,lg=b%4==3;trS(b,['poke','tap','poke','yes'][b%4]);const z=lg?.16:si(o*PI)*.1,X=10;for(let y=6;y<29;y++){const s=3+(y-6)*.42;L.dot(X-s|0,y,.35);L.dot(X+s|0,y,.35)}
+  S(tSc(k,w,H*(1+z)),X,29);L.sp('t_mic',X+w/2+1|0,16);const M=X+w/2+8|0;for(let j=0;j<(lg?3:2);j++){const r=2+j*3+(o*3|0);for(let a=-3;a<4;a++)L.dot(M+Math.cos(a*.3)*r|0,19+si(a*.3)*r*1.3|0,1-j*.25)}
+  for(let j=0;j<3;j++){const u=(t*.55+j/3)%1;L.sp('note',M+4+j*4+Math.round(si(u*9)*1.5),Math.round(24-u*17))}}
+ else{ // 裝死：中招、搖晃、倒下、靈魂飄出來、偷看、被抓到跳起來
+  const R=tRt(k,1),hh=w;if(t<.5){trS(0,'bad');S(tSc(k,w,H+2),20,29-2);for(const d of[-1,1])L.line(20+d*(w/2+3),10,20+d*(w/2+6),7);L.sp('rxq',36,10)}
+  else if(t<1.5){const d=Math.round(si(t*9)*4);S(tLn(k,d),20+d,29)}
+  else if(t<1.75)S(tLn(k,6),24,29);
+  else if(t<4.8){trS(2,'tap');S(R,20,29);if(t<2.1)for(const d of[-1,1])L.box(20+d*(H/2+2+(t-1.75)*9)|0,26,2,2,1);const v=t<3.6?Math.min(1,Math.max(0,(t-2.1)/1.3)):Math.max(0,1-(t-3.9)/.6);if(v>0&&t>2.1){const x=Math.min(39,Math.max(28,20+(H>>1)+5))+Math.round(si(t*4)*(H>15?1:2)),y=Math.round(20-v*9);L.sp('t_gho',x-4,y,{mask:1});L.sp('t_halo',x-3,y-4)}if(t>4.4&&q(5)%2)L.sp('rxq',5,10)}
+  else{trS(9,'yes');const u=(t-4.8)/1.2,y=si(Math.min(1,u*1.7)*PI)*8;S(k,20,29-y);if(q(5)%2){L.sp('heart',3,10);L.sp('heart',33,12)}else{L.sp('heart',4,13);L.sp('heart',32,9)}}}
+ frame(L,p)}
+function drawAct(L,p,k){if(TRA.includes(act))return drawTrick(L,p,k);if(act=='pg')return CARE?drawPG(L,p,k):(act='',drawPet());const w=wd(k),H=SP[k].length,fr=at%2,c=20-(w>>1),y=29-H;const hearts=n=>{for(let i=0;i<n;i++)L.sp('heart',[2,33,5,30][i],[12,9,4,17][i]+(fr?1:0))};
  if(act=='egg')L.sp(k,c+(fr?1:-1),y);
  else if(act=='hop'){L.sp(k,c,y-(fr?4:0));hearts(2);L.sp('note',33,fr?18:20)}
  else if(act=='shine'){L.sp(k,c+(at>6?fr?2:-2:0),y,{flip:at>6&&fr});if(at>6)for(const[a,q]of[[-6,4],[-4,9],[w+3,4],[w+5,9]])L.box(c+a+(fr?a<0?-1:1:0),y+q,2,1,1);else for(const[a,q,o]of[[-5,2,0],[w+3,0,1],[w+4,10,0],[-6,11,1]]){const X=c+a,Y=Math.max(7,y+q);if(fr==o){L.line(X-2,Y,X+2,Y);L.line(X,Y-2,X,Y+2)}else L.dot(X,Y)}}
  else if(act=='pose'){const f=at==5;L.sp(k,c+(at>6?-3:0),y-(at==4||at==3?2:0),{flip:at==8||at==7});const X=c+w+4,Y=Math.max(6,y);if(at>5){L.line(X,Y,X+8,Y);L.line(X,Y,X,28);L.line(X+8,Y,X+8,28);L.line(X+2,Y+3,X+4,Y+1,.6);L.line(X+2,Y+7,X+6,Y+3,.6)}else if(f)for(let i=0;i<8;i++){const a=i*.785;L.line(c+(w>>1)+Math.cos(a)*(w/2+3)|0,y+H/2+Math.sin(a)*(H/2+2)|0,c+(w>>1)+Math.cos(a)*(w/2+7)|0,y+H/2+Math.sin(a)*(H/2+5)|0)}else{L.sp('heart',c-7,fr?9:11);L.sp('heart',X,fr?12:10)}}
  else if(act=='haha'){L.sp(k,c+(fr?1:-1),y-(fr?2:0),{flip:at%4>1});for(const d of[-1,1])for(const q of[0,4])L.line(c+(w>>1)+d*((w>>1)+3),y+2+q,c+(w>>1)+d*((w>>1)+5),y+1+q+(fr?1:0))}
  else if(act=='gift'){const X=at>7?34-(11-at)*3:c+w+2;L.sp(k,c-4,y-(at<8&&fr?2:0));if(at>4){L.box(X,20,9,9,0);L.line(X,20,X+8,20);L.line(X,28,X+8,28);L.line(X,20,X,28);L.line(X+8,20,X+8,28);L.line(X+4,20,X+4,28);L.line(X,23,X+8,23);L.dot(X+3,19);L.dot(X+5,19);L.dot(X+2,18);L.dot(X+6,18)}else{KOOK.forEach((l,j)=>[...l].forEach((q,i)=>{if(q!='.')L.dot(X+1+i,14-(fr?1:0)+j,q=='K'?1:.3)}));hearts(1)}}
- else if(act=='flip'){const u=(at%4)/4,up=at%4==2||at%4==1,K=k+'^';SP[K]??=[...SP[k]].reverse();L.sp(up?K:k,c,Math.max(5,y-[0,7,9,4][at%4]),{mask:1});if(!up)hearts(1)}
- else if(act=='magic'){if(at>7){L.sp(k,c,y-(fr?1:0));L.sp('note',c+w+2,9)}else if(at>3){for(let i=0;i<9;i++){const a=i*.7+at,r=3+(8-at)*2;L.box(20+Math.cos(a)*r*1.4|0,21+Math.sin(a)*r*.6|0,2,2,.9)}if(at<6)L.sp('rxq',3,9)}else{L.sp(k,37-w,y-(fr?2:0),{flip:1});hearts(1)}}
- else if(act=='sing'){L.sp(k,c-3,y-(fr?1:0));for(let i=0;i<3;i++)L.sp('note',c+w+1+i*5,16-((9-at)*2+i*5)%12)}
- else if(act=='dead'){const K=k+'~',S=SP[k];SP[K]??=Array.from({length:w},(_,i)=>S.map(r=>r[w-1-i]||'.').reverse().join(''));if(at>2&&at<8){L.sp(K,20-(H>>1),29-w,{mask:1});L.sp('zz',33,fr?9:11,{v:.5})}else L.sp(k,c,y-(at<3&&fr?3:0));if(at<3)hearts(2)}
  else if(act=='leave'){L.sp('door',30,18);if(at>2){const X=2+(8-at)*5;L.sp(k,X,y-(fr?2:0),{mask:1})}}
  else if(act=='yay'){L.sp(k,c-3,y-(p.s&&fr?2:0));if(!p.s&&fr)for(const d of[-1,1])L.line(c-3+(w>>1)+d*((w>>1)+2),y+2,c-3+(w>>1)+d*((w>>1)+3),y+1);L.sp(fr?'sun1':'sun0',32,6)}
  else if(act=='nope'){L.sp(k,c+(fr?1:-1),y,{flip:fr});for(const[d,j]of[[-1,0],[1,1]])if(fr==j){const X=c+(w>>1)+d*((w>>1)+3);for(const q of[0,4,8])L.line(X,y+3+q,X+d*2,y+3+q)}}
@@ -1671,7 +1715,7 @@ let tpN=0,tpT=-9e9;function tapPet(){const p=petState(),now=performance.now(),hh
  go('yay',8,p.s?chat():'蛋亮了一下，好像很開心！')}
 /* 牧場放著不點，過一陣子牠們也會自己去找對方 */
 let rxA=0;function rxAuto(){const now=performance.now();if(GMq||R.pl||INV||still||!R.a||now<rxA||mateOn()&&me>PL||$('dialog[open]')||R.a.some(o=>o.go||rxOn(o,now)))return;rxA=now+14e3+Math.random()*1e4;const m=R.a.find(o=>o.me),q=R.a.find(o=>o.mt==1);if(!m||!q)return;const[b,f]=Math.random()<.5?[m,q]:[q,m],k=pick1(['nuz','smk','sec','nap','chs'].filter(k=>k!=rxN));b.tj=now;b.w=6;rxSet(b,k,f,1);rsay(b.rx.say=b.name+pick1(rxW(b,k)).replace('{}',f.name));rxTell(b,b.rx.say);quick1(drawRanch,(b.rx.ms||RXM[k])+300)}
-function drawPet(){if(outNow())return drawOut(petState());let L=L1;const p=petState(),k=look(p),hh=new Date().getHours(),sleep=!p.P.none&&hh<6&&!eat&&!hop;L.clear();{const f=fest(today());if(f)deco(L,f.deco);else if(wear('g')&&SP[wear('g')]&&act!='ask'&&act!='show'&&!CARE){L0.sp(wear('g'),0,9,{v:BGV});L={...L1,bg:1,sp:(n,x,y,o)=>{if(n==k&&!o?.flip){halo(n,x,y);L1.sp(n,x,y,o)}else L1.sp(n,x,y,{mask:1,...o})}}}}if(act)return drawAct(L,p,k);
+function drawPet(){if(outNow())return drawOut(petState());let L=L1;const p=petState(),k=look(p),hh=new Date().getHours(),sleep=!p.P.none&&hh<6&&!eat&&!hop;L.clear();{const f=fest(today());if(f)deco(L,f.deco);else if(wear('g')&&SP[wear('g')]&&act!='ask'&&act!='show'&&!CARE&&!TRA.includes(act)){L0.sp(wear('g'),0,9,{v:BGV});L={...L1,bg:1,sp:(n,x,y,o)=>{if(n==k&&!o?.flip){halo(n,x,y);L1.sp(n,x,y,o)}else L1.sp(n,x,y,{mask:1,...o})}}}}if(act)return drawAct(L,p,k);
  const w=wd(k),fr=still?0:T%2,busy=eat||sleep||hop;let x=busy||still?2:2+Math.abs((T>>1)%14-7),y=29-SP[k].length;
  if(hop)y-=fr?3:0;if(!p.s){x+=4+(fr&&p.n?1:0)}
  const mk=p.P.none?'':wear('m'),up=Math.min(mup(mk),Math.max(0,y-5));if(mk){x=Math.max(x,(wd(mk)+1>>1)-4-(w>>1));y-=up;if(L.bg)halo(mk,Math.round(x+w/2-wd(mk)/2),29-SP[mk].length-(hop&&fr?3:0))}
