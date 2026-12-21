@@ -33,6 +33,7 @@ img{display:block;max-width:100%;image-rendering:pixelated}
 <style>.mbu{list-style:none;padding:0;margin:0}.mbu li{padding:1px 0 1px 18px;position:relative}.mbu li::before{content:'';position:absolute;left:3px;top:11px;width:6px;height:6px;background:var(--ink)}</style>
 <style>.cbr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:6px 0}.cbr>button:first-child{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center;text-align:start;min-height:44px}.cbr img{width:32px;height:32px;object-fit:contain;image-rendering:pixelated}.cbb{display:block;height:12px;border:2px solid var(--ink);background:var(--white);margin-top:3px}.cbb i{display:block;height:100%;background:#6AB0AF}.cbb.over i{background:#D9604C}.cbs{display:block;font-size:15px;color:#2E6665;margin-top:2px}.cbs.over,#dlg .amt i.over{color:#A83F30}#dlg .amt i.cb{font-size:14px;line-height:14px;color:#2E6665!important;white-space:nowrap}#dlg .amt i.cb.over{color:#A83F30!important}#fcb .ln select{flex:1;min-width:0}#fcb .ln input{flex:1;min-width:0;width:0}</style>
 <style>#gdd .scrn canvas{display:block;width:min(100%,calc((100dvh - 330px)*1.136));margin:auto;image-rendering:pixelated}#gdd h2{font-size:22px}#gdd .two .btn{justify-content:center;min-height:46px}#gdd{touch-action:manipulation}#gdb{font-size:26px}#gdb[hidden]{display:block;visibility:hidden}@media(max-height:700px){#gds{font-size:17px!important;min-height:46px!important}#gdd .scrn canvas{width:min(100%,calc((100dvh - 316px)*1.136))}}#alum .bt{align-items:center;padding:4px 0}</style>
+<style>body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}</style>
 </head>
 <body data-v="day" class="boot" data-sh="teal">
 <script>try{document.body.dataset.sh=localStorage.getItem('mp-sh')||'teal'}catch(e){}</script>
@@ -2139,7 +2140,7 @@ function gTick(){const g=GMq,now=performance.now();if(!g)return clearInterval(GT
  else if(g.ph=='end'&&t>14000)return gEnd();
  drawRanch(1)}
 /* 拔蘿蔔：每一下兩個人各有自己的圖（拔、往左搖、往右搖、地鼠不要按），都做對才拔得動；快拔起來的時候一起狂按。結果由開局的那支手機決定 */
-const PB=.8,MAS=3200,pW=()=>Math.max(120,185-GMq.lv*8),pPer=()=>Math.max(660,(1280-GMq.lv*80)*(.86+pRn('t')*.28)),pCm=n=>8+n*7+(n>5?(n-5)*6:0),pK={l:0,r:0,u:0,on:0};
+const PB=.8,MAS=3200,pW=()=>Math.max(150,240-GMq.lv*8),pPer=()=>Math.max(660,(1280-GMq.lv*80)*(.86+pRn('t')*.28)),pCm=n=>8+n*7+(n>5?(n-5)*6:0),pK={l:0,r:0,u:0,on:0};
 const pRn=x=>{let h=2166136261;for(const c of GMq.id+'|'+GMq.bn+'|'+x)h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);h^=h>>>13;return(h>>>0)/4294967296},pSd=q=>(GMq.host?0:1)^q;
 // 0 拔、1 左、2 右、3 地鼠
 const pKd=q=>{const g=GMq;if(g.bn<2)return 0;const r=pRn('k'+pSd(q)),m=g.lv?.2:.12;return r<m?3:r<m+.25?1:r<m+.5?2:0},PSAY=['拔！','往左搖 ◀','往右搖 ▶','地鼠！不要按！'];
@@ -2160,7 +2161,7 @@ const pIt=lv=>{if(lv<2)return'ca';const r=pRn('i'+lv),l=['so','bt','ro','bo','ph
 function pNew(b,mm){const g=GMq;if(g.lv==null)Object.assign(g,{lv:0,up:0,hp:3,bn:-1,u2:0,cb:0,got:{}});g.bn=b??g.bn+1;g.ft=performance.now();g.q0=g.q1=null;g.rs=0;g.tk=0;g.mm=mm?1:0;g.m0=g.m1=0;g.ms=0;g.per=pPer();g.k0=pKd(0);g.k1=pKd(1);$('#rs').textContent=mm?'要出來了！兩個人一起狂按！！':PSAY[g.k0];if(mm)snd('full');else if(g.k0==3)snd('see0')}
 const pNd=()=>Math.min(40,17+GMq.lv*3);
 function pHit(now,d=0){const g=GMq;if(g.bn==null||g.rs)return true;if(g.mm){if(now-g.ft<MAS){g.m0++;g.jt=now;snd('step');if(g.real&&now-g.ms>150){g.ms=now;gs({pm:{id:g.id,b:g.bn,n:g.m0}})}}return true}
- if(g.q0!=null)return true;const z=now-g.ft-g.per;if(z<-g.per*.55)return true;const a=Math.abs(z),r=$('#rs');if(g.k0==3){g.q0=0;r.textContent='被地鼠咬到了！'}else if(d!=g.k0){g.q0=0;r.textContent='按錯了！'}else{g.q0=a<62?2:a<pW()?1:0;r.textContent=g.q0==2?'剛剛好！':g.q0?['拔！','嘿咻！','嘿咻！'][d]:z<0?'太早了！':'太慢了！'}
+ if(g.q0!=null)return true;const z=now-g.ft-g.per,r=$('#rs');if(z<-g.per*.55){r.textContent='還沒！等黑塊走進框框再按';return true}const a=Math.abs(z);if(g.k0==3){g.q0=0;r.textContent='被地鼠咬到了！'}else if(d!=g.k0){g.q0=0;r.textContent='按錯了！'}else{g.q0=a<80?2:a<pW()?1:0;r.textContent=g.q0==2?'剛剛好！':g.q0?['拔！','嘿咻！','嘿咻！'][d]:z<0?'太早了！':'太慢了！'}
  g.jt=now;snd(g.q0?'jump':'no');if(g.real)gs({pu:{id:g.id,b:g.bn,q:g.q0}});return true}
 function pTick(now){const g=GMq,P=g.per,W_=pW(),t=now-g.ft;g.u2+=((g.mm&&!g.rs?.75+.25*Math.min(1,(g.m0+g.m1)/pNd()):g.up)-g.u2)*.25;
  if(g.rs){if(now-g.rs>(g.out?1900:430)&&(g.host||!g.real)){if(g.hp<=0){if(g.real)gs({pv:{id:g.id,b:g.bn,x:1,lv:g.lv}});return pEnd()}if(g.out){g.out=0;g.up=g.u2=0}const mm=g.up>=.75?1:0;pNew(null,mm);if(g.real)gs({pv:{id:g.id,b:g.bn,go:1,mm}})}else if(g.real&&now-g.rs>9000)gDone(null,`${mate()}斷線了`);return}
