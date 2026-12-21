@@ -2207,7 +2207,7 @@ const hSay=()=>{const g=GMq,s=g.sp,me=g.ho==hMs(),ar=d=>d==1?'◀':'▶';if(s.st
  if(s.st==4)return me?'空中接力！跟對方同時按「丟」':'空中接力！跟對方同時按「灌」';if(!me)return s.st==2?'閉眼投！畫面會黑，一起按「擋」':'掩護！一起按「擋」';
  return s.st==1?`背對籃框！看到 ${ar(g.d0)} 要按 ${ar(g.n0)}`:['上籃！','','閉眼投！畫面會黑，憑感覺按','超遠三分！框框很小'][s.st]};
 const hLab=()=>{const g=GMq,s=g.sp;if(!s)return'傳';const me=g.ho==hMs();return s.st<0?(me?'傳':'接'):s.st==4?(me?'丟':'灌'):me?'投':'擋'};
-function hNew(o){const g=GMq;if(g.hp==null)Object.assign(g,{hp:3,sc:0,mk:0,pc:0,ho:0,pf:1,bn:-1,got:{}});if(o)Object.assign(g,o);else g.bn++;g.ft=performance.now();g.q0=g.q1=null;g.z0=g.z1=0;g.rs=0;g.tk=0;const s=g.sp=hSpec(),ms=hMs();g.per=s.per;g.n0=s.need[ms];g.n1=s.need[1-ms];g.d0=s.show[ms];g.d1=s.show[1-ms];$('#rs').textContent=hSay();if(s.st>=0)snd('full');else if(s.steal)snd('see0');rbtn()}
+function hNew(o){const g=GMq;if(g.hp==null)Object.assign(g,{hp:5,sc:0,mk:0,pc:0,ho:0,pf:1,bn:-1,got:{}});if(o)Object.assign(g,o);else g.bn++;g.ft=performance.now();g.q0=g.q1=null;g.z0=g.z1=0;g.rs=0;g.tk=0;const s=g.sp=hSpec(),ms=hMs();g.per=s.per;g.n0=s.need[ms];g.n1=s.need[1-ms];g.d0=s.show[ms];g.d1=s.show[1-ms];$('#rs').textContent=hSay();if(s.st>=0)snd('full');else if(s.steal)snd('see0');rbtn()}
 function hHit(now,d=0){const g=GMq;if(g.bn==null||g.rs||!g.sp)return true;if(g.q0!=null)return true;const z=now-g.ft-g.per,r=$('#rs');if(z<-g.per*.55){r.textContent='還沒！等黑塊走進框框再按';return true}const a=Math.abs(z);
  if(g.n0==3){g.q0=0;r.textContent='被抄走了！這下不能按'}else if(d!=g.n0){g.q0=0;r.textContent=g.sp.st==1&&d==g.d0?'要反著按！':'按錯了！'}else{g.q0=a<80?2:a<hW()?1:0;r.textContent=g.q0==2?'剛剛好！':g.q0?'好！':z<0?'太早了！':'太慢了！'}
  g.z0=Math.round(z);g.jt=now;snd(g.q0?'jump':'no');if(g.real)gs({hu:{id:g.id,b:g.bn,q:g.q0,z:g.z0}});return true}
@@ -2220,7 +2220,7 @@ function hTick(now){const g=GMq,P=g.per,W_=hW(),t=now-g.ft;
 // 開局那支算結果：a 是開局那邊、b 是另一邊
 function hRes(a,b,za,zb){const g=GMq,s=g.sp;let ok=a&&b?1:0;if(s.sync&&ok&&Math.abs(za-zb)>=140)ok=0;const r={qa:a,qb:b,ok,pc:g.pc,ho:g.ho,mk:g.mk,sc:g.sc,hp:g.hp,pf:g.pf,pt:0,dbl:0};
  if(s.st<0){if(s.steal){if(!ok){r.hp--;r.pc=0;r.pf=1}}else if(ok){r.pc++;r.ho=1-g.ho;r.pf=g.pf&&a==2&&b==2?1:0}else{r.hp--;r.pc=0;r.pf=1}}
- else{if(ok){r.dbl=g.pf?1:0;r.pt=HPT[s.st]*(g.pf?2:1);r.sc+=r.pt;r.mk++;if(r.mk%3==0)r.hp=Math.min(3,r.hp+1)}else r.hp--;r.pc=0;r.pf=1;r.ho=1-g.ho}
+ else{if(ok){r.dbl=g.pf?1:0;r.pt=HPT[s.st]*(g.pf?2:1);r.sc+=r.pt;r.mk++;if(r.mk%3==0)r.hp=Math.min(5,r.hp+1)}else r.hp--;r.pc=0;r.pf=1;r.ho=1-g.ho}
  hShow(r);if(g.real)gs({hv:{id:g.id,b:g.bn,...r}})}
 function hShow(r){const g=GMq,ms=hMs(),s=g.sp;g.rs=performance.now();g.ok=+r.ok;g.lst=s;g.lho=g.ho;g.lpc=g.pc;const pt=+r.pt||0,hp0=g.hp;Object.assign(g,{pc:+r.pc,ho:+r.ho,mk:+r.mk,sc:+r.sc,hp:+r.hp,pf:+r.pf});if(pt)g.got[s.st]=1;g.lg=s.st>=0;g.lpt=pt;
  const me=ms?+r.qb:+r.qa,ot=ms?+r.qa:+r.qb,who=!me&&!ot?'兩個人都':!me?'你':g.b.n;let t;
@@ -2250,7 +2250,7 @@ function drawHoop(g,L,W,H,now){const G=H-33,ms=hMs(),wa=wd(g.a.k),wb=wd(g.b.k),h
  // 下面那條：黑塊走進框框就按
  const y=H-8,x0=5,x1=W-6,X=u=>Math.round(x0+(x1-x0)*u);L.box(0,H-11,W,11,0);const bx2=(a,b)=>{L.line(a,y-3,b,y-3);L.line(a,y+3,b,y+3);L.line(a,y-3,a,y+3);L.line(b,y-3,b,y+3)};
  L.line(x0,y,x1,y,.5);const P=g.per||1e3,hh=Math.max(1,Math.round((x1-x0)*PB*(g.mk==null?190:hW())/P));bx2(X(PB)-hh,X(PB)+hh);if(g.ph=='go'&&!g.rs&&!(s.blind&&now-g.ft>g.per*.35)){const u=Math.min(1,(now-g.ft)/P*PB);L.box(X(u)-1,y-2,3,5,1)}
- for(let i=0;i<3;i++)L.sp('heart',2+i*6,2,{v:i<(g.hp??3)?1:.22});for(let i=0;i<3;i++)L.box(W-15+i*4,3,3,3,i<(g.pc||0)?1:.25);if(g.ph!='cd'&&g.ph!='wait')dig(L,g.sc||0,W/2,2,1)}
+ for(let i=0;i<5;i++)L.sp('heart',2+i*6,2,{v:i<(g.hp??5)?1:.22});for(let i=0;i<3;i++)L.box(W-15+i*4,3,3,3,i<(g.pc||0)?1:.25);if(g.ph!='cd'&&g.ph!='wait')dig(L,g.sc||0,W/2+7,2,1)}
 
 /* 沙灘排球：球往哪裡飛由打的人決定，有沒有接到由接的那支手機自己判斷。位置 0 是最後面、1 是網子前面，各自看自己在左邊 */
 const VW=104,VP=5,VWIN=240,VR=.31,VD=.58,vX=p=>9+p*32,c01=x=>Math.max(0,Math.min(1,x));
