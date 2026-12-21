@@ -1292,6 +1292,9 @@ SP.m_fix=`...KKKKKKKKK....
 ...K............
 ..KKK...........
 ..KKK...........`.split('\n');
+// 武器剋怪：同一家的武器打這家的怪，多 30%
+const WF={kit:'pan leek fish spoon fork lolli pops squid bread cone',blade:'katana laser axe scythe hammer bat',tool:'broom dust plung swat dryer key umb calc pencil',show:'wand spark torch mic uke wing'},MF={kit:'food gift filial',blade:'cloth lip beauty daily furni',tool:'home power insure tax med book bus car',show:'play game fan sport trip abroad sub star'};
+const wfOf=w=>Object.keys(WF).find(f=>WF[f].split(' ').includes(w)),mfOf=k=>Object.keys(MF).find(f=>MF[f].split(' ').includes(k));
 const moOf=e=>{const c=e.t=='t'?'card':e.c,k=BOR[c]||c;if(M24.includes(k))return k;let h=0;for(const x of String(c))h=(h*31+x.charCodeAt(0))>>>0;return M24[h%24]};
 // 場景：淡淡畫在後面
 function scene(L,k,t,v=.3){const ln=(a,b,c,d)=>L.line(a,b,c,d,v),lp=(x,w)=>((x%w)+w)%w,S=(n,x,y)=>L.sp(n,x,y,{v});
@@ -2288,7 +2291,7 @@ function strike(sup){pump();if(!B||B.done||B.st>2||B.ow||B.n2>0)return;
  const en0=B.en||0,ph0=B.ph,md=B.mad;B.h1=B.hp;if(B.max==1){B.hp=0;B.st=B.hm=8;B.ht=performance.now();B.su=0}
  else{const[d,zh]=sup?[0,8]:still?[3,8]:dist();
   if(d>zh){B.ow=9;B.cb=0;if(B.mb&&--B.hv<=0){B.done=1;B.ow=0;B.lost=1;B.l0=performance.now();koLoop(60000);mbl++;B.msg=`${cfg().name}被打趴了！再來一次`;render();say();snd('lose');return}snd('miss');const hl=B.g=='heal'&&B.hp<B.max;if(hl)B.hp=Math.min(B.max,B.hp+2);B.msg=hl?'揮空了！牠補了 2 格血':'揮空了！被頂了一下';say();return}
-  B.crit=d<=perf();B.cb++;B.hc=(B.hc||0)+1;if(sup)B.ar=B.en=0;else B.en=Math.min(EN(),(B.en||0)+(B.crit?2:1));B.su=sup?1:0;if(B.ar){B.ar=0;B.st=B.hm=8;B.ht=performance.now();B.msg='鏘！防護打破了';snd('clang');aim();say();return}const cat=B.egg=='stripe'&&B.s,q=(B.crit?3:1)+B.s+(B.cb>(cat?1:2)?(cat?2:1):0)+(B.crit&&B.s&&B.egg=='bolt'?2:0);B.hp-=q+(sup?4:0);B.st=B.hm=sup?12:8;B.ht=performance.now();B.msg=(sup?'大招！！':B.crit?'重擊！':'打中了！')+(B.cb>1?`連擊 ${B.cb}`:'');aim()}
+  B.crit=d<=perf();B.cb++;B.hc=(B.hc||0)+1;if(sup)B.ar=B.en=0;else B.en=Math.min(EN(),(B.en||0)+(B.crit?2:1));B.su=sup?1:0;if(B.ar){B.ar=0;B.st=B.hm=8;B.ht=performance.now();B.msg='鏘！防護打破了';snd('clang');aim();say();return}const cat=B.egg=='stripe'&&B.s,q=(B.crit?3:1)+B.s+(B.cb>(cat?1:2)?(cat?2:1):0)+(B.crit&&B.s&&B.egg=='bolt'?2:0);const wq=q+(sup?4:0);let bz=0;if(B.wk){B.wx+=wq*.3;bz=Math.floor(B.wx);B.wx-=bz}B.hp-=wq+bz;B.st=B.hm=sup?12:8;B.ht=performance.now();B.msg=(sup?'大招！！':B.crit?'重擊！':'打中了！')+(B.cb>1?`連擊 ${B.cb}`:'')+(bz?' 武器剋！':'');aim()}
  if(B.hp<=0&&B.g=='again'&&!B.ag){B.ag=1;B.n2=16;B.hp=Math.ceil(B.max*.35);B.msg=AG[moOf(B.e)]}
  else if(B.mb&&B.hp>0&&B.ph<2&&B.hp<=B.h0*(B.ph?1/3:2/3)){B.ph++;B.g=B.gs[B.ph];B.ar=B.g=='armor'?1:0;B.hc=0;B.n2=12;B.sp*=1.13;B.cb=0;aim();B.msg=B.ph>1?'最終形態！小心':'變身了！打法不一樣了';render()}
  else if(B.lv==2&&!B.mb&&!B.mad&&B.hp>0&&B.hp<=B.max/2){B.mad=1;B.msg='大魔王生氣了！線變快了'}
@@ -2618,11 +2621,11 @@ function fight(e){hy=0;const p=petState();if(!p.P.none&&(p.s>=3&&!p.P.hab||!p.P.
  if(e.t=='t'){const k=accs(1).find(a=>a.id==e.to)?.k;if(k!='card'&&k!='loan'){toast('錢搬好了');return}}
  if(!e.tear&&skipDay()){toast(`記好了，${cfg().name}吃飽了`);return}
  const lv=e.lv??lvOf(e),mk=e.t=='i'?'':moOf(e),mo=mk&&MO[mk];let m=mk?'m_'+mk:'chest';if(lv)m=x2(m);
- B={e,m,lv,mo,tear:e.tear,late:e.late,sv:e.sv,g:mo?mo[3]:'',ar:mo&&mo[3]=='armor'?1:0,n2:0,st:0,ow:0,cb:0,fade:0,done:0,t0:performance.now(),s:p.a,egg:p.tp,sp:[46,54,64][lv]*(p.tp=='star'&&p.s?.85:1)};B.max=B.hp=e.t=='i'?1:e.sv?3:[5,11,20][lv];snd(e.t=='i'?'find':'see'+lv,1);aim();document.body.dataset.v='adv';render();scrollTo(0,0);drawAdv();play()}
+ B={e,m,lv,mo,wk:!!mk&&!!wear('w')&&wfOf(wear('w'))==mfOf(mk),wx:0,tear:e.tear,late:e.late,sv:e.sv,g:mo?mo[3]:'',ar:mo&&mo[3]=='armor'?1:0,n2:0,st:0,ow:0,cb:0,fade:0,done:0,t0:performance.now(),s:p.a,egg:p.tp,sp:[46,54,64][lv]*(p.tp=='star'&&p.s?.85:1)};B.max=B.hp=e.t=='i'?1:e.sv?3:[5,11,20][lv];snd(e.t=='i'?'find':'see'+lv,1);aim();document.body.dataset.v='adv';render();scrollTo(0,0);drawAdv();play()}
 let AW=['',''];function say(){if(RD)return raidSay();const m=$('#msg'),f=B&&!B.done;$('#bA').textContent=f?(B.max==1?'打開':'攻擊'):koing()?'好耶':B?.lost?'再打一次':B?.loot&&!B.worn?(({w:'裝備',r:'擺上',g:'擺上',m:'騎上'})[LOOT[B.loot][1]]||'戴上'):'記一筆';$('#kB').hidden=!f;{const n=f&&B.max>1,k=n?Math.max(0,EN()-(B.en||0)):0,a=$('.ab.g');$('#bG').innerHTML=n?k?`集氣<br>${B.en||0}/${EN()}`:'大招':f?'打開':'看月曆';a.classList.toggle('lo',!!k);a.classList.toggle('go',n&&!k&&!calm&&!still)}$('#al').hidden=f;$('#adv').classList.toggle('qt',!B);$('#adv').classList.toggle('mtd',!!mup(wear('m')));$('#nof').hidden=f?!!B.mb:!skipDay();$('#nofb').textContent=f?'今天不打了':'恢復打怪';{const a=$('#kA'),q=f&&B.max>1;a.classList.toggle('go',!!q&&!calm&&!still);a.classList.toggle('x2',$('#bA').textContent.length<3);$('#pu').textContent=f?'▲':'今';$('#pd').textContent=f?'▼':'回';$('#padl').textContent=f?'讓牠動一動':'換日期';$('#amb').style.visibility=f?'hidden':'';$('#aw').textContent=q?'線跑到黑格，就按「攻擊」':AW[0];$('#ae').textContent=q?'':AW[1]}
  if(!B)return m.textContent=day==today()?'今天的冒險':'那天的冒險';
  const nm=B.mo?(B.lv==1?'巨大':'')+B.mo[0]+(B.lv==2&&!B.mb?'大魔王':''):'';
- m.textContent=koing()?`把${nm}打趴了！`:B.lost?B.msg:B.done?(B.loot?`${CHT[B.chest]||'寶箱'}開出：${lootNm(B.lootN||[B.loot])}！`:B.e.t=='i'?`打開寶箱，拿到 ${$$$(B.e.a)}！`:`打倒${nm}了！`)+(B.dry!=null&&!B.loot?`\n${dryTx(B.dry)}`:''):B.msg||(B.e.t=='i'?'發現一個寶箱！':`${nm}出現！`)}
+ m.textContent=koing()?`把${nm}打趴了！`:B.lost?B.msg:B.done?(B.loot?`${CHT[B.chest]||'寶箱'}開出：${lootNm(B.lootN||[B.loot])}！`:B.e.t=='i'?`打開寶箱，拿到 ${$$$(B.e.a)}！`:`打倒${nm}了！`)+(B.dry!=null&&!B.loot?`\n${dryTx(B.dry)}`:''):B.msg||(B.e.t=='i'?'發現一個寶箱！':`${nm}出現！`+(B.wk?'\n武器剋這隻！':''))}
 function tick(){T++;sitTk();if(eat)eat--;if(hop)hop--;if(act&&at<1e9&&--at<=0){actEnd();lk=performance.now()}if(sel>=0&&!act&&!G3&&performance.now()-lk>9000){sel=-1;menuSay()}if(B?.fade)B.fade--;
  drawPet();if(!B||B.done)drawAdv();const w=document.body.dataset.v;if(w=='acc')drawAcc();if(w=='ranch')drawRanch();if(w=='mb')drawMB()}
 /* ---------- 帳戶 ---------- */
