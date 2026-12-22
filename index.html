@@ -2276,7 +2276,7 @@ function hSpec(){const g=GMq,r=hRn,lv=g.mk,A=.18+r('a')*.16,c=Math.max(.2+A,Math
 const hWt=()=>{const w=GMq.sp?.wd||0;return w?`風往${w>0?'右':'左'}吹${Math.abs(w)>.07?'（很大）':''}，`:''},hSay=()=>{const g=GMq,me=hMe(),sw=g.bn>0&&g.bn%3==0?'換工作！':'';if(g.p==null)return sw+hWt()+(me=='P'?'按住「力氣」，放開就決定瞄哪':`${g.b.n}在集力氣…`);return me=='S'?hWt()+'籃框到了就按「投」！':'換你守籃框！用 ◀▶ 擋住飛過來的東西'};
 const hLab=()=>hMe()=='P'?'力氣':'投';
 const HT=40000,hLeft=()=>{const g=GMq;return g.t0?HT+(g.ex||0)*1000-(performance.now()-g.t0):HT};
-function hNew(o){const g=GMq;if(g.sc==null)Object.assign(g,{sc:0,mk:0,bn:-1,st:0,ex:0,t0:performance.now()});if(o)Object.assign(g,o);else g.bn++;Object.assign(g,{ft:performance.now(),p:null,pl:null,hd:0,sh:null,lt:0,rs:0,res:null,bt:700+Math.random()*900,be:(Math.random()*2-1)*.8,gx:.5,ob:[],gh:0,gk:0,nsp:0,shk:0,gt:0});g.sp=hSpec();$('#rs').textContent=hSay();if(g.bn>0&&g.bn%3==0)snd('call');rbtn()}
+function hNew(o){const g=GMq;if(g.sc==null)Object.assign(g,{sc:0,mk:0,bn:-1,st:0,ex:0,t0:performance.now()});if(o)Object.assign(g,o);else g.bn++;Object.assign(g,{ft:performance.now(),p:null,pl:null,hd:0,sh:null,lt:0,rs:0,res:null,bt:700+Math.random()*900,be:(Math.random()*2-1)*.8,gx:.5,ob:[],gh:0,gk:0,nsp:0,shk:0,gt:0});g.sp=hSpec();$('#rs').textContent=g.sp.two&&!g.tw?(g.tw=1,'★ 小籃框出現了！投進小的多 1 分、加 3 秒'):hSay();if(g.bn>0&&g.bn%3==0)snd('call');rbtn()}
 function hLock(p){const g=GMq;if(g.p!=null)return;g.p=Math.max(0,Math.min(1,p));g.pl=null;g.hd=0;g.lt=performance.now();$('#rs').textContent=hSay();snd('tap')}
 function hHit(now,d=0){const g=GMq;if(d||!g.sp||g.rs)return true;if(hMe()=='P'){if(g.p==null&&!g.hd){g.hd=now;g.jt=now;snd('step')}return true}
  if(g.p==null){$('#rs').textContent=`等${g.b.n}集好力氣再投`;return true}if(g.sh!=null)return true;g.sh=now-g.ft;g.jt=now;snd('jump');if(g.real&&!g.host)gs({hs:{id:g.id,b:g.bn,t:Math.round(g.sh)}});else hRes();return true}
@@ -2313,7 +2313,7 @@ function drawHoop(g,L,W,H,now){const s=g.sp,G=H-14,ms=hMs(),wa=wd(g.a.k),wb=wd(g
  const meS=hMe()=='S',sx=meS?xa+(wa>>1):xb+(wb>>1),sy=(meS?ya:yb)-3,px=meS?xb+(wb>>1):xa+(wa>>1),py=(meS?yb:ya)-9;
  if(s){// 籃框跑的路線、籃框
   const tr=(c,A)=>{for(let u=c-A;u<=c+A;u+=.03)L.dot(X(u),ty-1,.35)};tr(s.c,s.A);if(s.two)tr(s.c2,s.A2);
-  const shk=now-g.shk<350?(Math.floor(now/50)%2?1:-1):0,hoop=(u,sm)=>{const cx=X(u)+(sm?0:shk),w=sm?3:4;L.line(cx-w,ty,cx+w,ty);L.line(cx-w,ty+1,cx+w,ty+1);for(let i=2;i<=5;i++)for(let q=cx-w+(i>>1)+(i&1);q<=cx+w-(i>>1);q+=2)L.dot(q,ty+i,.7);L.box(cx-w+1,ty-7,w*2-1,5,0);L.line(cx-w+1,ty-7,cx+w-1,ty-7);L.line(cx-w+1,ty-7,cx-w+1,ty-3);L.line(cx+w-1,ty-7,cx+w-1,ty-3);L.line(cx,ty-3,cx,ty-1)};
+  const shk=now-g.shk<350?(Math.floor(now/50)%2?1:-1):0,hoop=(u,sm)=>{const cx=X(u)+(sm?0:shk),w=sm?3:4;if(sm&&Math.floor(now/260)%2){for(const[a,b]of[[0,-15],[-1,-14],[0,-14],[1,-14],[-2,-13],[-1,-13],[0,-13],[1,-13],[2,-13],[-1,-12],[0,-12],[1,-12],[-1,-11],[1,-11]])L.dot(cx+a,ty+b)}L.line(cx-w,ty,cx+w,ty);L.line(cx-w,ty+1,cx+w,ty+1);for(let i=2;i<=5;i++)for(let q=cx-w+(i>>1)+(i&1);q<=cx+w-(i>>1);q+=2)L.dot(q,ty+i,.7);L.box(cx-w+1,ty-7,w*2-1,5,0);L.line(cx-w+1,ty-7,cx+w-1,ty-7);L.line(cx-w+1,ty-7,cx-w+1,ty-3);L.line(cx+w-1,ty-7,cx+w-1,ty-3);L.line(cx,ty-3,cx,ty-1)};
   hoop(g.rs?(x.k==0?x.hu:hU(s,t,0)):hU(s,t,0),0);if(s.two)hoop(g.rs&&x.k==1?x.hu:hU(s,t,1),1);
   // ▼ 落點：集力氣時虛的，放開就實的
   const pv=g.p??g.pl;if(pv!=null&&!(g.rs&&e>.2))L.sp('hdn',X(hLand(pv))-2,ty-12,{mask:1,v:g.p!=null?1:.45});
