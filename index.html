@@ -1703,7 +1703,7 @@ Object.assign(LATE,{homT(b){const s=hmSet(),id=b.dataset.id;s.has(id)?s.delete(i
  famG(b){const f=mrFam().find(z=>z.id==b.dataset.id),k=FTR[+b.dataset.n];if(!f||!k)return;ctGo(k[2],[f.a,f.b,'bb'+f.id,'bc'+f.id].filter(i=>R.a?.some(o=>o.id==i||o.pid==i)));rsay(`全家一起${k[1]}！`,3600)}});
 let RKG='ball';
 // 戰績本：選一個遊戲，看兩個人的紀錄
-function paintRk(){const x=$('#rkL');if(!x)return;const c=cfg(),o=PL&&PT?.rk?PT.rk:null,me1=nick()||'我',ot=mate(),G={ball:'排球',race:'賽跑',egg:'接蛋',hoop:'投籃',pull:'拔蘿蔔'},ck=Object.keys(c.crk||{}).length,pn=Object.keys(PIT).length,
+function paintRk(){const x=$('#rkL');if(!x)return;const c=cfg(),o=PL?(PT?.rk||{}):null,nr=PL&&!PT?.rk,me1=nick()||'我',ot=mate(),G={ball:'排球',race:'賽跑',egg:'接蛋',hoop:'投籃',pull:'拔蘿蔔'},ck=Object.keys(c.crk||{}).length,pn=Object.keys(PIT).length,
  M={ball:[['最多連打',c.bb,o?.bb,1,v=>v+' 球']],race:[['最快',c.rbt,o?.rbt,-1,v=>(v/1000).toFixed(1)+' 秒']],egg:[['最高分',c.eb,o?.eb,1,v=>v+' 分']],hoop:[['最高分',c.hob,o?.hob,1,v=>v+' 分']],pull:[['最多拔',c.cr,o?.cr,1,v=>v+' 次'],['收集',ck,o?.ck,1,v=>`${v}/${pn} 種`]]}[RKG],
  vs=RKG=='ball'?c.vb:RKG=='race'?c.rw:null,n=Object.keys(G).filter(k=>({ball:c.bb,race:c.rbt,egg:c.eb,hoop:c.hob,pull:c.cr})[k]).length;
  $('#rkN').textContent=`玩過 ${n}／5 種`;
@@ -1712,7 +1712,7 @@ function paintRk(){const x=$('#rkL');if(!x)return;const c=cfg(),o=PL&&PT?.rk?PT.
  <div class="rkt${o?'':' one'}"><div class="rkr rkh"><b></b><span>${h(me1)}</span>${o?`<span>${h(ot)}</span>`:''}</div>
  ${M.map(([lb,a,b,dir,f])=>{const wa=o&&a&&(!b||(dir>0?a>b:a<b)),wb=o&&b&&(!a||(dir>0?b>a:b<a));return`<div class="rkr"><b>${lb}</b>${cell(a,wa,f)}${o?cell(b,wb,f):''}</div>`}).join('')}
  ${vs&&(vs.w||vs.l)?`<div class="rkr"><b>對戰</b><span class="${vs.w>vs.l?'win':''}">${vs.w||0} 勝</span>${o?`<span class="${vs.l>vs.w?'win':''}">${vs.l||0} 勝</span>`:''}</div>`:''}</div>
- <p class="sub" style="margin-top:6px">${o?'黃色的是比較厲害的那個。':PL?`${ot}打開新版本後，這裡就會看到他的紀錄。`:'一起養之後，這裡可以比兩個人的紀錄。'}</p>`}
+ <p class="sub" style="margin-top:6px">${nr?`${ot}那邊還沒更新，他打開記帳本後就會出現他的紀錄。`:o?'黃色的是比較厲害的那個，兩個人玩完都會自動更新。':'一起養之後，這裡可以比兩個人的紀錄。'}</p>`}
 Object.assign(LATE,{rkg(b){RKG=b.dataset.k;paintRk()}});
 // 牧場分三頁：一起玩（戰績本）、一起養（配對、合體技、家族把戲）、一起集（集點卡）
 function rkTabs(){const t=RKS,pm=PT?.mr,m=cfg().mr,inv=PL&&!(m&&m.s!='no')&&pm?.s=='inv'&&pm.by&&today()<=shift(pm.t,3);
