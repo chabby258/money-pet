@@ -1715,11 +1715,15 @@ SP.bbegg='..KKK../.K.h.K./K.h.h.K/K..h..K/K.h.h.K/.K...K./..KKK..'.split('/');
 function mrFam(){const o=[];for(const[id,v]of Object.entries(mhAll()))if(v.r=='wed'||v.r=='foe'){const sa=v.sa||spById(v.a),sb=v.sb||spById(v.b);if(!sa||!sb)continue;const bb=babyOf(sa,sb,id);o.push({id,...v,egg:shift(v.e,1),hatch:shift(v.e,8),bb})}return o}
 const famSt=f=>{const t=today();return t<f.egg?'wed':t<f.hatch?'egg':'baby'};
 // 婚禮、孵化：只出現一次
-let wdq=0;function wdShow(f,kind){const L=LCD($('#wdl'),50,32,6),mine=!!(cfg().mh||{})[f.id],ka=id=>alumni().find(g=>g.id==id)?.k,kb=id=>Object.values(PT?.al||{}).find(g=>g.id==id)?.k,o1={k:mine?ka(f.a):kb(f.a)},o2={k:mine?kb(f.b):ka(f.b)},arch=rdNow().includes('rd_arch');let n=0;
+// 愛心、星星只放在空的地方，不能蓋到臉（企鵝會像戴眼罩）。ps 是畫面上的動物 [圖,x,y,有沒有翻面]，回傳最多 n 個放得下 5×5 的位置
+const fxFree=(ps,n,up=2,y0=8)=>{const M=new Set;for(const[k,x,y,f]of ps){const W=wd(k);SP[k].forEach((l,j)=>{const a=l.search(/[^.]/),b=l.length-1-[...l].reverse().join('').search(/[^.]/);if(a>=0)for(let i=a;i<=b;i++)M.add((x+(f?W-1-i:i))+','+(y+j))})}
+ const C=[];for(let y=y0;y<=24;y++)for(let x=1;x<=44;x++){let ok=1;for(let j=-1-up;j<=5&&ok;j++)for(let i=-1;i<=5;i++)if(M.has((x+i)+','+(y+j))){ok=0;break}if(ok)C.push([x,y])}
+ const o=[];while(C.length&&o.length<n){let b=null,bd=-1;for(const c of C){const d=o.length?Math.min(...o.map(q=>Math.hypot(q[0]-c[0],q[1]-c[1]))):50-Math.abs(c[0]-4)-Math.abs(c[1]-12);if(d>bd){bd=d;b=c}}if(o.length&&bd<8)break;o.push(b)}return o};
+let wdq=0;function wdShow(f,kind){const L=LCD($('#wdl'),50,32,6),mine=!!(cfg().mh||{})[f.id],ka=id=>alumni().find(g=>g.id==id)?.k,kb=id=>Object.values(PT?.al||{}).find(g=>g.id==id)?.k,o1={k:mine?ka(f.a):kb(f.a)},o2={k:mine?kb(f.b):ka(f.b)},arch=rdNow().includes('rd_arch');let n=0,hf=null;
  $('#wgt').textContent=kind=='w'?(f.r=='foe'?'歡喜冤家的婚禮！':'牧場婚禮！'):'寶寶出生了！';$('#wdn').textContent=kind=='w'?`${f.na}和${f.nb}結婚了！明天會生一顆蛋，7 天後孵出寶寶。`:`${f.na}和${f.nb}的寶寶「${f.bb.name}」出生了！${f.bb.tw?'而且是雙胞胎！':''}`;
  const draw=()=>{L.clear();n++;if(kind=='w'){if(arch)L.sp('l_rd_arch',14,30-SP['l_rd_arch'].length);else{L.line(8,4,42,4);for(let x=8;x<=42;x+=4)L.sp('bh',x-2,1)}
-   const k1=o1?.k,k2=o2?.k;if(k1&&SP[k1])L.sp(k1,24-wd(k1),31-SP[k1].length);if(k2&&SP[k2])L.sp(k2,26,31-SP[k2].length,{flip:1});for(const[x,y]of[[6,10],[44,8],[10,18],[40,16]])if((n+x)%2)L.sp('bh',x,y-(n%3))}
-  else{const k=f.bb.k,w=wd(k),h=SP[k].length;if(f.bb.tw){L.sp(k,24-w,31-h);L.sp(k,26,31-h,{flip:1})}else L.sp(k,25-(w>>1),31-h-(n%2));for(const[x,y]of[[6,8],[44,10],[8,20],[42,22]])if((n+y)%2){L.line(x-2,y,x+2,y);L.line(x,y-2,x,y+2)}}
+   const k1=o1?.k,k2=o2?.k;if(k1&&SP[k1])L.sp(k1,24-wd(k1),31-SP[k1].length,{mask:1});if(k2&&SP[k2])L.sp(k2,26,31-SP[k2].length,{flip:1,mask:1});hf||=fxFree([k1&&SP[k1]&&[k1,24-wd(k1),31-SP[k1].length],k2&&SP[k2]&&[k2,26,31-SP[k2].length,1],arch&&['l_rd_arch',14,30-SP.l_rd_arch.length]].filter(Boolean),4);hf.forEach(([x,y],i)=>{if((n+i)%2)L.sp('bh',x,y-(n%3))})}
+  else{const k=f.bb.k,w=wd(k),h=SP[k].length;if(f.bb.tw){L.sp(k,24-w,31-h);L.sp(k,26,31-h,{flip:1})}else L.sp(k,25-(w>>1),31-h-(n%2));hf||=fxFree(f.bb.tw?[[k,24-w,31-h],[k,26,31-h,1]]:[[k,25-(w>>1),31-h],[k,25-(w>>1),30-h]],4,0,2);hf.forEach(([x,y],i)=>{if((n+i)%2){L.line(x,y+2,x+4,y+2);L.line(x+2,y,x+2,y+4)}})}
   L.line(0,31,49,31);L.show()};
  draw();clearInterval(wdq);wdq=setInterval(()=>{if(!$('#wdg').open)return clearInterval(wdq);draw()},450);snd(kind=='w'?'full':'loot',1);$('#wdg').showModal()}
 function famCheck(){if(!PL||mode!='db'||late||$('#wdg').open||$('#okd').open)return;const ws=cfg().ws||{},t=today();for(const f of mrFam()){const s=ws[f.id];if(t>=f.hatch&&s!='h'){putCfg({ws:{...ws,[f.id]:'h'}});return wdShow(f,'h')}if(!s&&t>=f.e&&t<f.hatch){putCfg({ws:{...ws,[f.id]:'w'}});return wdShow(f,'w')}}}
@@ -1733,7 +1737,7 @@ Object.assign(LATE,{alo(b){const id=b.dataset.id,g=(cfg().pets||{})[id];if(!g)re
 // 寶寶圖鑑：點一下看是哪兩隻生的、哪天出生
 let BBA=0,DXS='p',UO=1,RKS='p';Object.assign(LATE,{bba(){BBA=!BBA;paintFam()},dxs(b){DXS=b.dataset.v;paintFam();scrollTo(0,0)},usT(){UO=!UO;paintUs()}});
 function bbShow(key){const fs=mrFam().filter(f=>famSt(f)=='baby'&&f.bb&&[f.sa||spById(f.a),f.sb||spById(f.b)].sort().join('+')==key);if(!fs.length)return;const f=fs[0],L=LCD($('#wdl'),50,32,6),mine=!!(cfg().mh||{})[f.id],ka=id=>alumni().find(g=>g.id==id)?.k,kb=id=>Object.values(PT?.al||{}).find(g=>g.id==id)?.k,k1=mine?ka(f.a):kb(f.a),k2=mine?kb(f.b):ka(f.b),bk=f.bb.k;
- L.clear();if(k1&&SP[k1])L.sp(k1,1,31-SP[k1].length);if(k2&&SP[k2])L.sp(k2,49-wd(k2),31-SP[k2].length,{flip:1});L.sp(bk,25-(wd(bk)>>1),31-SP[bk].length);L.sp('bh',23,Math.max(1,31-SP[bk].length-7));L.line(0,31,49,31);L.show();
+ L.clear();if(k1&&SP[k1])L.sp(k1,1,31-SP[k1].length);if(k2&&SP[k2])L.sp(k2,49-wd(k2),31-SP[k2].length,{flip:1});L.sp(bk,25-(wd(bk)>>1),31-SP[bk].length,{mask:1});L.sp('bh',23,1);L.line(0,31,49,31);L.show();
  $('#wgt').textContent=f.bb.name;$('#wdn').textContent=fs.map(f=>`${f.na} ♡ ${f.nb} 的寶寶${f.bb.tw?'（雙胞胎）':''}，${f.hatch.replaceAll('-','/')} 出生`).join('\n');clearInterval(wdq);$('#wdg').showModal()}
 Object.assign(LATE,{bbi(b){bbShow(b.dataset.k)}});
 function famObjs(){const o=[];for(const f of mrFam()){const s=famSt(f);if(s=='egg')o.push({id:'eg'+f.id,k:'bbegg',name:'蛋',kind:'蛋',fam:f.id,stay:1});else if(s=='baby'&&f.bb){o.push({id:'bb'+f.id,k:f.bb.k,name:f.bb.name,kind:'寶寶',fam:f.id});if(f.bb.tw)o.push({id:'bc'+f.id,k:f.bb.k,name:f.bb.name,kind:'寶寶',fam:f.id})}}return o}
