@@ -2834,7 +2834,7 @@ function drawMB(){const L=L6,x=mbOf(),p=petState(),k=lookS(p),t=still?0:performa
  L.box(0,0,57,9,0);L.line(0,9,56,9);L.line(3,2,53,2);L.line(3,6,53,6);L.line(2,3,2,5);L.line(54,3,54,5);const n=x.won?0:Math.ceil(51*x.hp/x.mx);if(n)L.box(3,3,n,3,1);L.line(0,41,56,41);L.show()}
 /* ---------- 月底大魔王：兩個人同時打，跑、跳、蹲、打、集氣、救人 ----------
    出招表用同一個種子算，兩支手機會同時看到同一招；有沒有被打到，各自的手機自己判斷，網路慢也公平 */
-const RW=100,RH=88,RG=75,RDK=30,REG=t=>RWP[t][4]*1.9,RSUP=27,RBOTH=40,RTRY=3,RHP=5,REN=6,L9=LCD($('#l9'),RW,RH,8);
+const RW=100,RH=88,RG=75,RDK=33,REG=t=>RWP[t][4]*1.9,RSUP=27,RBOTH=40,RTRY=3,RHP=5,REN=6,L9=LCD($('#l9'),RW,RH,8);
 // 每個月三招（第一招是牠的絕招）、怕哪兩種武器
 const RMV={1:['ball','drop','shot'],2:['quake','dash','wave'],3:['wind','drop','rain'],4:['ball','beam','shot'],5:['drop','dash','rain'],6:['beam','wave','ball'],7:['dash','ball','quake'],8:['suck','wind','beam'],9:['rain','wave','drop'],10:['dark','shot','beam'],11:['suck','dash','drop'],12:['shot','drop','quake']};
 const RWK={1:['sweep','stab'],2:['sing','fire'],3:['sweep','fire'],4:['bonk','slash'],5:['stab','sing'],6:['slash','bonk'],7:['bonk','slash'],8:['cast','sing'],9:['slash','stab'],10:['cast','fire'],11:['stab','sweep'],12:['fire','bonk']};
