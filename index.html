@@ -2099,13 +2099,13 @@ function chat(){const ft=fest(today());if(ft&&Math.random()<.5)return ft.m;const
 /* 五個小活動：丟餅乾、猜左右、洗澡、換裝、摸摸，都要自己動手。CARE 是正在玩的那一個 */
 let CARE=null,pgT=0,pgG=0,bTop=false;
 const pgSay=t=>{line=t;$('#mood').textContent=t},cHash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return(h^h>>>13)>>>0},
- cDone=()=>{const c=cfg().c5;return c?.d==today()?String(c.k).split(','):[]};
-// 今天做過哪幾件，上面的圖示會變深；五件都做過，牠會送一塊餅乾
-function cMark(k){if(k=='pat'&&!petState().s){const f=fedMk();if(f.mg)putCfg(f)}const l=cDone();if(l.includes(k))return;l.push(k);const P=cfg().pet;if(l.length>=5)pgG=1;putCfg({c5:{d:today(),k:l.join()},...(pgG&&P?{pet:{...P,cw:(P.cw||0)+1}}:{})})}
+ cDone=()=>{const c=cfg().c5;return c?.d==today()?[...new Set(String(c.k).split(',').map(k=>k=='rps'||k=='hl'?'game':k))].filter(k=>MENU.some(m=>m[0]==k)):[]};
+// 今天做過哪幾件，上面的圖示會變深；五件都做過，牠會送一塊餅乾，一天只送一次（猜拳、比大小、猜左右都算「遊戲」這一件）
+function cMark(k){if(k=='pat'&&!petState().s){const f=fedMk();if(f.mg)putCfg(f)}const l=cDone();if(l.includes(k))return;l.push(k);const P=cfg().pet,c=cfg().c5,win=l.length==5&&!(c?.d==today()&&(c.g||String(c.k).split(',').length>=5));if(win)pgG=1;putCfg({c5:{d:today(),k:l.join(),g:win||c?.d==today()&&(c.g||String(c.k).split(',').length>=5)?1:0},...(win&&P?{pet:{...P,cw:(P.cw||0)+1}}:{})})}
 function pgGo(o,t){CARE={...o,t0:performance.now()};sel=MENU.findIndex(m=>m[0]==({ck:'snack',gm:'game',rps:'game',hl:'game',kn:'pat',tk:'pat'}[o.k]||o.k));act='pg';at=1e9;hop=eat=0;pgSay(t);paintPl();$('.scr').style.touchAction=o.k=='bath'?'none':'';clearInterval(pgT);pgT=setInterval(()=>{if(!CARE||v0()!='day')return clearInterval(pgT);if(performance.now()-lk>3e4){pgStop();return}drawPet()},still?150:33);drawPet()}
 function pgStop(){CARE=null;clearInterval(pgT);$('.scr').style.touchAction='';act='';line='';paintPl();if(v0()=='day')menuSay()}
 // 結束，接著演一段
-function pgEnd(a,n,t,done){const k=CARE?.k||done;CARE=null;clearInterval(pgT);$('.scr').style.touchAction='';paintPl();go(a,n,t);if(done&&k)cMark(k)}
+function pgEnd(a,n,t,done){const k=typeof done=='string'?done:CARE?.k;CARE=null;clearInterval(pgT);$('.scr').style.touchAction='';paintPl();go(a,n,t);if(done&&k)cMark(k)}
 const SPOT=['頭','肚子','腳'],spotOf=()=>cHash((cfg().pet?.start||'')+today())%3;
 function pgPlay(k,p){const nm=cfg().name;
  // 還是蛋的時候只能睡覺和摸摸
