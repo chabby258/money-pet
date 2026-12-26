@@ -3565,7 +3565,9 @@ function toyTo(u,k){const T=$('#toy');if(toyQ==u||!toyQ&&T.getAttribute('src')==
 let sorG=0;function sorry(){if(sorG||!cfg().pet||cfg().sor1)return;sorG=1;setTimeout(()=>{if(cfg().sor1)return;putCfg({sor1:1});pgCk(10);snd('loot');toast('錢錢雞送你 10 塊餅乾，謝謝你幫忙抓問題！')},2500)}
 // 一次性：恩恩送璿璿 2 個寶箱（補償）。只在璿璿那支手機開
 var cmpG=0;function cmpGift(){try{if(cmpG||mode!='db'||document.body.dataset.v!='day'||!PL||!PT?.n||!cfg().pet||cfg().cmp1)return;const me1=nick(),m=mate();if(/恩/.test(me1)||!(/璿/.test(me1)||/恩/.test(m)))return;cmpG=1;setTimeout(()=>{if(cfg().cmp1)return;putCfg({cmp1:1});const a=chestGive('m'),b=chestGive('m');chOpen({t:`${m}送你的寶箱 1／2`,sz:'m',got:a,s:`${m}說要補償你，送你兩個寶箱！`,next:()=>chOpen({t:`${m}送你的寶箱 2／2`,sz:'m',got:b,s:'寶物都放進寶物櫃了，去換裝看看吧'})})},2500)}catch(_){}}
-function render(){sorry();cmpGift();
+// 一次性：之前畢業餅乾會歸零，補 15 塊。只在璿璿那支手機開
+var ck15G=0;function ck15(){try{if(ck15G||!live||mode!='db'||document.body.dataset.v!='day'||!PL||!PT?.n||!cfg().pet||cfg().ck15)return;const me1=nick(),m=mate();if(/恩/.test(me1)||!(/璿/.test(me1)||/恩/.test(m)))return;ck15G=1;setTimeout(()=>{if(cfg().ck15||!cfg().pet){ck15G=0;return}putCfg({ck15:1,pet:{...cfg().pet,cw:(cfg().pet.cw||0)+15}});snd('loot');toast('畢業時不見的餅乾，補你 15 塊！')},4500)}catch(_){}}
+function render(){sorry();cmpGift();ck15();
  const v=document.body.dataset.v,t=today(),C=cfg(),wait=mode=='wait'||mode=='load',p=petState();
  /* 首頁 */
  const nm=C.name;$('#nm').textContent=nm;$('#nd').textContent=p.any?p.kind:EGG[p.P.egg];$('#n2').textContent=p.any?`第 ${p.n} 天`:'';
@@ -3827,7 +3829,7 @@ const paintP=()=>{$('#eggs').innerHTML=Object.keys(EGG).map(k=>`<button type="bu
 function pickDlg(g,sw){const p=petState();K={egg:sw?p.P.egg:'dot',shell:p.P.shell||'teal',g,sw};$('#pt').textContent=g?'再領一顆蛋':sw?'換一顆蛋':'選一顆蛋';$('#pg').innerHTML=g?`<div class="none" style="text-align:center"><img src="${spu(p.spr)}" alt="" style="width:120px;margin:6px auto"><p>${h(cfg().name)}畢業了，是<b style="font-weight:400">${p.kind}</b>！<br><span class="sub">搬去牧場住了</span></p></div>`:'';$('#pn').value=g?'':p.P.none||sw?cfg().name:'';paintP();$('#pold').hidden=!!cfg().pet;$('#pdlg').showModal();$('#pdlg').scrollTop=0}
 $('#fp').addEventListener('submit',e=>{e.preventDefault();if(K.sw){$('#pdlg').close();putCfg({pet:{...cfg().pet,egg:K.egg,shell:K.shell,name:$('#pn').value.trim()||'錢錢雞'}});toast('換好了，天數不會重算');return}const t=today(),p=petState(),c={},first=!cfg().pet;
  const old=cfg().name,gift=K.g&&p.n>=DAYS[4];if(K.g&&p.s>=3)c.pets={['p'+Date.now().toString(36)]:{egg:p.P.egg,sp:p.sp,hab:p.hab,name:cfg().name,start:p.P.start,end:t,days:p.n,e:(x=>x.length)(S.filter(e=>e.d>=p.P.start&&e.t!='v')),m:S.filter(e=>e.d>=p.P.start&&e.t=='e').length}};
- const st=first?'2000-01-01':logged().has(t)?shift(t,1):t;c.pet={egg:K.egg,sp:roll1(),shell:K.shell,name:$('#pn').value.trim()||'錢錢雞',start:st,hab:null};
+ const st=first?'2000-01-01':logged().has(t)?shift(t,1):t;c.pet={egg:K.egg,sp:roll1(),shell:K.shell,name:$('#pn').value.trim()||'錢錢雞',start:st,hab:null,...(K.g?{cw:cook()}:{})};/* 畢業後餅乾留給下一隻 */
  $('#pdlg').close();putCfg(c);tab('day');toast(K.g?'已經住進圖鑑了，新的蛋來了':'好好照顧牠喔');
  if(gift){const g=chestGive('s');chOpen({t:'畢業禮物',sz:'s',got:g,s:`${old}謝謝你陪了牠 ${p.n} 天`})}});
 /* ---------- 匯出 ---------- */
