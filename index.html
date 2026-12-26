@@ -3568,13 +3568,15 @@ const entry=(e,dt)=>{const c=catOf(e),pw=e.t=='t'?`${accN(e.ac)} → ${accN(e.to
 let toyQ='';
 function toyTo(u,k){const T=$('#toy');if(toyQ==u||!toyQ&&T.getAttribute('src')==u&&$('.toy').dataset.s==k)return;if(mode=='wait'||mode=='load')return;toyQ=u;const i=new Image,f=()=>{if(toyQ!=u)return;T.src=u;$('.toy').dataset.s=k};i.src=u;i.complete?f():i.decode().then(f,f)}
 // 一次性的小禮物：讓你看到不該看的東西，賠 10 塊餅乾
-let sorG=0;function sorry(){if(sorG||!cfg().pet||cfg().sor1)return;sorG=1;setTimeout(()=>{if(cfg().sor1)return;putCfg({sor1:1});pgCk(10);snd('loot');toast('錢錢雞送你 10 塊餅乾，謝謝你幫忙抓問題！')},2500)}
+// 補償只給 12/26 下午 2 點以前就在用的人，看第一筆帳是什麼時候打的（不是帳的日期），之後加入的都沒有
+const oldP=()=>S.some(e=>e.at>1e12&&e.at<Date.parse('2026-12-26T14:00:00+08:00'));
+let sorG=0;function sorry(){if(sorG||!cfg().pet||cfg().sor1||!oldP())return;sorG=1;setTimeout(()=>{if(cfg().sor1)return;putCfg({sor1:1});pgCk(10);snd('loot');toast('錢錢雞送你 10 塊餅乾，謝謝你幫忙抓問題！')},2500)}
 // 一次性：恩恩送璿璿 2 個寶箱（補償）。只在璿璿那支手機開
-var cmpG=0;function cmpGift(){try{if(cmpG||mode!='db'||document.body.dataset.v!='day'||!PL||!PT?.n||!cfg().pet||cfg().cmp1)return;const me1=nick(),m=mate();if(/恩/.test(me1)||!(/璿/.test(me1)||/恩/.test(m)))return;cmpG=1;setTimeout(()=>{if(cfg().cmp1)return;putCfg({cmp1:1});const a=chestGive('m'),b=chestGive('m');chOpen({t:`${m}送你的寶箱 1／2`,sz:'m',got:a,s:`${m}說要補償你，送你兩個寶箱！`,next:()=>chOpen({t:`${m}送你的寶箱 2／2`,sz:'m',got:b,s:'寶物都放進寶物櫃了，去換裝看看吧'})})},2500)}catch(_){}}
+var cmpG=0;function cmpGift(){try{if(cmpG||mode!='db'||document.body.dataset.v!='day'||!PL||!PT?.n||!cfg().pet||cfg().cmp1||!oldP())return;const me1=nick(),m=mate();if(/恩/.test(me1)||!(/璿/.test(me1)||/恩/.test(m)))return;cmpG=1;setTimeout(()=>{if(cfg().cmp1)return;putCfg({cmp1:1});const a=chestGive('m'),b=chestGive('m');chOpen({t:`${m}送你的寶箱 1／2`,sz:'m',got:a,s:`${m}說要補償你，送你兩個寶箱！`,next:()=>chOpen({t:`${m}送你的寶箱 2／2`,sz:'m',got:b,s:'寶物都放進寶物櫃了，去換裝看看吧'})})},2500)}catch(_){}}
 // 一次性：之前畢業餅乾會歸零，補 15 塊。只在璿璿那支手機開
-var ck15G=0;function ck15(){try{if(ck15G||!live||mode!='db'||document.body.dataset.v!='day'||!PL||!PT?.n||!cfg().pet||cfg().ck15)return;const me1=nick(),m=mate();if(/恩/.test(me1)||!(/璿/.test(me1)||/恩/.test(m)))return;ck15G=1;setTimeout(()=>{if(cfg().ck15||!cfg().pet){ck15G=0;return}putCfg({ck15:1,pet:{...cfg().pet,cw:(cfg().pet.cw||0)+15}});snd('loot');toast('畢業時不見的餅乾，補你 15 塊！')},4500)}catch(_){}}
+var ck15G=0;function ck15(){try{if(ck15G||!live||mode!='db'||document.body.dataset.v!='day'||!PL||!PT?.n||!cfg().pet||cfg().ck15||!oldP())return;const me1=nick(),m=mate();if(/恩/.test(me1)||!(/璿/.test(me1)||/恩/.test(m)))return;ck15G=1;setTimeout(()=>{if(cfg().ck15||!cfg().pet){ck15G=0;return}putCfg({ck15:1,pet:{...cfg().pet,cw:(cfg().pet.cw||0)+15}});snd('loot');toast('畢業時不見的餅乾，補你 15 塊！')},4500)}catch(_){}}
 // 一次性：每個玩家補償 99 塊餅乾（12/26 以前就開始記帳的）
-var ckHG=0;function ck100(){try{if(ckHG||!live||mode!='db'||document.body.dataset.v!='day'||!cfg().pet||cfg().ck100||!(firstD()&&firstD()<='2026-12-26'))return;ckHG=1;setTimeout(()=>{if(cfg().ck100||!cfg().pet||document.body.dataset.v!='day'||$('dialog[open]')||CHO){ckHG=0;return}putCfg({ck100:1,pet:{...cfg().pet,cw:(cfg().pet.cw||0)+99}});snd('loot');okBox({t:'補償禮物',n:'送你 99 塊餅乾！',b:`現在有 ${cook()} 塊`,s:'謝謝你陪牠，也謝謝你幫忙抓問題。'})},7000)}catch(_){}}
+var ckHG=0;function ck100(){try{if(ckHG||!live||mode!='db'||document.body.dataset.v!='day'||!cfg().pet||cfg().ck100||!oldP())return;ckHG=1;setTimeout(()=>{if(cfg().ck100||!cfg().pet||document.body.dataset.v!='day'||$('dialog[open]')||CHO){ckHG=0;return}putCfg({ck100:1,pet:{...cfg().pet,cw:(cfg().pet.cw||0)+99}});snd('loot');okBox({t:'補償禮物',n:'送你 99 塊餅乾！',b:`現在有 ${cook()} 塊`,s:'謝謝你陪牠，也謝謝你幫忙抓問題。'})},7000)}catch(_){}}
 function render(){sorry();cmpGift();ck15();ck100();ckCap();
  const v=document.body.dataset.v,t=today(),C=cfg(),wait=mode=='wait'||mode=='load',p=petState();
  /* 首頁 */
