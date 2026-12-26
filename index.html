@@ -2092,7 +2092,9 @@ let PVW=null,PVF=null;const wear=s=>{const v=PVW&&s in PVW?PVW[s]:cfg().wear?.[s
 const wd=k=>Math.max(...SP[k].map(l=>l.length));
 /* 跟牠玩：記一筆得一塊餅乾，吃越多學越多把戲 */
 let hg0=0,hy=0,act='',at=0,G3=null,line='';
-const TRICK=[[0,'跳一下'],[5,'轉圈圈'],[12,'跳舞'],[25,'衝刺'],[40,'後空翻'],[60,'變不見'],[85,'唱歌'],[120,'裝死']],ate=()=>cfg().pet?.ck||0,cook=()=>{const t0=today(),p0=petOf().start;return Math.max(0,S.filter(e=>e.d<'2026-12-22'&&e.d>=p0&&e.t!='t'&&e.d<=t0&&!(e.ig&&e.ix>1)).length+(cfg().pet?.cw||0)-ate()-(cfg().pet?.cs||0))};
+const TRICK=[[0,'跳一下'],[5,'轉圈圈'],[12,'跳舞'],[25,'衝刺'],[40,'後空翻'],[60,'變不見'],[85,'唱歌'],[120,'裝死']],ate=()=>cfg().pet?.ck||0,CKM=99,cookR=()=>{const t0=today(),p0=petOf().start;return Math.max(0,S.filter(e=>e.d<'2026-12-22'&&e.d>=p0&&e.t!='t'&&e.d<=t0&&!(e.ig&&e.ix>1)).length+(cfg().pet?.cw||0)-ate()-(cfg().pet?.cs||0))},cook=()=>Math.min(CKM,cookR());
+// 餅乾最多 99 塊，多的收起來，花掉之後數字才會真的變少
+function ckCap(){const P=cfg().pet,x=P&&live?cookR()-CKM:0;if(x>0)putCfg({pet:{...P,cs:(P.cs||0)+x}})}
 const GS={haha:'miss',shine:'find',pose:'yes',gift:'loot',nope:'no',roll:'duck',egg:'egg',no:'no',snack:'eat',bath:'bath',ask:'ask'};function go(k,n,s){snd(k=='show'?s[1]=='對'?'yes':'bad':GS[k]||'pat');act=k;at=n;hop=eat=0;line=s;$('#mood').textContent=s;if(!still||k!='ask')drawPet()}
 const MENU=[['snack','餅乾'],['game','猜左右'],['bath','洗澡'],['dress','換裝'],['pat','摸摸']];let sel=-1,lk=0,kn=0;try{kn=+localStorage.getItem('doodle-kb')||0}catch(e){}
 // 按鍵上的字：剛開始玩、正在選東西、玩猜左右時才出現
@@ -3571,7 +3573,9 @@ let sorG=0;function sorry(){if(sorG||!cfg().pet||cfg().sor1)return;sorG=1;setTim
 var cmpG=0;function cmpGift(){try{if(cmpG||mode!='db'||document.body.dataset.v!='day'||!PL||!PT?.n||!cfg().pet||cfg().cmp1)return;const me1=nick(),m=mate();if(/恩/.test(me1)||!(/璿/.test(me1)||/恩/.test(m)))return;cmpG=1;setTimeout(()=>{if(cfg().cmp1)return;putCfg({cmp1:1});const a=chestGive('m'),b=chestGive('m');chOpen({t:`${m}送你的寶箱 1／2`,sz:'m',got:a,s:`${m}說要補償你，送你兩個寶箱！`,next:()=>chOpen({t:`${m}送你的寶箱 2／2`,sz:'m',got:b,s:'寶物都放進寶物櫃了，去換裝看看吧'})})},2500)}catch(_){}}
 // 一次性：之前畢業餅乾會歸零，補 15 塊。只在璿璿那支手機開
 var ck15G=0;function ck15(){try{if(ck15G||!live||mode!='db'||document.body.dataset.v!='day'||!PL||!PT?.n||!cfg().pet||cfg().ck15)return;const me1=nick(),m=mate();if(/恩/.test(me1)||!(/璿/.test(me1)||/恩/.test(m)))return;ck15G=1;setTimeout(()=>{if(cfg().ck15||!cfg().pet){ck15G=0;return}putCfg({ck15:1,pet:{...cfg().pet,cw:(cfg().pet.cw||0)+15}});snd('loot');toast('畢業時不見的餅乾，補你 15 塊！')},4500)}catch(_){}}
-function render(){sorry();cmpGift();ck15();
+// 一次性：每個玩家補償 99 塊餅乾（12/26 以前就開始記帳的）
+var ckHG=0;function ck100(){try{if(ckHG||!live||mode!='db'||document.body.dataset.v!='day'||!cfg().pet||cfg().ck100||!(firstD()&&firstD()<='2026-12-26'))return;ckHG=1;setTimeout(()=>{if(cfg().ck100||!cfg().pet||document.body.dataset.v!='day'||$('dialog[open]')||CHO){ckHG=0;return}putCfg({ck100:1,pet:{...cfg().pet,cw:(cfg().pet.cw||0)+99}});snd('loot');okBox({t:'補償禮物',n:'送你 99 塊餅乾！',b:`現在有 ${cook()} 塊`,s:'謝謝你陪牠，也謝謝你幫忙抓問題。'})},7000)}catch(_){}}
+function render(){sorry();cmpGift();ck15();ck100();ckCap();
  const v=document.body.dataset.v,t=today(),C=cfg(),wait=mode=='wait'||mode=='load',p=petState();
  /* 首頁 */
  const nm=C.name;$('#nm').textContent=nm;$('#nd').textContent=p.any?p.kind:EGG[p.P.egg];$('#n2').textContent=p.any?`第 ${p.n} 天`:'';
