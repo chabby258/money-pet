@@ -3475,17 +3475,18 @@ let tmb=0;
 function tearMon(d,k){const days=k=='w'?wkOf(d).filter(x=>x<=d):[d],c={};S.forEach(e=>{if(e.t=='e'&&!e.z&&days.includes(e.d))c[e.c]=(c[e.c]||0)+e.a});const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];
  if(top)return{t:'e',c:top[0],a:top[1],n:'',id:'tear-'+d,d,lv:k=='w'?1:0};
  const T=tearOf(),sv=k=='d'&&wkOf(d).filter(x=>x!=d&&T[x]?.sv).length<2;return{t:'e',c:'star',a:0,n:'',id:'tear-'+d,d,lv:k=='w'?1:0,sv}}
-function tearGo(d){const k=tKind(d),late=d!=today(),e=k=='m'?null:tearMon(d,k),pay=!late&&payDay(d),T={...tearOf()};for(const x in T)if(x<shift(today(),-70))delete T[x];T[d]={k,late:late?1:0,sv:e?.sv?1:0,pay:pay?1:0,at:Date.now()};putCfg({tear:T});if(cfg().pet)pgCk(2);
+// 今天沒記帳就撕紙＝今天沒花錢：蓋章，也算有餵（集點卡、養大天數都算）
+function tearGo(d){if(!hasRec(d)&&d==today())put('z'+d,{d,z:1});const k=tKind(d),late=d!=today(),e=k=='m'?null:tearMon(d,k),pay=!late&&payDay(d),T={...tearOf()};for(const x in T)if(x<shift(today(),-70))delete T[x];T[d]={k,late:late?1:0,sv:e?.sv?1:0,pay:pay?1:0,at:Date.now()};putCfg({tear:T});if(cfg().pet)pgCk(2);
  const ex=[];if(pay)ex.push(['發薪日！',chestGive('m')]);if(k=='m'&&!late&&D(d).getDay()==0)ex.push(['週日的寶箱',chestGive('m')]);
  $('#zdlg').open&&$('#zdlg').close();$('#dlg').open&&$('#dlg').close();
  const go=()=>{if(k=='m'){snd('win');tmb=1;tab('day');LATE.rvo({dataset:{m:d.slice(0,7)},closest:()=>null});return}fight({...e,tear:d,late})};
  const nx=i=>{if(i>=ex.length)return go();chOpen({t:ex[i][0],sz:'m',got:ex[i][1],s:'撕紙也拿到 2 塊餅乾',next:()=>nx(i+1)})};nx(0)}
-function tcAsk(){const d=ZD,k=tKind(d);if(!hasRec(d)){snd('no');return toast(d==today()?'今天還沒記帳。沒花錢的話，先在首頁按「今天沒花錢？」':'這天沒有記帳，先補記再撕')}
- $('#tct').textContent=d==today()?'今天都記完了嗎？':'補撕昨天的紙';$('#tcs').textContent=(d==today()?`撕了就會開始打怪喔。撕完再記的帳，一樣會算進帳本。\n已經連續撕紙 ${tStreak()} 天，今天掉寶箱的機會 ${Math.round(dropCh()*100)}%。`:'一樣可以打怪，但補撕的沒有寶箱。')+(k=='w'?'\n今天週日，要打巨大怪！':k=='m'?'\n月底大結算：先看這個月的總結，再去打大魔王。':'');$('#tcd').showModal()}
+function tcAsk(){const d=ZD,k=tKind(d);const no=!hasRec(d);if(no&&d!=today()){snd('no');return toast('這天沒有記帳，先補記再撕')}
+ $('#tct').textContent=no?'今天沒花錢嗎？':d==today()?'今天都記完了嗎？':'補撕昨天的紙';$('#tcs').textContent=(d==today()?`${no?'會蓋「沒花錢」的章，集點卡也算今天有餵。\n':''}撕了就會開始打怪喔。撕完再記的帳，一樣會算進帳本。\n已經連續撕紙 ${tStreak()} 天，今天掉寶箱的機會 ${Math.round(dropCh()*100)}%。`:'一樣可以打怪，但補撕的沒有寶箱。')+(k=='w'?'\n今天週日，要打巨大怪！':k=='m'?'\n月底大結算：先看這個月的總結，再去打大魔王。':'');$('#tcd').showModal()}
 const zNeed=()=>ZT&&!ZT.ok&&canTear(ZD);
 function paintTear(){const y=yday(),t=today(),h=new Date().getHours();let x='';
  if(lateOK()&&hasRec(y))x=`<div class="us"><button data-a="tlate"><span>昨天的紙還沒撕，可以補撕</span></button><button class="btn c" data-a="tlate">補撕</button></div>`;
- else if(!torn(t)&&hasRec(t)&&h>=18)x=`<div class="us"><button data-a="tnow"><span>${tKind(t)=='m'?'月底了！撕紙看這個月的總結':tKind(t)=='w'?'週日了！撕紙打巨大怪':'今天記完了嗎？撕紙打怪'}</span></button><button class="btn c" data-a="tnow">撕紙</button></div>`;
+ else if(!torn(t)&&h>=18)x=`<div class="us"><button data-a="tnow"><span>${tKind(t)=='m'?'月底了！撕紙看這個月的總結':tKind(t)=='w'?'週日了！撕紙打巨大怪':hasRec(t)?'今天記完了嗎？撕紙打怪':'今天沒花錢？也可以撕紙'}</span></button><button class="btn c" data-a="tnow">撕紙</button></div>`;
  if($('#tear').innerHTML!=x)$('#tear').innerHTML=x;
  const b=$('[data-a=zout] span');if(b)b.textContent=torn(t)?'看收據':'撕紙結帳'}
 function ztip(){const r=$('#zr');toast('用手指捏住紙，往左或往右拉，才會撕下來');if(r){r.classList.remove('wig');void r.offsetWidth;r.classList.add('wig')}}
