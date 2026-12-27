@@ -3772,7 +3772,7 @@ var djG=0;function djFix(){try{if(djG||!live||mode!='db'||document.body.dataset.
 /* 以前先記帳才領蛋的人，那天沒算到，補回來 */
 function eggFix(){const P=cfg().pet;if(!live||!P?.start)return;const l=Object.values(cfg().pets||{}).map(x=>x?.end||'').sort().at(-1);if(l&&P.start==shift(l,1)&&l<=today()&&logged().has(l))putCfg({pet:{...P,start:l}})}
 /* 寵物有變化（破殼、脫殼、長大、養滿）就在首頁跳出來，對方的也會 */
-var evT=0,evI=0;const evTx=(s,p,w)=>({1:[`${w}破殼了！`,`裡面是${SPE[p.sp][2]}`],2:[`${w}脫殼了！`,'現在是小時候，會越來越大隻'],3:[`${w}長大了！`,`是一隻${p.kind}`],4:[`${w}養滿 14 天了！`,'可以去畢業典禮了']})[s];
+var evT=0,evI=0;const evTx=(s,p,w)=>({1:[`${w}破殼了！`,'還躲在殼裡，看不出來是什麼…'],2:[`${w}脫殼了！`,'現在是小時候，會越來越大隻'],3:[`${w}長大了！`,`是一隻${p.kind}`],4:[`${w}養滿 14 天了！`,'可以去畢業典禮了']})[s];
 function evGet(){const C=cfg();if(C.pet){const p=petState(),k=Object.keys(C.pets||{}).length,e=C.evs;if(!e||e.k!=k){const t=today(),n=[...logged()].filter(d=>d>=p.P.start&&d<t).length,b=e?0:DAYS.findLastIndex(x=>Math.min(DAYS[4],n)>=x);if(p.s>b)return{s:p.s,p,w:C.name||'牠',b,save:{evs:{k,s:p.s}}};if(!e||e.s!=p.s)putCfg({evs:{k,s:p.s}})}else if(p.s>e.s)return{s:p.s,p,w:C.name||'牠',b:e.s,save:{evs:{k,s:p.s}}}}
  const q=PL&&PT?.pet;if(q&&SPE[q.sp]){const k=q.sp+'|'+(q.name||''),e=C.evp;if(!e||e.k!=k)putCfg({evp:{k,s:q.s||0}});else if((q.s||0)>e.s)return{s:q.s,p:q,w:`${mate()}的${q.name||'寵物'}`,b:e.s,o:1,save:{evp:{k,s:q.s}}}}return null}
 function evo(){try{if(!live||evT||document.body.dataset.v!='day')return;eggFix();if(!evGet())return;evT=setTimeout(()=>{evT=0;if(document.body.dataset.v!='day')return;if($('dialog[open]')||CHO||CE){evT=setTimeout(()=>{evT=0;evo()},2500);return}const g=evGet();if(!g)return;putCfg(g.save);evShow(g)},1600)}catch(_){}}
