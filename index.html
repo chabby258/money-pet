@@ -303,7 +303,7 @@ dialog::backdrop{background:#3b3535aa}@media(min-width:600px){dialog{margin:auto
 #inf{background:var(--white);border:3px solid var(--ink);padding:4px 11px 5px;clip-path:polygon(3px 0,calc(100% - 3px) 0,calc(100% - 3px) 3px,100% 3px,100% calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) 100%,3px 100%,3px calc(100% - 3px),0 calc(100% - 3px),0 3px,3px 3px)}
 #inf #mood{font-size:18px!important;min-height:26px!important;line-height:26px!important}
 #inf .btn::before{display:none}#inf .btn,#inf .btn:active{border:0!important;position:relative}
-#day #inf .two{gap:10px;max-height:none}#day #inf .two .btn{min-height:29px;padding:0;font-size:18px;justify-content:flex-start;gap:8px}#day #inf .two .btn+.btn{justify-content:flex-end}#inf .two b{font-size:18px}
+#day #inf .two{gap:10px;max-height:none;grid-template-columns:auto auto;justify-content:space-between}#day #inf .two .btn{min-height:29px;padding:0;font-size:18px;justify-content:flex-start;gap:8px}#day #inf .two .btn+.btn{justify-content:flex-end}#inf .two b{font-size:18px}
 #inf .btn::after{content:'';position:absolute;inset:-6px -4px}
 #inf #tb[data-a=zero] span,#inf .tg1{background:#B2544A!important;color:#FFFDF4;padding:1px 8px 2px}#inf #tb[data-a=zero] b{display:none}
 #day #inf .us{background:none;border:0;max-height:none;gap:8px;align-items:center}#day #inf .us>button:first-child{border:0;background:none;min-height:30px;padding:0;font-size:18px;gap:6px}#inf .us img{width:26px;height:26px}
@@ -3373,10 +3373,14 @@ const isFx=e=>{if(e.t!='e')return false;if(/^r.+-\d{4}-\d\d$/.test(e.id)||/房�
 // 每個分類跟上一段同一天比
 const cmpTx=(id,a,pv,nm,wd)=>{if(!pv)return'';const p=pv[id]||0,d=a-p;return`<small class="cmp${!p?'':d>0?' up':d<0?' dn':''}">${!p?`${nm}沒有這項`:d?`比${nm}${d>0?'多':'少'} ${$$$(Math.abs(d))}`:`跟${nm}一樣`}</small>`},
  byC=(l,T0)=>{const o={};l.forEach(e=>{if(e.t==T0)o[e.c]=(o[e.c]||0)+e.a});return o};
+// 這個月還沒繳的固定支出
+const recWait=m=>recs().filter(r=>(r.t||'e')=='e'&&r.a&&!recDone(r,m)&&r.sk!=m&&(!msA(r)||msA(r).includes(+m.slice(5)))).reduce((s,r)=>s+r.a,0);
+// 今天還能花多少：預算扣掉今天以前花的和還沒繳的固定支出，平均分給剩下的每一天，再扣今天花的。今天繳的固定支出不算今天亂花
+const dayLeft=(bud,t=today())=>{const m=t.slice(0,7),[y,k]=m.split('-').map(Number),n=new Date(y,k,0).getDate()-+t.slice(8)+1,l=inM(m),v=tot(noFx(l.filter(e=>e.d==t)),'e'),pool=bud-(tot(l,'e')-v)-recWait(m);return{pool,left:Math.floor(Math.max(0,pool)/n)-v}};
 // 平常一天花多少、照這樣月底大概花多少：固定的不算進平均，剩下還沒繳的固定支出另外加
 function estHtml(m,l){const t=today(),now=m==t.slice(0,7),[y,k]=m.split('-').map(Number),n=new Date(y,k,0).getDate(),f0=S.reduce((q,e)=>!q||e.d<q?e.d:q,''),a=f0.slice(0,7)==m?+f0.slice(8):1,b=now?+t.slice(8):n,days=b-a+1,L=l.filter(e=>+e.d.slice(8)<=b),ev=tot(noFx(L),'e');if(days<3||!ev)return'';
  const avg=ev/days,c=`<div><span>平常一天</span><b>約 ${$$$(Math.round(avg))}</b></div>`;if(!now||b>=n)return`<div class="est">${c}</div>`;
- const fut=l.filter(e=>+e.d.slice(8)>b),wt=recs().filter(r=>(r.t||'e')=='e'&&r.a&&!recDone(r,m)&&r.sk!=m&&(!msA(r)||msA(r).includes(k))).reduce((s,r)=>s+r.a,0),fx=tot(l.filter(isFx),'e')+wt,no=nfOn(l,'e'),v=ev+tot(noFx(fut),'e')+avg*(n-b)+(no?0:fx);
+ const fut=l.filter(e=>+e.d.slice(8)>b),wt=recWait(m),fx=tot(l.filter(isFx),'e')+wt,no=nfOn(l,'e'),v=ev+tot(noFx(fut),'e')+avg*(n-b)+(no?0:fx);
  return`<div class="est">${c}<div><span>照這樣，月底大約</span><b>${$$$(Math.round(v/100)*100)}</b></div></div><p class="sub">${no?'兩個都不算固定支出':fx?`月底的數字含固定支出 ${$$$(fx)}`:'用這個月平均每天花的來估'}</p>`}
 const top5=(l,T0)=>{const x=l.filter(e=>e.t==T0).sort((a,b)=>b.a-a.a).slice(0,5);return x.length>1?`<h3>${T0=='e'?'花最多的 5 筆':'賺最多的 5 筆'}</h3>${x.map(e=>entry(e,1)).join('')}`:''};
 function stepP(n){if(SVP=='w')SW=shift(SW,7*n);else SY+=n;inC='';pk=0;render()}
@@ -3819,7 +3823,7 @@ function render(){sorry();evo();djFix();cmpGift();ck15();ck100();ckCap();
  $('#grow').textContent=p.s==3?`再 ${p.next-p.n} 天送寶箱`:p.next?`再記 ${p.next-p.n} 天就${['孵出來','脫殼','長大'][p.s]}`:'養滿了，畢業送寶箱';$('#cnt').textContent=`${p.n}/${p.next||DAYS[4]}`;
  $('#stg').innerHTML=[['EG_'+p.P.egg,'蛋'],['n_'+p.sp,'剛出生'],['c_'+p.sp,'小時候'],[p.s>2?p.spr:'q','長大'],['cup','畢業']].map(([k,n],i)=>`<div class="${i==p.s?'on':i>p.s?'no':''}"><img src="${spu(i>p.s&&i<4?'q':k)}" alt="" style="${evn(i>p.s&&i<4?'q':k,44)}"><span>${n}<br>${i==4?`<i class="gd">${DAYS[3]}～${DAYS[4]}天</i>`:i==p.s?'現在':`${DAYS[i]||1} 天`}</span></div>`).join('');if(v=='ranch')stgF(p);
  {const b=$('#tb'),z=!te.length;b.dataset.a=z?'zero':'tab';b.dataset.v='adv';b.disabled=wait;b.firstChild.textContent=z?(zero[t]?'今天沒花錢':'今天沒花錢？'):`今天 ${te.length} 筆`;$('#tsum').textContent=z?(zero[t]?'✓':''):$$$(tot(te,'e'))}
- $('#fl').textContent=C.budget?(left>=0?'還能花':'超過'):'這個月';$('#fv').textContent=$$$(C.budget?Math.abs(left):spent);$('#gb').style.width=(p.next?Math.min(100,p.n/p.next*100):100)+'%';
+ {const q=C.budget&&left>=0?dayLeft(C.budget):null;$('#fl').textContent=!C.budget?'這個月':left<0?'超過':q.pool<=0?'還能花':q.left>=0?'今天還能花':'今天多花';$('#fv').textContent=$$$(!C.budget?spent:left<0?-left:q.pool<=0?left:Math.abs(q.left))}$('#gb').style.width=(p.next?Math.min(100,p.n/p.next*100):100)+'%';
  if(!wait){const sk=(p.P.start||'')+p.P.egg;if(seen&&seen[0]==sk&&p.s>seen[1]&&eat)toast(p.s==4?`養滿 14 天了！${nm}畢業會多送一個寶箱`:p.s==1?'蛋裂開了！裡面是誰呢？':`${p.s==2?(RARE.includes(p.sp)?'脫殼了！哇，是隱藏版的':'脫殼了！是'):'長大了！是'}${p.kind}`);seen=[sk,p.s]}
  /* 冒險 */
  const d=D(day),es=S.filter(e=>e.d==day);say();
@@ -3845,7 +3849,7 @@ function render(){sorry();evo();djFix();cmpGift();ck15();ck100();ckCap();
  if(oT){const cut=ym==t.slice(0,7)?t.slice(8):'31',PL0=fl(inM(shiftM(ym,-1))).filter(e=>e.d.slice(8)<=cut),pv=tot(PL0,T0),pc=pv?byC(PL0,T0):null,nc=byC(MS.filter(e=>e.d.slice(8)<=cut),T0),now=tot(MS.filter(e=>e.d.slice(8)<=cut),T0),df=now-pv,top=byT.indexOf(mxT),cs={};MS.forEach(e=>{if(e.t==T0)cs[e.c]=(cs[e.c]||0)+e.a});
   const r=Object.entries(cs).sort((a,b)=>b[1]-a[1]);
   const tp=r.length>6?r.slice(0,5).concat([['',r.slice(5).reduce((s,x)=>s+x[1],0)]]):r,G=tp.map(([id,a],q)=>({id,a,q:colOf(id),n:id?catOf({c:id}).n:'其他小筆',p:Math.round(a/oT*100)}));
-  $('#chart').innerHTML=`<button class="btn y w" id="rvgo" data-a="rvo" data-m="${ym}">看 ${+ym.slice(5)} 月回顧</button><p>${NF?'平常':''}${wd0}了 <span class="huge">${$$$(oT)}</span></p><p class="sub">${pv?`跟上個月${cut=='31'?'':'同一天'}比，${df?(df>0?'多':'少')+wd0+' '+$$$(Math.abs(df)):'剛好一樣'}`:'上個月沒有紀錄可以比'}</p>${T0=='e'?estHtml(ym,M):''}${nfBtn(M,T0)}
+  $('#chart').innerHTML=`<button class="btn y w" id="rvgo" data-a="rvo" data-m="${ym}">看 ${+ym.slice(5)} 月回顧</button><p>${NF?'平常':''}${wd0}了 <span class="huge">${$$$(oT)}</span></p><p class="sub">${pv?`跟上個月${cut=='31'?'':'同一天'}比，${df?(df>0?'多':'少')+wd0+' '+$$$(Math.abs(df)):'剛好一樣'}`:'上個月沒有紀錄可以比'}</p>${T0=='e'&&C.budget&&ym==t.slice(0,7)?`<p class="sub">這個月預算 ${$$$(C.budget)}，${left>=0?'還有':'超過'} ${$$$(Math.abs(left))}</p>`:''}${T0=='e'?estHtml(ym,M):''}${nfBtn(M,T0)}
   <h3>什麼占最多</h3><div class="pie"><canvas id="pie" width="64" height="64" role="img" aria-label="${h(G.map(x=>x.n+x.p+'%').join('、'))}"></canvas><div id="pc"></div></div><p class="sub" style="text-align:center">點圓餅或下面的分類看明細</p>
   ${r.map(([id,a],q)=>{const c=catOf({c:id}),w=Math.round(a/oT*100);return`<button class="cat" data-a="inCat" data-id="${h(id)}"><img src="${ic(c.i)}" alt=""><span><span class="bt"><span>${h(c.n)}</span><span>${$$$(a)}　${w||'不到 1'}%</span></span><u style="width:${Math.max(1,a/r[0][1]*100)}%;background:${colOf(id)}"></u>${T0=='e'&&C.cb?.[id]?`<small class="cbs${cbUse(id,ym)>C.cb[id]?' over':''}">預算 ${$$$(C.cb[id])}，${cbTx(id,C.cb[id],cbUse(id,ym))}</small>`:''}${cmpTx(id,nc[id]||0,pc,'上個月')}</span></button>${inC==id?scSum(MS.filter(e=>e.t==T0&&e.c==id),id)+`<div class="box" style="margin-bottom:8px">${MS.filter(e=>e.t==T0&&e.c==id).map(e=>entry(e,1)).join('')}</div>`:''}`}).join('')}
   ${top5(MS,T0)}<h3>每天${wd0}多少</h3>
