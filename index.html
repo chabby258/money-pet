@@ -261,6 +261,7 @@ dialog::backdrop{background:#3b3535aa}@media(min-width:600px){dialog{margin:auto
 <dialog id="wdg" aria-labelledby="wgt"><h2 id="wgt"></h2><canvas id="wdl" role="img" aria-label="牧場的大事" style="width:100%;margin:8px 0"></canvas><p id="wdn"></p><button class="btn c w big" data-a="wdx" style="margin-top:10px">好</button></dialog>
 <dialog id="snpD" aria-label="吃點心"><div class="bt"><h2>吃點心</h2><button class="btn" data-a="snpX" aria-label="關閉">✕</button></div><p class="sub" id="snpT"></p><p class="sub">一次 2 塊餅乾，最愛的算吃 3 塊。</p><div class="dx mrx" id="snpL" style="margin-top:8px;max-height:52vh;overflow:auto"></div></dialog>
 <dialog id="hmd" aria-label="小木屋"><h2>小木屋</h2><p class="sub">回家休息的一家人，不會出現在牧場上。煙囪冒煙，就是有人在家。</p><div id="hml" style="margin:8px 0"></div><button class="btn w" data-a="homX">關起來</button></dialog>
+<dialog id="pnd" aria-labelledby="pndT"><h2 id="pndT">忘記的時候叫你一聲？</h2><p style="margin:8px 0 12px">晚上 9 點還沒記帳、10 點還沒撕紙，才會傳通知。都做完了就不吵你。</p><div class="two"><button class="btn" data-a="pn" data-v="0">不用</button><button class="btn y" data-a="pn" data-v="1">好，開通知</button></div></dialog>
 <dialog id="pvd" aria-labelledby="pvt"><div class="bt"><h2 id="pvt"></h2><button class="btn" data-a="pvx" aria-label="關閉">✕</button></div><img id="pvi" alt="" style="display:block;width:100%;margin:8px 0;image-rendering:pixelated"><p class="sub" id="pvs"></p><div class="two" id="pvb" style="margin-top:10px"></div></dialog>
 <dialog id="scd" aria-labelledby="sct"><div class="bt"><h2 id="sct"></h2><button class="btn" data-a="scX" aria-label="關閉">✕</button></div><p class="sub" style="margin:6px 0">記帳時可以選，不選也可以。點一下就拿掉，已經記的帳不會變。</p><div class="chips" id="scl"></div><div class="ln" style="margin-top:8px"><input class="in" id="scin" maxlength="6" placeholder="例如 宵夜" autocomplete="off"><button class="btn c" data-a="scAdd">加進去</button></div><button class="btn c w big" style="margin-top:12px" data-a="scX">好</button></dialog>
 <dialog id="dmd" aria-labelledby="dmt"><h2 id="dmt"></h2><p id="dmp" style="white-space:pre-line;margin:8px 0"></p><textarea id="dmi" maxlength="40" rows="2" style="width:100%;box-sizing:border-box;margin:4px 0 10px;padding:10px;font:inherit;font-size:20px;border:3px solid var(--ink);background:var(--white);color:var(--ink);resize:none" aria-label="寫一句話"></textarea><div class="two"><button class="btn" data-a="dmX" id="dmx" style="justify-content:center;text-align:center">取消</button><button class="btn c" data-a="dmS" id="dms" style="justify-content:center;text-align:center">好</button></div></dialog>
@@ -3820,7 +3821,10 @@ function paintPn(){$('#pnH').hidden=$('#pnX').hidden=!PUSH_URL;if(!PUSH_URL)retu
  $('#pnT').textContent=pnB?'等一下，正在設定…':pnIOS()?'iPhone 要先加到主畫面：用 Safari 打開，按分享，選「加入主畫面」，再從那個圖示打開來開。':!pnSW()?'這個瀏覽器不能傳通知。':Notification.permission=='denied'?'通知被擋住了，到手機的「設定」裡找到錢錢雞，把通知打開。':'晚上 9 點還沒記帳、10 點還沒撕紙，才會叫你。都做完了就不吵你。每支手機要各開一次。'}
 // 今天記了沒、撕了沒，有變才告訴通知小幫手；沒網路就下次再說
 function pnSync(){if(!PUSH_URL||!live||mode!='db'||late||!cfg().pnk||pnQ)return;const d=today(),s=[cfg().pnk,d,+hasRec(d),+torn(d)].join();if(s==jget('mp-pns',''))return;pnQ=setTimeout(()=>{const d=today(),f=+hasRec(d),t=+torn(d),k=cfg().pnk;pnPost('/st',{d,f,t}).then(()=>{jset('mp-pns',[k,d,f,t].join());pnQ=0;pnSync()},()=>setTimeout(()=>{pnQ=0},3e4))},1200)}
-function render(){sorry();pnSync();paintPn();evo();djFix();cmpGift();ck15();ck100();ckCap();
+// 預設要開：手機第一次打開時問一次，按「好」就開（iPhone 規定要本人按過才能傳）。說過不用就不再問，設定裡還是能開
+let pnA=0;function pnAsk(){if(pnA||!PUSH_URL||!live||mode!='db'||late||!/iPhone|iPad|Android/.test(navigator.userAgent)||!pnSW()||pnIOS()||jget('mp-pn',null)!=null||Notification.permission=='denied'||!cfg().pet)return;pnA=1;
+ const go=()=>{if(jget('mp-pn',null)!=null)return;if(v0()!='day'||$('dialog[open]')||RD||B&&!B.done||document.hidden)return setTimeout(go,4e3);$('#pnd').showModal()};setTimeout(go,3e3)}
+function render(){sorry();pnSync();paintPn();pnAsk();evo();djFix();cmpGift();ck15();ck100();ckCap();
  const v=document.body.dataset.v,t=today(),C=cfg(),wait=mode=='wait'||mode=='load',p=petState();
  /* 首頁 */
  const nm=C.name;$('#nm').textContent=nm;$('#nd').textContent=p.any?p.kind:EGG[p.P.egg];$('#n2').textContent=p.any?`第 ${p.n} 天`:'';
@@ -4183,12 +4187,12 @@ const A={...LATE,
  add(b){sheet(null,b.closest('#adv')&&day)},edit(b){if($('#adlg').open)$('#adlg').close();const e=S.find(e=>e.id==b.dataset.id);if(e)sheet(e)},
  cbe(b){$('#cbc').value=b.dataset.id;$('#cba').value=cfg().cb?.[b.dataset.id]||'';$('#cba').focus()},cbx(b){const o={...cfg().cb},id=b.dataset.id,v=o[id];delete o[id];putCfg({cb:Object.keys(o).length?o:null});toast('拿掉了',()=>putCfg({cb:{...cfg().cb,[id]:v}}))},budget(){if(cfg().budget){tab('set');A.gp($('#bud'),0,true);$('#bud').focus()}else{ym=today().slice(0,7);tab('stat')}},
  ktx(b){putCfg({kt:b.dataset.v});toast({on:'按鍵的字會一直在',auto:'要用的時候才會出現字',off:'按鍵不顯示字了'}[b.dataset.v])},
- async pn(b){if(pnB)return;const on=b.dataset.v=='1';if(on&&(pnIOS()||!pnSW()))return snd('no');pnB=1;try{
+ async pn(b){if(pnB)return;const on=b.dataset.v=='1';if($('#pnd').open){$('#pnd').close();if(!on){jset('mp-pn',0);return toast('好，想開的話在設定裡')}}if(on&&(pnIOS()||!pnSW()))return snd('no');pnB=1;try{
   if(on){if(await Notification.requestPermission()!='granted')throw Error('no');paintPn();const g=await navigator.serviceWorker.ready,old=await g.pushManager.getSubscription();await old?.unsubscribe();
    // 發通知的鑰匙由這支手機自己產生，跟通知位址一起交給小幫手
    const kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign']),pub=new Uint8Array(await crypto.subtle.exportKey('raw',kp.publicKey)),v={pub:btoa(String.fromCharCode(...pub)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),jwk:await crypto.subtle.exportKey('jwk',kp.privateKey)};
    const s=await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pub});if(!cfg().pnk)putCfg({pnk:mk8()+mk8()});await pnPost('/sub',{s:{...s.toJSON(),v}});jset('mp-pn',1);jset('mp-pns',null);toast('開好了！會先傳一則試試看')}
-  else{jset('mp-pn',null);const s=await(await navigator.serviceWorker.ready).pushManager.getSubscription();if(s){await pnPost('/off',{e:s.endpoint}).catch(()=>{});await s.unsubscribe()}toast('不會再傳通知了')}
+  else{jset('mp-pn',0);const s=await(await navigator.serviceWorker.ready).pushManager.getSubscription();if(s){await pnPost('/off',{e:s.endpoint}).catch(()=>{});await s.unsubscribe()}toast('不會再傳通知了')}
  }catch(e){toast(e.message=='no'?'沒有允許通知，就先不開':'沒有設定好，等一下再試一次')}pnB=0;render()},
  bon(b){putCfg({bon:b.dataset.v=='1'});toast(b.dataset.v=='1'?'開啟預算了':'關掉預算了，只記錄花多少')},
  inCat(b){inC=inC==b.dataset.id?'':b.dataset.id;const y=scrollY;render();scrollTo(0,y)},gom(b){ym=b.dataset.m;pk=0;inC='';render()},
