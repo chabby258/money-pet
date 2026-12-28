@@ -1,8 +1,9 @@
 // 錢錢雞的手機通知：晚上 9 點還沒記帳、10 點還沒撕紙，才傳一則。
-// 昨天的到隔天還沒弄好，隔天再提醒一次；連續兩天都隔天才撕（多半在上夜班），晚上就先不吵。
+// 還是沒弄好（可能在上夜班），半夜 1 點、早上 10 點、下午 2 點各再提醒一次，弄好就停。
 // 這裡只存「哪支手機要通知」和「今天記了沒、撕了沒」，沒有金額也沒有帳目。
 const SITE = 'https://chabby258.github.io';
-const FEED = 21, TEAR = 22, LATE = 15; // 台灣時間幾點
+const FEED = 21, TEAR = 22, LATE = [1, 10], LAST = 14; // 台灣時間幾點；LATE 和 LAST 是隔天的
+const AWAY = 3; // 這麼多天沒打開，隔天的就先不提醒
 const TTL = 7200; // 手機關機的話，兩小時內開機還會收到
 const MAX_USERS = 20, MAX_SUBS = 5;
 const HOSTS = /(^|\.)(push\.apple\.com|fcm\.googleapis\.com|push\.services\.mozilla\.com|notify\.windows\.com)$/;
@@ -10,7 +11,8 @@ const TEXT = {
   feed: ['肚子餓了！', '今天還沒記帳，來餵我一筆吧。沒花錢也可以蓋章。'],
   tear: ['今天的帳單還沒撕！', '撕下來就能打怪，睡前來玩一下。'],
   both: ['今天還沒記帳，也還沒撕紙', '記完再撕，還來得及打怪。'],
-  late: ['昨天的還沒弄好', '補一下記帳和撕紙，今天半夜 12 點前寶箱都還在。'],
+  late: ['昨天的還沒弄好', '下班了嗎？現在補記帳和撕紙，寶箱都還在。'],
+  last: ['昨天的最後提醒！', '今天晚上 12 點前補記帳、撕紙，寶箱都還在。'],
   test: ['通知開好了！', '晚上 9 點沒記帳、10 點沒撕紙，我會來叫你。'],
 };
 
@@ -71,23 +73,21 @@ async function notify(env, k, u, kind, only) {
 }
 const saveUser = (env, k, subs) => subs.length ? env.DB.put('u:' + k, JSON.stringify({ subs })) : env.DB.delete('u:' + k);
 
-// 隔天幾點提醒：上次隔天才撕的時間再晚一小時；半夜弄的就等到中午前，不吵睡覺
-const lateHour = n => !(n >= 0) ? LATE : n < 8 ? 11 : Math.min(n + 1, 20);
-
+// s：手機最後一次回報的樣子；d 今天、y 昨天、h 現在幾點
 export function pick(s, d, y, h) {
-  const st = s?.d == d ? s : { f: 0, t: 0 }, opened = s?.d == d;
-  // 今天還沒打開過，就看昨天最後的樣子；更久沒打開的不吵
-  const done = opened ? st.yd !== 0 : s?.d == y ? !!s.t : true;
-  if (!done && h == lateHour(s.n)) return 'late';
-  if (s?.q) return '';
+  const st = s?.d == d ? s : { f: 0, t: 0 };
   if (h == FEED) return st.f ? '' : 'feed';
   if (h == TEAR) return st.t ? '' : st.f ? 'tear' : 'both';
-  return '';
+  // 今天還沒打開過，就看昨天最後的樣子；昨天也沒打開，那昨天一定還沒弄好
+  const away = s ? (Date.parse(d) - Date.parse(s.d)) / 864e5 : Infinity;
+  const done = s?.d == d ? s.yd !== 0 : s?.d == y ? !!s.t : away > AWAY;
+  if (done) return '';
+  return LATE.includes(h) ? 'late' : h == LAST ? 'last' : '';
 }
 
 export async function remind(env, now = Date.now()) {
   const d = taipei(now), y = taipei(now - 864e5), h = new Date(now + 8 * 36e5).getUTCHours(), out = [];
-  if (h < 9) return out;
+  if (![FEED, TEAR, ...LATE, LAST].includes(h)) return out;
   for (const { name } of (await env.DB.list({ prefix: 'u:' })).keys) {
     const k = name.slice(2), [u, s] = await Promise.all([env.DB.get(name, 'json'), env.DB.get('s:' + k, 'json')]);
     if (!u) continue;
@@ -115,8 +115,8 @@ async function api(path, env, q) {
   if (path == '/st') {
     if (!/^\d{4}-\d\d-\d\d$/.test(q.d || '')) return [400, { e: 'd' }];
     const o = await env.DB.get('s:' + q.k, 'json'), same = o?.d == q.d;
-    const n = { d: q.d, f: q.f || same && o.f ? 1 : 0, t: q.t || same && o.t ? 1 : 0, yd: q.yd === 0 ? 0 : 1, n: q.n >= 0 && q.n < 24 ? q.n | 0 : -1, q: q.q ? 1 : 0 };
-    if (JSON.stringify(n) != JSON.stringify(o)) await env.DB.put('s:' + q.k, JSON.stringify(n), { expirationTtl: 3 * 86400 });
+    const n = { d: q.d, f: q.f || same && o.f ? 1 : 0, t: q.t || same && o.t ? 1 : 0, yd: q.yd === 0 ? 0 : 1 };
+    if (JSON.stringify(n) != JSON.stringify(o)) await env.DB.put('s:' + q.k, JSON.stringify(n), { expirationTtl: 5 * 86400 });
     return [200, {}];
   }
   return [404, {}];
