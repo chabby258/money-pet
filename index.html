@@ -3257,10 +3257,10 @@ function swing(L,q,ty,u,hx,hy,tx,big,m){const wv=!big&&wmvOf(q);if(wv)return wmv
   if(ty=='sing')for(let k=0;k<3;k++){const z=3+((u*14+k*4)%12);for(let a=-5;a<=5;a++)L.dot(Math.round(x0+Math.cos(a*.16)*z),Math.round(y0+3+Math.sin(a*.16)*z),.5)}}}
 SP.rodfs=['..KKK...K','.KhhhK.KK','K.KhhhKhK','KhhhhhKhK','.KhhhK.KK','..KKK...K'];SP.rodbig=['.......KKKKK........','....KKKKKKKKKK....KK','..KKK..K.....KKK.KhK','.KK.....K......KKhhK','KK..KK...K......KhK.','K...KK...K..K..K.KK.','K........K......KhK.','KKKKK....K..K..KKhhK','.KK.....K......KKhhK','..KKK..K.....KKK.KhK','....KKKKKKKKKK....KK','.......KKKKK........'].map(x=>x.replace(/h/g,'.'));
 // 這幾把的大招會讓怪獸整隻變形、飛出去，所以怪獸也在這裡畫（共鬥的大魔王有自己的反應，只畫武器）
-const OWNM=/^(w9_syr|w9_box|w6_brush|w4_nun)$/,supK=(L,F,tx,mw,mh)=>{const m=B&&!RD?B.m:'',W=m?wd(m):mw,cx=m?57-W-(B.lv?0:3)+W/2:tx+mw/2,D=(x,y,c=1)=>{x=Math.round(x);y=Math.round(y);if(y>9&&y<F)L.dot(x,y,c)},S=Math.sin,C=Math.cos;
+const SUP={},OWNM={test:w=>!!SUP[w]},supK=(L,F,tx,mw,mh)=>{const m=B&&!RD?B.m:'',W=m?wd(m):mw,cx=m?57-W-(B.lv?0:3)+W/2:tx+mw/2,D=(x,y,c=1)=>{x=Math.round(x);y=Math.round(y);if(y>9&&y<F)L.dot(x,y,c)},S=Math.sin,C=Math.cos;
  return{m,W,cx,D,S,C,T:{dot:D},ln:(a,b,c,d,w=1)=>{const n=Math.max(1,Math.round(Math.max(Math.abs(c-a),Math.abs(d-b))));for(let i=0;i<=n;i++)for(let k=0;k<w;k++)D(a+(c-a)*i/n+k,b+(d-b)*i/n)},
  // 怪獸：寬、高各放大幾倍，中心和腳底在哪
- mon(kx,ky,x,y){if(!m)return;const R=SP[m],H=R.length,w=Math.max(3,Math.round(W*kx)),h=Math.max(3,Math.round(H*ky));for(let j=0;j<h;j++){const l=R[Math.min(H-1,(j+.5)*H/h|0)],a=l.search(/[Kh]/),b=Math.max(l.lastIndexOf('K'),l.lastIndexOf('h'));for(let i=0;i<w;i++){const q=Math.min(W-1,(i+.5)*W/w|0);if(a>=0&&q>=a&&q<=b)D(x-w/2+i,y-h+j,l[q]=='K'?1:l[q]=='h'?.35:0)}}},
+ mon(kx,ky,x,y,g){if(!m)return;const R=SP[m],H=R.length,w=Math.max(3,Math.round(W*kx)),h=Math.max(3,Math.round(H*ky));for(let j=0;j<h;j++){const l=R[Math.min(H-1,(j+.5)*H/h|0)],a=l.search(/[Kh]/),b=Math.max(l.lastIndexOf('K'),l.lastIndexOf('h'));for(let i=0;i<w;i++){const q=Math.min(W-1,(i+.5)*W/w|0);if(a>=0&&q>=a&&q<=b){const[e,d]=g?g(i,j,w,h):[0,0];D(x-w/2+i+e,y-h+j+d,l[q]=='K'?1:l[q]=='h'?.35:0)}}}},
  // 繞著中心轉
  rot(k,x,y,deg){const R=SP[k],H=R.length,w=wd(k),a=deg*Math.PI/180,c=C(a),n=S(a),M=Math.ceil(Math.hypot(H,w)/2)+1,P=[];for(let j=-M;j<=M;j++)for(let i=-M;i<=M;i++){const p=R[Math.round((H-1)/2-i*n+j*c)]?.[Math.round((w-1)/2+i*c+j*n)];if(p=='K'||p=='h')P.push([i,j,p=='K'?1:.35])}for(const[i,j]of P)for(const[e,g]of[[1,0],[-1,0],[0,1],[0,-1]])D(x+i+e,y+j+g,0);for(const[i,j,v]of P)D(x+i,y+j,v)},
  burst(x,y,r,n=8,l=4){for(let i=0;i<n;i++){const a=i*6.283/n+.2;this.ln(x+C(a)*r,y+S(a)*r,x+C(a)*(r+l),y+S(a)*(r+l))}},
@@ -3269,35 +3269,59 @@ const OWNM=/^(w9_syr|w9_box|w6_brush|w4_nun)$/,supK=(L,F,tx,mw,mh)=>{const m=B&&
  stars(x,y,u){for(let i=0;i<3;i++){const a=u*14+i*2.094;L.sp('star5',Math.round(x+C(a)*9-2),Math.max(10,Math.round(y+S(a)*2-2)),{mask:1})}},
  dust(x,z){if(z>0&&z<1)for(const j of[-1,1])for(let i=0;i<4;i++){const X=Math.round(x+j*(W/2+z*8+i*2)),Y=Math.round(F-2-(i%2)*2-z*3);for(let b=0;b<2;b++)for(let a=0;a<2;a++)D(X+a,Y+b)}}}};
 // 針筒：大一號的針筒打進去，牠像氣球一樣鼓起來，再噗～地洩氣亂飛，最後掉回原位
-function syrSup(L,u,X,F,tx,mw,mh){const o=supK(L,F,tx,mw,mh),{m,cx,W,S,D}=o,p=ez(u,.26,.56),f=1+.5*p,fly=ez(u,.62,.96),x0=Math.min(cx,58-W*f/2)+(u>.54&&u<.62?S(u*300):0);
+SUP.w9_syr=(L,u,X,F,tx,mw,mh)=>{const o=supK(L,F,tx,mw,mh),{m,cx,W,S,D}=o,p=ez(u,.26,.56),f=1+.5*p,fly=ez(u,.62,.96),x0=Math.min(cx,58-W*f/2)+(u>.54&&u<.62?S(u*300):0);
  if(fly<=0)o.mon(f,f,x0,F);else{const z=Math.min(1,fly*1.15),e=1-z,g=1+.5*e*e;if(m&&z<1)for(let i=1;i<4;i++){const q=z-i*.09;if(q>0)o.ring(cx-S(q*Math.PI)*16+S(q*17)*7*(1-q)+8,F-6-S(q*Math.PI)*13,4-i)}o.mon(g,g,cx-S(z*Math.PI)*16+S(z*17)*7*e,F-S(z*Math.PI)*13)}
  const b=ez(u,.6,.7),v=ez(u,.08,.24);if(v>0&&b<1){const R=SP[x2(p>.5?'pl_w9_syr':'l_w9_syr')],w=R[0].length,tip=(m?x0-W*f/2:tx)+4-(1-v)*14-b*24,y=F-12;R.forEach((l,j)=>[...l].forEach((c,i)=>{const a=l.indexOf('K'),b=l.lastIndexOf('K');if(a>=0&&i>=a&&i<=b)D(tip-j,y-w/2+i,c=='K'?1:c=='h'?.35:0)}))}}
 // 彈簧拳套：第一拳打到凹進去、第二拳從上面壓扁、第三拳往上揍飛，轉圈圈摔回來
-function boxSup(L,u,X,F,tx,mw,mh){const o=supK(L,F,tx,mw,mh),{m,cx,W,S,C}=o,H=m?SP[m].length:mh,G=x2(boxH('l_w9_box')),gw=wd(G),gh=SP[G].length,hit=(a,b)=>ez(u,a,a+.05)*(1-ez(u,b-.06,b)),h1=hit(.16,.32),h2=hit(.36,.54),up=ez(u,.6,.92),ld=ez(u,.92,1);
+SUP.w9_box=(L,u,X,F,tx,mw,mh)=>{const o=supK(L,F,tx,mw,mh),{m,cx,W,S,C}=o,H=m?SP[m].length:mh,G=x2(boxH('l_w9_box')),gw=wd(G),gh=SP[G].length,hit=(a,b)=>ez(u,a,a+.05)*(1-ez(u,b-.06,b)),h1=hit(.16,.32),h2=hit(.36,.54),up=ez(u,.6,.92),ld=ez(u,.92,1);
  if(up<=0)o.mon(1-.45*h1+.4*h2,1+.2*h1-.55*h2,cx+h1*4,F);else if(up<1){const y=S(up*Math.PI)*(F-6);if(m)tilt(o.T,m,cx,up*1080,y,1)}else{o.mon(1+.35*(1-ld),1-.4*(1-ld),cx,F);o.dust(cx,ld);if(m)o.stars(cx,F-H*(.6+.4*ld)-3,u)}
  const n=u<.34?0:u<.57?1:2,a=[.08,.3,.52][n],k=ez(u,a,a+.1)*(1-ez(u,[.26,.46,.68][n],[.34,.56,.8][n])),L0=X+2,tip=[cx-W*.5+5,cx-2,cx-1][n],ty=[F-H*.5,F-H*.45-2,F-6][n];if(k<=0)return;
  if(n==0){const x=L0+(tip-gw-L0)*k;for(let i=0;i<6;i++)o.ln(L0+(x-L0)*i/6,ty+(i%2?4:-4),L0+(x-L0)*(i+1)/6,ty+(i%2?-4:4),2);L.sp(G,Math.round(x),Math.round(ty-gh/2),{mask:1})}
  else{const d=n==1?180:0,K=x2('boxu'),kh=SP[K].length,y=n==1?10-kh+(ty+4-10)*k:F+2-(H*.6+4)*k,Y0=n==1?9:F;o.rot(K,tip,n==1?y+kh/2:y+kh/2-3,d);const e=n==1?y:y+kh-3;for(let i=0;i<5;i++)o.ln(tip+(i%2?5:-5),Y0+(e-Y0)*i/5,tip+(i%2?-5:5),Y0+(e-Y0)*(i+1)/5,2)}
  if(k>.85)o.burst([cx-W/2+3,cx,cx][n],ty,9,10,5)}
 // 大牙刷：大牙刷整隻刷過去，泡泡蓋滿牠，啵啵啵破掉以後牠變得閃亮亮
-function brushSup(L,u,X,F,tx,mw,mh){const o=supK(L,F,tx,mw,mh),{m,cx,W,S,C}=o,H=m?SP[m].length:mh,br=u>.12&&u<.66,cl=ez(u,.72,.9),sw=S(u*62);o.mon(br?1+sw*.08:1,br?1-sw*.08:1+.12*S(ez(u,.8,.98)*Math.PI),cx+(br?sw*2:0),F);
+SUP.w6_brush=(L,u,X,F,tx,mw,mh)=>{const o=supK(L,F,tx,mw,mh),{m,cx,W,S,C}=o,H=m?SP[m].length:mh,br=u>.12&&u<.66,cl=ez(u,.72,.9),sw=S(u*62);o.mon(br?1+sw*.08:1,br?1-sw*.08:1+.12*S(ez(u,.8,.98)*Math.PI),cx+(br?sw*2:0),F);
  for(let i=0;i<26;i++){const a=i*2.4,q=Math.sqrt((i+.5)/26),z=ez(u,.16+i*.015,.3+i*.015)*(ez(u,.7+i%9*.02,.74+i%9*.02)<1?1:0);if(z<=0)continue;o.ring(cx+C(a)*q*(W/2+3)+S(u*20+i),F-H/2+S(a)*q*(H/2+2)-cl*4,(2+i%4*1.1)*z,1)}
  const v=ez(u,.04,.16),e=ez(u,.62,.72);if(v>0&&e<1){const k=x2('l_w6_brush');o.rot(k,X+4+(cx-7-X-4)*v+sw*6*v-e*26,F-H*.62-3+S(u*24)*H*.22-e*6,90)}
  if(u>.74){const t=(u-.74)/.26;for(const[a,b,d]of[[-.62,.95,0],[.5,1.12,.15],[-.1,1.3,.3],[.62,.45,.2]]){const z=S(Math.max(0,Math.min(1,(t-d)/.65))*Math.PI),r=Math.round(z*4);if(r<1)continue;const x=cx+a*W,y=F-b*H;for(let i=-r;i<=r;i++){o.D(x+i,y);o.D(x,y+i)}if(r>2)for(const[i,j]of[[1,1],[-1,1],[1,-1],[-1,-1]])o.D(x+i,y+j)}}}
-// 雙節棍的大招（三種給 chabby 選，選好留一種）
-const NUNV=0,nunSup=[
-// 一、亂打：左右左右上下打個不停，最後一下打到牠轉圈飛走
-(L,u,X,F,tx,mw,mh)=>{const o=supK(L,F,tx,mw,mh),{m,cx,W,S,C}=o,H=m?SP[m].length:mh,N=7,t=ez(u,.08,.66)*N,n=Math.min(N-1,t|0),q=t-n,on=u>.08&&u<.66,k=on?S(Math.min(1,q*1.6)*Math.PI):0,j=n%2?1:-1,up=ez(u,.68,.92),ld=ez(u,.92,1);
+// 雙節棍：左右左右上下打個不停，最後一下打到牠轉圈飛走
+SUP.w4_nun=(L,u,X,F,tx,mw,mh)=>{const o=supK(L,F,tx,mw,mh),{m,cx,W,S,C}=o,H=m?SP[m].length:mh,N=7,t=ez(u,.08,.66)*N,n=Math.min(N-1,t|0),q=t-n,on=u>.08&&u<.66,k=on?S(Math.min(1,q*1.6)*Math.PI):0,j=n%2?1:-1,up=ez(u,.68,.92),ld=ez(u,.92,1);
  if(up<=0)o.mon(1-.25*k,1+.12*k-(n%3==2?.35*k:0),cx-j*5*k,F-(n%3==1?4*k:0));else if(up<1){if(m)tilt(o.T,m,cx,-up*720,S(up*Math.PI)*22,1)}else{o.mon(1+.3*(1-ld),1-.35*(1-ld),cx,F);o.dust(cx,ld);if(m)o.stars(cx,F-H-3,u)}
- if(u<.76){const px=on?cx+j*(W/2+2)*(1-.35*k):cx-W/2-2,py=F-H*[.75,.35,1][n%3];for(let g=0;g<30;g++)if((g+(u*90|0))%6<4){const a=g*.2094;o.D(px+C(a)*14,py+S(a)*14)}o.rot(x2('l_w4_nun'),px,py,u*2900);if(k>.5)o.burst(cx+j*W*.3,py,5+k*3,8,5)}},
-// 二、夾扁：兩根棍子從兩邊夾住，越夾越扁，啵一聲從上面噴出去
-(L,u,X,F,tx,mw,mh)=>{const o=supK(L,F,tx,mw,mh),{m,cx:c0,W,S,D}=o,H=m?SP[m].length:mh,dn=ez(u,.04,.2),p=ez(u,.24,.56),pop=ez(u,.6,.9),ld=ez(u,.9,1),off=ez(u,.64,.78),cx=Math.min(c0,52-W/2),sh=p>.5&&pop<=0?S(u*260):0;
- if(pop<=0)o.mon(1-.62*p,1+.4*p,c0+(cx-c0)*dn+sh,F);else if(pop<1){if(m)tilt(o.T,m,cx+(c0-cx)*pop,pop*720,S(pop*Math.PI)*(F-8),1)}else{o.mon(1+.35*(1-ld),1-.4*(1-ld),c0,F);o.dust(c0,ld);if(m)o.stars(c0,F-H-3,u)}
- if(dn>0&&off<1){const h=Math.min(20,H+3),y=F-h-1-(1-dn)*34-off*36,g=W/2*(1-.62*p)+1+(pop>0?3:0);for(const j of[-1,1]){const x=Math.round(cx+sh+(j<0?-g-5:g));for(let b=0;b<h;b++)for(let a=0;a<6;a++)D(x+a,y+b,!b||b==h-1||!a||a==5||b==5?1:.35)}const r=g+2.5;for(let a=0;a<=24;a++)for(const t of[0,1])if(a%3<2)D(cx+sh-Math.cos(a*Math.PI/24)*r,y-1-S(a*Math.PI/24)*5-t);if(p>.3&&pop<=0)for(const j of[-1,1])for(let i=0;i<3;i++)o.ln(cx+j*(g+9),y+5+i*5,cx+j*(g+12),y+5+i*5)}if(pop>0&&pop<.3)o.burst(cx,F-8,6+pop*20,8,4)},
-// 三、直升機：雙節棍在牠頭上轉成螺旋槳，把牠帶上天再摔下來
-(L,u,X,F,tx,mw,mh)=>{const o=supK(L,F,tx,mw,mh),{m,cx,W,S,C,D}=o,H=m?SP[m].length:mh,in_=ez(u,.04,.2),up=ez(u,.26,.58),dr=ez(u,.68,.8),ld=ez(u,.8,.96),y=F-up*12*(1-dr*dr),x=cx-S(up*Math.PI*2)*5*(1-dr),fr=1-ez(u,.66,.76);
- const kx=up>0&&dr<=0?.25+.75*Math.abs(C(u*30)):1;if(u<.8)o.mon(kx,dr>0?1.15:1,x,y);else{o.mon(1+.45*(1-ld),1-.5*(1-ld),cx,F);o.dust(cx,ld);if(m)o.stars(cx,F-H*(.5+.5*ld)-3,u)}
- if(in_>0&&fr>0){const px=X+6+(x-X-6)*in_,py=Math.max(13,y-H-4)-(1-in_)*2-(1-fr)*12,R=14,a=u*70;for(const j of[-1,1]){const e=C(a)*R*j,h=S(a)*2.5*j;o.ln(px+Math.sign(e)*2,py,px+e*.35,py+h*.35);for(let t=0;t<4;t++)o.ln(px+e*.35,py+h*.35+t-1,px+e,py+h+t-1)}for(const j of[-1,1])for(let i=0;i<7;i++)if((i+(u*60|0))%3)D(px+j*(R+1-i*.6),py-3+i);if(in_>=1)o.ln(px,py,px,Math.min(y-H+2,py+5));if(up>0&&dr<=0)for(let i=0;i<4;i++){const z=(u*5+i*.25)%1;o.ln(cx-12+i*8,F-3-z*6,cx-12+i*8,F-6-z*6)}}}];
+ if(u<.76){const px=on?cx+j*(W/2+2)*(1-.35*k):cx-W/2-2,py=F-H*[.75,.35,1][n%3];for(let g=0;g<30;g++)if((g+(u*90|0))%6<4){const a=g*.2094;o.D(px+C(a)*14,py+S(a)*14)}o.rot(x2('l_w4_nun'),px,py,u*2900);if(k>.5)o.burst(cx+j*W*.3,py,5+k*3,8,5)}}
+// 平底鍋：拍扁成一片，再像煎餅一樣拋起來翻兩圈
+SUP.pan=(L,u,X,F,tx,mw,mh)=>{const o=supK(L,F,tx,mw,mh),{cx:c0,W,S,C,D}=o,cx=Math.min(c0,54-W*.7),dn=ez(u,.05,.18),up=ez(u,.27,.36),t=ez(u,.42,.86)*2,n=Math.min(1,t|0),q=t-n,fl=u>.42&&u<.86,ld=ez(u,.88,1),B=x2('l_pan'),h=SP[B].length;
+ if(u<.18)o.mon(1,1,c0,F);else if(u<.42)o.mon(1.35,.2,cx,F-(u>.36?3:0));else if(fl){const a=Math.abs(C(q*Math.PI*2));o.mon(1.3,.2+.6*(1-a),cx,F-4-S(q*Math.PI)*20)}else{o.mon(1.35-.35*ld,.2+.8*ld+.15*S(ld*Math.PI),cx+(c0-cx)*ld,F);o.stars(c0,F-(o.m?SP[o.m].length:mh)*(.2+.8*ld)-3,u)}
+ if(up<1){const y=F-3-(1-dn*dn)*34-up*36;o.rot(B,c0,y-h/2+3,180)}if(u>.18&&u<.27)o.burst(c0,F-3,W/2+3,10,4);
+ if(u>.34&&u<.92){const y=F-3-(fl?S(q*Math.PI*2)*(q<.5?3:0):0)-(ez(u,.88,.92)*2),w=Math.min(W*.75,55-cx),a=ez(u,.34,.4),x=cx-(1-a)*22;for(let i=-w;i<=w;i++){D(x+i,y+1);D(x+i,y+2)}for(const j of[-1,1])for(let k=0;k<3;k++)D(x+j*(w+(k>1?1:0)),y+1-k);for(let i=0;i<9;i++)for(const k of[0,1])D(x-w-1-i,y+k)}};
+// 大鐵鎚：當成釘子，三下敲進地裡，再從土裡彈出來
+SUP.hammer=(L,u,X,F,tx,mw,mh)=>{const o=supK(L,F,tx,mw,mh),{m,cx,W,S,C}=o,H=m?SP[m].length:mh,t=ez(u,.08,.62)*3,n=Math.min(2,t|0),q=t-n,on=u<.64,hit=q>.5,s=u<.62?(n+(hit?1:0))*.28:.84,sk=S(ez(u,.64,.76)*Math.PI*6),up=ez(u,.76,.93),ld=ez(u,.93,1);
+ if(up<=0)o.mon(hit&&q<.7&&on?1.2:1,1,cx+(u>.64?sk*1.5:0),F+H*s);else if(up<1)o.mon(.85,1.15,cx,F+H*.84*(1-Math.min(1,up*4))-S(up*Math.PI)*18);else o.mon(1.3-.3*ld,.7+.3*ld,cx,F);
+ if(on){const y0=F-H*(1-(n+(hit?1:0))*.28)-3,a=hit?90-ez(q,.8,1)*(n<2?55:0):35+55*Math.pow(ez(q,0,.5),3),B=x2('l_hammer'),h=SP[B].length/2,r=a*Math.PI/180,px=cx-h*2+6;o.rot(B,px+S(r)*h,y0-2-C(r)*h,a);if(hit&&q<.8)o.burst(cx,y0+3,W/2+2,8,4)}
+ if(hit&&on)o.dust(cx,(q-.5)*2);if(up>0&&up<.5)o.dust(cx,up*2);if(ld>0)o.dust(cx,ld)};
+// 武士刀：一道光閃過去，停一下，上半身才慢慢滑開
+SUP.katana=(L,u,X,F,tx,mw,mh)=>{const o=supK(L,F,tx,mw,mh),{cx,W,S,D}=o,s=ez(u,.36,.56)*(1-ez(u,.74,.88)),f=ez(u,.16,.24),e=ez(u,.26,.36),wb=u>.86?1+.12*S(ez(u,.86,1)*Math.PI*3)*(1-u)*7:1;
+ o.mon(wb,2-wb,cx,F,(i,j,w,h)=>j<h*.55-(i-w/2)*.45?[-s*8,s*3.6]:[0,0]);
+ if(u>.12&&e<1){const x0=cx-W/2-16,x1=Math.min(60,cx+W/2+14),y=x=>F-mh*.45-(x-cx)*.45,a=x0+(x1-x0)*e,b=x0+(x1-x0)*f;for(let x=a;x<b;x+=.5){const t=S((x-x0)/(x1-x0)*Math.PI)*1.8;for(let k=-t-1;k<=t+1;k++)D(x,y(x)+k,Math.abs(k)>t?0:1)}}
+ if(s>.05&&u<.74)for(let i=0;i<6;i++){const z=ez(u,.38+i*.02,.7+i*.02);if(z>0&&z<1){const x=cx-W/2+i*W/5,y=F-mh*.45-S(z*Math.PI)*12+z*6;D(x,y);D(x+1,y);D(x,y+1)}}
+ if(u>.88)o.burst(cx,F-mh/2,W/2+3+ez(u,.88,1)*4,8,3)};
+// 馬桶吸盤：啵地吸住臉，拉到好長好長，彈回去
+SUP.plung=(L,u,X,F,tx,mw,mh)=>{const o=supK(L,F,tx,mw,mh),{cx,W,S,D}=o,in_=ez(u,.05,.22),p=ez(u,.3,.62),pop=ez(u,.64,.95),k=pop>0?1+.75*Math.exp(-pop*4)*Math.cos(pop*22):1+.95*p+(p>.8?S(u*200)*.04:0),R=cx+W/2;
+ o.mon(k,pop>0?2-Math.min(1.5,Math.max(.6,k)):1-.3*p,R-W*k/2,F);
+ const B=x2('l_plung'),h=SP[B].length,off=ez(u,.64,.8),tip=(R-W*(pop>0?1.95:k)+3)*in_+(X-10)*(1-in_)-off*30,y=F-mh*(.5-.12*p);if(off<1){o.rot(B,tip-h/2,y-S(off*Math.PI)*10,90+off*300);if(p>0&&pop<=0)for(const j of[-1,1])for(let i=0;i<3;i++)o.ln(tip+4+i*4,y+j*(11+i),tip+6+i*4,y+j*(11+i))}
+ if(pop>0&&pop<.35)o.burst(R-W-6,y,4+pop*22,9,4);if(u>.78)o.stars(cx,F-mh-3,u)};
+// 吹風機：強風把牠整隻吹起來，貼在牆上
+SUP.dryer=(L,u,X,F,tx,mw,mh)=>{const o=supK(L,F,tx,mw,mh),{m,cx,W,S,C,D}=o,H=m?SP[m].length:mh,on=ez(u,.1,.2)*(1-ez(u,.68,.76)),p=ez(u,.24,.42),dr=ez(u,.76,.88),ld=ez(u,.88,1),k=1-.5*p,x=cx+(57-W*k/2-cx)*p,fy=F-13*p+(on?S(u*70)*p:0);
+ if(dr<=0)o.mon(k,1+.2*p,x+(u<.24&&u>.12?S(u*150):0),fy);else if(dr<1)o.mon(.5+.5*dr,1.2-.2*dr,57-W/4+(cx-57+W/4)*dr,F-13*(1-dr*dr));else{o.mon(1.3-.3*ld,.7+.3*ld,cx,F);o.dust(cx,ld)}
+ const B=x2('l_dryer'),v=ez(u,.02,.1)*(1-ez(u,.78,.86));if(v>0)L.sp(B,Math.round(X-24+20*v+(on?S(u*160):0)),F-SP[B].length-4,{mask:1});
+ if(on>0)for(let j=0;j<6;j++){const x0=X+17,x1=x0+(x-W*k/2-x0+(j%2?W*k+4:0))*ez(u,.1,.24);for(let i=x0;i<x1;i++){const y=F-26+j*4.4+(j-2.5)*(i-x0)*.06+S(i*.45-u*60+j*1.7)*1.3;if((i-u*120+j*7)%14>-10&&((i-(u*120|0)+j*7)%14+14)%14<10){D(i,y);if(j%2)D(i,y+1)}}}
+ if(p>.5&&dr<=0)for(let i=0;i<4;i++)o.ln(x-W*k/2+2+i*3,fy-H*1.2,x-W*k/2+5+i*3+S(u*60+i),fy-H*1.2-5)};
+// 魔法棒：砰！變成一隻小青蛙，跳兩下才變回來
+SP.sfrog=['.KK...KK.','K..KKK..K','K.K...K.K','.K.....K.','K..KKK..K','KhhhhhhhK','.KKKKKKK.'];
+SUP.wand=(L,u,X,F,tx,mw,mh)=>{const o=supK(L,F,tx,mw,mh),{cx,W,S,C,D}=o,H=mh,fr=u>.4&&u<.84,q=ez(u,.46,.8)*2,h=S((q%1)*Math.PI);
+ if(!fr)o.mon(u<.4&&u>.2?1+S(u*120)*.12:1,1,cx,F);
+ else{for(let j=-1;j<16;j++)for(let i=-1;i<19;i++)D(cx-9+i,F-14-Math.round(h*9)+j,0);const R=SP[x2('sfrog')];R.forEach((l,j)=>[...l].forEach((c,i)=>{if(c!='.')D(cx-9+i,F-14-Math.round(h*9)+j,c=='K'?1:.35)}));for(const j of h>.1?[-1,1]:[])for(let i=0;i<4;i++)o.ln(cx+j*(5+i%2),F-Math.round(h*9)+i,cx+j*(7+i%2),F-Math.round(h*9)+i)}
+ if(u<.42)for(let i=0;i<9;i++){const z=ez(u,.04+i*.02,.3+i*.015);if(z<=0||z>=1)continue;const a=z*7+i*.7,r=(1-z)*16+3,x=X+(cx-X)*z,y=F-H/2;if(y+S(a)*r*.7<F-4)L.sp(i%3?'spark':'star5',Math.round(x+C(a)*r-2),Math.max(10,Math.round(y+S(a)*r*.7-2)),{mask:1})}
+ for(const a of[.34,.78]){const z=ez(u,a,a+.16);if(z<=0||z>=1)continue;for(let i=0;i<9;i++){const g=i*.698,r=(z<.45?z*W*.8:W*.36+z*8);o.ring(cx+C(g)*r,F-H/2+S(g)*r*.8,Math.max(.5,5.5*(z<.5?z*2:2-z*2)),1)}}};
 // 釣竿大招：在地上釣到一條大魚，甩起來砸牠
 function rodSup(L,u,X,F,cx,top,mw){const S=Math.sin,PI=Math.PI,f=(a,b)=>ez(u,a,b),hx=X-1,hy=F-7,R=19,pl=S(f(.18,.5)*PI),k=f(.34,.42),a=(-40*f(0,.1)*(1-f(.1,.2))+42*f(.1,.2)-60*k*(1-f(.85,1)))*PI/180,bd=(65*pl+12)*PI/180,m=[hx+S(a)*R*.6,hy-Math.cos(a)*R*.6],T=[m[0]+S(a+bd)*R*.5,m[1]-Math.cos(a+bd)*R*.5],D=(x,y,c=1)=>{if(y>9)L.dot(Math.round(x),Math.round(y),c)},B='rodbig',bh=SP[B].length,bw=wd(B),hol=X+12;
  for(let i=0;i<=34;i++){const t=i/34,q=[0,1].map(j=>(1-t)**2*[hx,hy][j]+2*t*(1-t)*m[j]+t*t*T[j]);D(q[0],q[1]);if(i<25)D(q[0]+1,q[1]);if(i==10)for(let y=0;y<4;y++)for(let x=0;x<4;x++)D(q[0]+1+x,q[1]+y,x%3&&y%3?0:1)}
@@ -3321,11 +3345,8 @@ function punch(L,k,x,yb,u,big,tx){const W=wd(k),X=x+W+1,cy=yb-Math.min(8,SP[k].l
  const v=ez(u,.32,.6),T0=Math.max(X+8,tx+4);if(v>0&&v<1)for(let i=0;i<4;i++){const c=Math.round(X+(T0-X)*v)-i*5,h=Math.round(10-i*2);if(c<X-2)continue;L.line(c-3,yb-1,c,yb-1-h,1);L.line(c,yb-1-h,c+2,yb-h+1,1);L.line(c+2,yb-h+1,c+3,yb-1,1);L.dot(c-4,yb-h-1,.5);L.dot(c+3,yb-h-3,.5)}}
 // 每類武器自己的大招。X 是寵物右邊、yb 是地板、tx 是怪獸左邊、mw 是怪獸寬、mh 是怪獸高、q 是武器的圖
 function supFx(L,ty,u,X,yb,tx,mw,mh,q){const cx=tx+(mw>>1),top=yb-mh,v=ez(u,.2,.5),D=(x,y,c=1)=>L.dot(Math.round(x),Math.round(y),c),flash=(r,n=10)=>{for(let i=0;i<n;i++){const t=i*6.283/n;L.line(Math.round(cx+Math.cos(t)*r*.6),Math.round(yb-mh/2+Math.sin(t)*r*.5),Math.round(cx+Math.cos(t)*r),Math.round(yb-mh/2+Math.sin(t)*r*.85),1)}};
+ const own=SUP[q.replace(/^u?l_([st]_)?/,'')];if(own)return own(L,u,X,yb,tx,mw,mh);
  if(/w5_rod$/.test(q))rodSup(L,u,X,yb,cx,top,mw);
- else if(/w9_syr$/.test(q))return syrSup(L,u,X,yb,tx,mw,mh);
- else if(/w9_box$/.test(q))return boxSup(L,u,X,yb,tx,mw,mh);
- else if(/w6_brush$/.test(q))return brushSup(L,u,X,yb,tx,mw,mh);
- else if(/w4_nun$/.test(q))return nunSup[NUNV](L,u,X,yb,tx,mw,mh);
  else if(/w8_sling$/.test(q)){for(let i=0;i<7;i++){const a=.14+i*.055,w=ez(u,a,a+.24),z=ez(u,a+.24,a+.42),r=i==3?6:3.4,X1=tx+2+i*5%Math.max(9,mw-4),Y1=top+3+i*4%9,x=w<1?X+(X1-X)*w:X1+(i%2?1:-1)*z*13,y=w<1?yb-9+(Y1-yb+9)*w-Math.sin(w*3.14)*16:Y1-Math.sin(z*3.14)*9+z*z*(yb-Y1);if(w<=0||z>=1)continue;for(let j=-7;j<=7;j++)for(let k=-7;k<=7;k++){const d=Math.hypot(j,k);if(d<=r+1.3)D(x+k,y+j,d<=r&&!(k==-1&&j==-2)?1:0)}}}
  else if(/w5_gun$/.test(q)){for(let i=0;i<14;i++){const a=.12+i*.032,w=ez(u,a,a+.16);if(w<=0||w>=1)continue;const y=yb-6-(i*7%Math.max(12,mh-6)),x=X+(tx+mw*.6-X)*w;L.box(Math.round(x-1),Math.round(yb-9+(y-yb+9)*w-1),5,3,1);L.line(Math.round(x-9),Math.round(yb-9+(y-yb+9)*w),Math.round(x-3),Math.round(yb-9+(y-yb+9)*w),.7)}}
  else if(/w6_spray$/.test(q)){for(let i=0;i<16;i++){const a=.1+i*.022,w=ez(u,a,a+.3),e=ez(u,.7+i*.01,.95);if(w<=0||e>=1)continue;const x=X+(tx-3+i*7%(mw+8)-X)*w,y=yb-8+(top-2+i*9%(mh+2)-yb+8)*w-e*8,r=(2+w*(4+i%3))*(1-e*.6);for(let j=-r;j<=r;j++)for(let k=-r;k<=r;k++)if(Math.hypot(j,k)<r&&y+j<yb&&y+j>yb-31)D(x+k,y+j,0);for(let c=0;c<26;c++){const Y=y+Math.sin(c*.2417)*r;if(Y<yb&&Y>yb-31)D(x+Math.cos(c*.2417)*r,Y)}}}
