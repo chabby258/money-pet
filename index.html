@@ -409,7 +409,11 @@ body{background:var(--mb)}
 .gp{padding:0;margin-top:8px}.gp>:not(:first-child){margin-left:12px!important;margin-right:12px!important}.gp>:last-child:not(:first-child){margin-bottom:12px!important}
 .gp:not(.op)>:not(:first-child){display:none!important}
 .gp>h2:first-child,.gp>h3:first-child{margin:0;padding:0;border-bottom:0}.gp.op>:first-child{border-bottom:3px solid var(--ink);margin-bottom:10px}
-.gg{margin-top:20px}.gg:first-of-type{margin-top:4px}.ggh{margin:0 0 8px;padding:0;font-size:22px;color:var(--ink)}
+/* 一堆一個顏色：標題整條上色，下面的選項白底 */
+.gg{margin-top:22px}.gg:nth-of-type(1){--c:var(--g1);margin-top:0}.gg:nth-of-type(2){--c:var(--g2)}.gg:nth-of-type(3){--c:var(--g3)}
+/* 跟外殼同色的排最後，第一條才跳得出來 */
+#set{--g1:#F8BDB0;--g2:var(--yellow);--g3:#A9D3D2}[data-sh=pink] #set{--g1:var(--yellow);--g2:#A9D3D2;--g3:#F8BDB0}[data-sh=yellow] #set{--g1:#A9D3D2;--g2:#F8BDB0;--g3:var(--yellow)}
+#set .ggh{background:var(--c);border:3px solid var(--ink);padding:7px 12px;margin:0;font-size:24px;color:var(--ink)}.gg .gp{margin-top:-3px}.gg .gp:nth-child(n)>:first-child{background:var(--white)}
 .gh{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:4px 12px;text-align:start}.gh small{margin-left:auto;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:50%}.gh span{white-space:nowrap}
 .gh i{flex:none;width:0;height:0;border:8px solid #0000;border-left:11px solid var(--ink);border-right:0}.op .gh i{border:8px solid #0000;border-top:11px solid var(--ink);border-bottom:0}.gh:active{background:#3b353522}
 </style>
