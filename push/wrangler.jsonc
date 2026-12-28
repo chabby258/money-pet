@@ -1,5 +1,5 @@
 {
-  "name": "money-pet-push",
+  "name": "money-pet",
   "main": "worker.js",
   "compatibility_date": "2026-06-01",
   "workers_dev": true,
