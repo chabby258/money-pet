@@ -2522,7 +2522,7 @@ function drawPet(){if(outNow())return drawOut(petState());if(fsO){L0.clear();dra
 const bT=()=>(performance.now()-B.t0)/1000;
 // 線的位置：有些怪會讓線停、衝、當機
 const cur=()=>{let s=bT();const g=B.g;if(g=='stop')s=(Math.floor(s/1.5)*1.1+Math.min(s%1.5,1.1))*1.2;else if(g=='rush')s+=.3*Math.sin(s*3);else if(g=='lag')s=Math.floor(s*7)/7;else if(g=='fast')s*=1.5;
- const x=s*B.sp*(B.mad?1.15:1)%104;return 2+(x<52?x:104-x)};
+ const v=B.sp*(B.mad?1.15:1),x=s*v%104,c=2+(x<52?x:104-x);return g=='lag'&&Math.abs(c-B.z)<=v/14?B.z:c};// 當機時一格一格跳，經過黑格一定停在正中間，才不會一直跳過去
 const perf=()=>2.6+(B.s>1?1:0)+(B.egg=='star'&&B.s?1.4:0);
 // 黑格：[中心, 半寬]，有些怪的黑格會跑、會變大小，或一次兩個
 const zones=()=>zone0().map(([z,w])=>[z,B.mb?w*.8:w]);
@@ -3291,7 +3291,7 @@ function supFx(L,ty,u,X,yb,tx,mw,mh,q){const cx=tx+(mw>>1),top=yb-mh,v=ez(u,.2,.
  else return;
  if(u>.5&&u<.78)flash(6+(u-.5)*42)}
 // 打中會集氣，集滿按綠色鍵放大招：一定打中，還能打穿防護。氣只算這一場
-// 平日小怪大約打 4 秒，週日巨大怪大約 8 秒（血量在 fight）。平日小怪按住綠色鍵也能集氣，一格 0.45 秒，集滿放開就發射。巨大怪和大魔王會打斷，只能靠打中來集
+// 平日小怪大約打 4 秒，週日巨大怪長大後大約 10 秒（血量在 bigHP）。平日小怪按住綠色鍵也能集氣，一格 0.45 秒，集滿放開就發射。巨大怪和大魔王會打斷，只能靠打中來集
 const EN=()=>B?.mb?6:3;
 const chOK=()=>B&&!B.done&&!RD&&B.max>1&&!B.lv&&!B.mb&&!B.st&&!B.ow;
 function chOn(){if(!chOK()||(B.en||0)>=EN())return false;B.ch=performance.now();B.cg=B.en||0;B.msg='集氣中…按住不要放！';snd('grow');say();return true}
@@ -3728,11 +3728,14 @@ function zOpen(d){ZB=null;zpaint(d);const z=$('#zdlg');z.classList.toggle('prt',
 // 記好一筆：不打怪，雞吃一口
 function fed(v){snd('eat');document.body.dataset.v='day';render();scrollTo(0,0);toast(v.t=='i'?`記好了，${cfg().name}好開心`:v.t=='t'?'錢搬好了':`記好了，${cfg().name}吃了一口`);limTip(v)}
 function limTip(v){const a=v?.t=='e'&&accs(1).find(x=>x.id==v.ac&&x.k=='card'&&x.lim);if(!a)return;const u=-bal(a);if(u>=a.lim*.8)setTimeout(()=>toast(u>a.lim?`${a.n}已經超過額度 ${$$$(u-a.lim)} 了`:`${a.n}已經刷到額度的 ${Math.floor(u/a.lim*100)}%，還可以刷 ${$$$(a.lim-u)}`),2400)}
+// 週日巨大怪的血，固定不變，所以雞還小的時候會打比較久。長大後一般大約 10 秒，會當機的那隻特別耐打，大約 15 秒、20 秒內。
+// 線會暴衝、會再站起來的本來就比較久，血少一點
+const bigHP=g=>({lag:120,rush:62,again:59}[g]||78);
 function fight(e){hy=0;const p=petState();if(!p.P.none&&(p.s>=3&&!p.P.hab||!p.P.sp))putCfg({pet:{...p.P,sp:p.P.sp||(p.n<=3?roll1():p.P.egg),hab:p.P.hab||(p.s>=3?p.hab:null)}});
  if(e.t=='t'){const k=accs(1).find(a=>a.id==e.to)?.k;if(k!='card'&&k!='loan'){toast('錢搬好了');return}}
  if(!e.tear&&skipDay()){toast(`記好了，${cfg().name}吃飽了`);return}
  const lv=e.lv,mk=e.t=='i'?'':moOf(e),mo=mk&&MO[mk];let m=mk?'m_'+mk:'chest';if(lv)m=x2(m);
- B={e,m,lv,mo,wk:!!mk&&!!wear('w')&&wfOf(wear('w'))==mfOf(mk),wx:0,tear:e.tear,sv:e.sv,g:mo?mo[3]:'',ar:mo&&mo[3]=='armor'?1:0,n2:0,st:0,ow:0,cb:0,fade:0,done:0,t0:performance.now(),s:p.a,egg:p.tp,sp:[46,54,64][lv]*(p.tp=='star'&&p.s?.85:1)};B.max=B.hp=e.t=='i'?1:[18,50,20][lv];snd(e.t=='i'?'find':'see'+lv,1);aim();document.body.dataset.v='adv';render();scrollTo(0,0);drawAdv();play()}
+ B={e,m,lv,mo,wk:!!mk&&!!wear('w')&&wfOf(wear('w'))==mfOf(mk),wx:0,tear:e.tear,sv:e.sv,g:mo?mo[3]:'',ar:mo&&mo[3]=='armor'?1:0,n2:0,st:0,ow:0,cb:0,fade:0,done:0,t0:performance.now(),s:p.a,egg:p.tp,sp:[46,54,64][lv]*(p.tp=='star'&&p.s?.85:1)};B.max=B.hp=e.t=='i'?1:[18,bigHP(B.g),20][lv];snd(e.t=='i'?'find':'see'+lv,1);aim();document.body.dataset.v='adv';render();scrollTo(0,0);drawAdv();play()}
 let AW=['',''];function say(){if(RD)return raidSay();const m=$('#msg'),f=B&&!B.done;$('#bA').textContent=f?(B.max==1?'打開':'攻擊'):koing()?'好耶':B?.lost?'再打一次':B?.cho?'打開':B?.loot&&!B.worn?(({w:'裝備',r:'擺上',g:'擺上',m:'騎上'})[LOOT[B.loot][1]]||'戴上'):'餵一筆';$('#kB').hidden=!f;{const n=f&&B.max>1,k=n?Math.max(0,EN()-(B.en||0)):0,a=$('.ab.g');$('#bG').innerHTML=n?B.ch?k?`集氣<br>${B.en||0}/${EN()}`:'放開！':k?!B.lv&&!B.mb?`按住<br>集氣`:`集氣<br>${B.en||0}/${EN()}`:'大招':f?'打開':'看月曆';a.classList.toggle('lo',!!k);a.classList.toggle('go',n&&!k&&!calm&&!still)}$('#al').hidden=f;$('#adv').classList.toggle('qt',!B);$('#adv').classList.toggle('mtd',!!mup(wear('m')));$('#nof').hidden=f?!!B.mb:!skipDay();$('#nofb').textContent=f?'今天不打了':'恢復打怪';{const a=$('#kA'),q=f&&B.max>1;a.classList.toggle('go',!!q&&!calm&&!still);a.classList.toggle('x2',$('#bA').textContent.length<3);$('#pu').textContent=f?'▲':'今';$('#pd').textContent=f?'▼':'回';$('#padl').textContent=f?'讓牠動一動':'換日期';$('#amb').style.visibility=f?'hidden':'';$('#aw').textContent=q?'線跑到黑格，就按「攻擊」':AW[0];$('#ae').textContent=q?'':AW[1]}
  if(!B)return m.textContent=day==today()?'今天的冒險':'那天的冒險';
  const nm=B.mo?(B.lv==1?'巨大':'')+B.mo[0]+(B.lv==2&&!B.mb?'大魔王':''):'';
