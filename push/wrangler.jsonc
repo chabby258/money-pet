@@ -5,6 +5,6 @@
   "workers_dev": true,
   // DB 的 id 不用填，第一次部署時 Cloudflare 會自己建立
   "kv_namespaces": [{ "binding": "DB" }],
-  // 世界時間 13:00 和 14:00，就是台灣晚上 9 點和 10 點
-  "triggers": { "crons": ["0 13 * * *", "0 14 * * *"] }
+  // 每個整點看一次，幾點要傳寫在 worker.js
+  "triggers": { "crons": ["0 * * * *"] }
 }
