@@ -2467,22 +2467,25 @@ const EYZ={n_x13:[2,6,4],n_x14:[2,6,3],n_dot:[2,6,4],n_stripe:[2,6,5],n_bolt:[2,
 // 睡覺：躺在棉被裡只露出頭，棉被跟著呼吸上下動。夜貓子醒著就半瞇眼，睡著時換回一般的臉再閉眼，才分得出來
 const BEDY={big_capy:7,big_x5:6,big_x12:6},
  bedP=p=>p.hab=='night'&&p.s>2?{...p,hab:'brave',spr:p.spr.replace(/_night$/,'_brave')}:p,
- drawBed=(L,p,flip)=>{const q=bedP(p),k0=look(q),k=shutE(k0),b0=q.spr,B=SP[b0],R=SP[k],W=wd(k),bw=wd(b0),HH=R.length,id=(/^(n|c|big)_[a-z0-9]+/.exec(b0)||[''])[0],E=EYZ[id]||EYE[id.replace('big_','a_')]||EYE.n,gp=BEDY[id]||(p.s>2?5:4);
+ drawBed=(L,p,flip,nz)=>{const q=bedP(p),k0=look(q),k=shutE(k0),b0=q.spr,B=SP[b0],R=SP[k],W=wd(k),bw=wd(b0),HH=R.length,id=(/^(n|c|big)_[a-z0-9]+/.exec(b0)||[''])[0],E=EYZ[id]||EYE[id.replace('big_','a_')]||EYE.n,gp=BEDY[id]||(p.s>2?5:4);
  let bx=0,dy=0,bs=-1;for(let j0=0;j0<=HH-B.length;j0++)for(let i0=0;i0<=W-bw;i0++){let n=0;B.forEach((r,j)=>[...r].forEach((c,i)=>{if(c=='K'&&SP[k0][j+j0]?.[i+i0]=='K')n++}));if(n>=bs){bs=n;bx=i0;dy=j0}}
  const ey=dy+E[2]+(id.startsWith('big')?B.length-SP[id+'_brave'].length:0),up=Math.max(0,8-(HH-ey-gp)),y=29-HH-up,by=y+ey+gp-(still?0:T%2),bl=flip?W-bx-bw:bx,x=Math.max(0,4-bx)+bx-bl,X=Math.max(0,x+bl-3),WW=Math.min(bw+6,41-X);
  if(L.bg&&!flip)halo(k,x,y);L1.sp(k,x,y,{mask:1,flip});
  L1.box(X-1,by-1,WW+2,30-by,0);L1.line(X+1,by,X+WW-2,by);L1.line(X,by+1,X,28);L1.line(X+WW-1,by+1,X+WW-1,28);L1.line(X+1,by+2,X+WW-2,by+2);L1.line(X,28,X+WW-1,28);
  for(let j=by+4;j<27;j++)for(let i=X+2;i<X+WW-2;i++){const a=(i-X)%6,b=(j-by)%4;if(a==3&&b==1||a==0&&b==3)L1.dot(i,j,.8)}
- const f=still?0:T%2;L1.sp('zz',Math.min(41,X+WW+1),15-f);L1.sp('zz',Math.min(45,X+WW+5),10+f,{v:.6})};
-function drawPet(){if(outNow())return drawOut(petState());if(fsO){L0.clear();drawFsO();if(fsO)return frame(L1,petState());return}let L=L1;const p=petState();let k=look(p);const hh=new Date().getHours(),sleep=!p.P.none&&hh<6&&!eat&&!hop;const zS=sleep&&p.s&&!CARE&&!G3;if(zS&&(act=='sit'||sitO()))k=shutE(look(bedP(p)));L.clear();const FE=fest(today()),SC=FE?.sc&&!act;{const f=FE;if(SC){FSC[f.sc](still?0:T);L={...L1,bg:1,sp:(n,x,y,o)=>{if((n==k||n.startsWith(k+'~'))&&!o?.flip){halo(n,x,y);L1.sp(n,x,y,{mask:1,...o})}else L1.sp(n,x,y,{mask:1,...o})}}}else if(f&&!CARE&&!G3)deco(L,f.deco);else if(wear('g')&&SP[wear('g')]&&act!='ask'&&act!='show'&&!CARE&&!TRA.includes(act)&&act!='sit'&&(act||!sitO())){L0.sp(wear('g'),0,9,{v:BGV});bgFx(wear('g').slice(3));L={...L1,bg:1,sp:(n,x,y,o)=>{if(n==k&&!o?.flip){halo(n,x,y);L1.sp(n,x,y,o)}else L1.sp(n,x,y,{mask:1,...o})}}}}if(zS&&act=='roll'){drawBed(L,p,at<4);return frame(L,p)}if(act)return drawAct(turnL(L,k,p),p,k);{const q=!eat&&!hop&&sitO();if(q)return drawSit(turnL(L,k,p),p,k,q.k)}
- if(zS){if(!SC)orn(L);drawBed(L,p);return frame(L,p)}
+ const f=still?0:T%2;L1.sp('zz',Math.min(41,X+WW+1),15-f);if(!nz||X+WW<30)L1.sp('zz',Math.min(45,X+WW+5),10+f,{v:.6})/* 太寬的不要碰到月亮 */};
+// 睡覺：背景和擺飾先收起來，只留月亮和星星，畫面才不會亂；6 點起床就回來
+SP.nz_m='..KKK./.KK.../KK..../KK..../KK..../.KK.../..KKK.'.split('/');
+const nzSky=()=>{L0.sp('nz_m',43,10,{v:.55});const t=still?0:T>>1;[[4,11],[13,13],[22,10],[31,14]].forEach(([x,y],i)=>L0.dot(x,y,(t+i)%4?.45:.15))};
+function drawPet(){if(outNow())return drawOut(petState());if(fsO){L0.clear();drawFsO();if(fsO)return frame(L1,petState());return}let L=L1;const p=petState();let k=look(p);const hh=new Date().getHours(),sleep=!p.P.none&&hh<6&&!eat&&!hop;const zS=sleep&&p.s&&!CARE&&!G3;if(zS&&(act=='sit'||sitO()))k=shutE(look(bedP(p)));L.clear();const FE=fest(today()),SC=FE?.sc&&!act,NZ=sleep&&!CARE&&!G3&&!SC&&!FE&&(!act||act=='roll')&&!sitO();{const f=FE;if(SC){FSC[f.sc](still?0:T);L={...L1,bg:1,sp:(n,x,y,o)=>{if((n==k||n.startsWith(k+'~'))&&!o?.flip){halo(n,x,y);L1.sp(n,x,y,{mask:1,...o})}else L1.sp(n,x,y,{mask:1,...o})}}}else if(f&&!CARE&&!G3)deco(L,f.deco);else if(NZ)nzSky();else if(wear('g')&&SP[wear('g')]&&act!='ask'&&act!='show'&&!CARE&&!TRA.includes(act)&&act!='sit'&&(act||!sitO())){L0.sp(wear('g'),0,9,{v:BGV});bgFx(wear('g').slice(3));L={...L1,bg:1,sp:(n,x,y,o)=>{if(n==k&&!o?.flip){halo(n,x,y);L1.sp(n,x,y,o)}else L1.sp(n,x,y,{mask:1,...o})}}}}if(zS&&act=='roll'){drawBed(L,p,at<4,NZ);return frame(L,p)}if(act)return drawAct(turnL(L,k,p),p,k);{const q=!eat&&!hop&&sitO();if(q)return drawSit(turnL(L,k,p),p,k,q.k)}
+ if(zS){if(!SC&&!NZ)orn(L);drawBed(L,p,0,NZ);return frame(L,p)}
  const w=wd(k),fr=still?0:T%2,busy=eat||sleep||hop;let x=busy||still?2:2+Math.abs((T>>1)%14-7),y=29-SP[k].length;
  if(hop)y-=fr?3:0;if(!p.s){x+=4+(fr&&p.n?1:0)}
  const mk=p.P.none?'':SC&&FE.mt||(SC?'':wear('m')),bb=mk&&!still&&!hop&&mbob(mk)?(T%4<2?1:0):0,up=mk=='mt_x_sled'?Math.min(4,y-5-bb):Math.min(mup(mk,k),Math.max(0,y-5));if(mk){x=Math.max(x,(wd(mk)+1>>1)-4-(w>>1));y-=up+bb;if(L.bg)halo(mk,Math.round(x+w/2+(MOF[mk]||0)-wd(mk)/2),29-bb-SP[mk].length-(hop&&fr?3:0))}
  {const mw=mk?MBEH.has(mk)?w:wd(mk):0,f=SC?FE.mt?14:18:ornW();if(SC&&!FE.mt)x=Math.max(-4,Math.min(x-4,22-w));else if(f)x=Math.max(0,Math.min(x,Math.floor(39-f-Math.max(w,w/2+mw/2))));if(mk)x=Math.min(x,Math.floor(39-w/2-mw/2));if(mk=='mt_x_sled')x=10-(w>>1)+(still?0:[0,0,1,1][T%4])}
  const bh=MBEH.has(mk),cu=mk in MOF?MNT[mk.slice(3)][2]-up:0;let kk=k;if(cu>0){kk=k+'~'+cu;SP[kk]??=SP[k].slice(0,-cu)}if(bh)mnt(L,mk,x+w/2,29-bb-(hop&&fr?3:0));L.sp(kk,x,y,bh?{mask:1}:undefined);if(mk&&!bh)mnt(L,mk,x+w/2+(MOF[mk]||0),29-bb-(hop&&fr?3:0));
  if(!p.s&&p.n)[[5,0],[4,1],[5,2],[6,3],[5,4],[4,3]].slice(0,p.n*3).forEach(([a,b])=>L.dot(x+a,y+b));
- if(SC)x=x;else if(!hop&&!(eat&&ornW())&&(!sleep||ornW()))orn(L);
+ if(SC)x=x;else if(!hop&&!NZ&&!(eat&&ornW())&&(!sleep||ornW()))orn(L);
  if(!sleep&&!eat&&!hop&&p.s>2&&p.hab=='night'&&!wear('r'))L.sp('zz',Math.min(35,x+w+2),Math.max(5,y-(fr?2:0)),{v:.7});
  if(sleep)L.sp('zz',Math.min(35,x+w+2),fr?9:11);
  else if(eat){const q=wear('s');if(q)L.sp('l_'+q,Math.max(29,x+w+1),29-SP['l_'+q].length,{mask:1});else L.sp('meal',27,20);if(!q)L.dot(fr?24:25,fr?18:16)}
