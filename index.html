@@ -4184,8 +4184,10 @@ const A={...LATE,
  cbe(b){$('#cbc').value=b.dataset.id;$('#cba').value=cfg().cb?.[b.dataset.id]||'';$('#cba').focus()},cbx(b){const o={...cfg().cb},id=b.dataset.id,v=o[id];delete o[id];putCfg({cb:Object.keys(o).length?o:null});toast('拿掉了',()=>putCfg({cb:{...cfg().cb,[id]:v}}))},budget(){if(cfg().budget){tab('set');A.gp($('#bud'),0,true);$('#bud').focus()}else{ym=today().slice(0,7);tab('stat')}},
  ktx(b){putCfg({kt:b.dataset.v});toast({on:'按鍵的字會一直在',auto:'要用的時候才會出現字',off:'按鍵不顯示字了'}[b.dataset.v])},
  async pn(b){if(pnB)return;const on=b.dataset.v=='1';if(on&&(pnIOS()||!pnSW()))return snd('no');pnB=1;try{
-  if(on){if(await Notification.requestPermission()!='granted')throw Error('no');paintPn();const g=await navigator.serviceWorker.ready,{key}=await(await fetch(PUSH_URL+'/key')).json(),old=await g.pushManager.getSubscription();await old?.unsubscribe();
-   const s=await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))});if(!cfg().pnk)putCfg({pnk:mk8()+mk8()});await pnPost('/sub',{s:s.toJSON()});jset('mp-pn',1);jset('mp-pns',null);toast('開好了！會先傳一則試試看')}
+  if(on){if(await Notification.requestPermission()!='granted')throw Error('no');paintPn();const g=await navigator.serviceWorker.ready,old=await g.pushManager.getSubscription();await old?.unsubscribe();
+   // 發通知的鑰匙由這支手機自己產生，跟通知位址一起交給小幫手
+   const kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign']),pub=new Uint8Array(await crypto.subtle.exportKey('raw',kp.publicKey)),v={pub:btoa(String.fromCharCode(...pub)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),jwk:await crypto.subtle.exportKey('jwk',kp.privateKey)};
+   const s=await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pub});if(!cfg().pnk)putCfg({pnk:mk8()+mk8()});await pnPost('/sub',{s:{...s.toJSON(),v}});jset('mp-pn',1);jset('mp-pns',null);toast('開好了！會先傳一則試試看')}
   else{jset('mp-pn',null);const s=await(await navigator.serviceWorker.ready).pushManager.getSubscription();if(s){await pnPost('/off',{e:s.endpoint}).catch(()=>{});await s.unsubscribe()}toast('不會再傳通知了')}
  }catch(e){toast(e.message=='no'?'沒有允許通知，就先不開':'沒有設定好，等一下再試一次')}pnB=0;render()},
  bon(b){putCfg({bon:b.dataset.v=='1'});toast(b.dataset.v=='1'?'開啟預算了':'關掉預算了，只記錄花多少')},

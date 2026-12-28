@@ -18,17 +18,7 @@ const un64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')),
 const join = (...a) => new Uint8Array(a.flatMap(x => [...new Uint8Array(x)]));
 const taipei = (t = Date.now()) => new Date(t + 8 * 36e5).toISOString().slice(0, 10);
 
-// 發通知用的鑰匙：第一次用到時自己產生，存在 DB
-async function vapid(env) {
-  let v = await env.DB.get('vapid', 'json');
-  if (!v) {
-    const k = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign']);
-    v = { pub: b64(await crypto.subtle.exportKey('raw', k.publicKey)), jwk: await crypto.subtle.exportKey('jwk', k.privateKey) };
-    await env.DB.put('vapid', JSON.stringify(v));
-  }
-  return v;
-}
-
+// 發通知用的鑰匙是每支手機自己產生、跟通知位址一起送來的（s.v），所以不會有兩把對不起來的問題
 async function auth(v, endpoint) {
   const key = await crypto.subtle.importKey('jwk', v.jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
   const part = o => b64(enc.encode(JSON.stringify(o)));
@@ -53,11 +43,11 @@ async function seal(sub, text) {
   return join(salt, [0, 0, 16, 0], [pub.length], pub, data);
 }
 
-async function send(v, sub, kind) {
+async function send(sub, kind) {
   const [t, b] = TEXT[kind];
   const r = await fetch(sub.endpoint, {
     method: 'POST',
-    headers: { authorization: await auth(v, sub.endpoint), 'content-encoding': 'aes128gcm', 'content-type': 'application/octet-stream', ttl: String(TTL), urgency: 'high' },
+    headers: { authorization: await auth(sub.v, sub.endpoint), 'content-encoding': 'aes128gcm', 'content-type': 'application/octet-stream', ttl: String(TTL), urgency: 'high' },
     body: await seal(sub, JSON.stringify({ t, b, k: kind })),
   });
   return r.status;
@@ -65,11 +55,11 @@ async function send(v, sub, kind) {
 
 // 傳給一個人的每支手機；手機說「不收了」就把它拿掉
 async function notify(env, k, u, kind, only) {
-  const v = await vapid(env), dead = [];
+  const dead = [];
   let ok = 0, last = 0;
   for (const s of u.subs) {
     if (only && s.endpoint != only) continue;
-    last = await send(v, s, kind).catch(() => 0);
+    last = await send(s, kind).catch(() => 0);
     if (last == 404 || last == 410) dead.push(s.endpoint);
     else if (last >= 200 && last < 300) ok++;
     else console.log('push failed', last);
@@ -91,7 +81,7 @@ export async function remind(env, cron, now = Date.now()) {
   return out;
 }
 
-const okSub = s => { try { const u = new URL(s.endpoint); return u.protocol == 'https:' && HOSTS.test(u.hostname) && s.endpoint.length < 1000 && un64(s.keys.p256dh).length == 65 && un64(s.keys.auth).length == 16; } catch { return false; } };
+const okSub = s => { try { const u = new URL(s.endpoint); return u.protocol == 'https:' && HOSTS.test(u.hostname) && s.endpoint.length < 1000 && un64(s.keys.p256dh).length == 65 && un64(s.keys.auth).length == 16 && un64(s.v.pub).length == 65 && un64(s.v.jwk.d).length == 32; } catch { return false; } };
 
 async function api(path, env, q) {
   if (!/^[A-Z0-9]{16}$/.test(q.k || '')) return [400, { e: 'k' }];
@@ -99,7 +89,7 @@ async function api(path, env, q) {
   if (path == '/sub') {
     if (!okSub(q.s)) return [400, { e: 'sub' }];
     if (!u.subs.length && (await env.DB.list({ prefix: 'u:' })).keys.length >= MAX_USERS) return [403, { e: 'full' }];
-    const s = { endpoint: q.s.endpoint, keys: { p256dh: q.s.keys.p256dh, auth: q.s.keys.auth } };
+    const s = { endpoint: q.s.endpoint, keys: { p256dh: q.s.keys.p256dh, auth: q.s.keys.auth }, v: { pub: q.s.v.pub, jwk: { kty: 'EC', crv: 'P-256', x: q.s.v.jwk.x, y: q.s.v.jwk.y, d: q.s.v.jwk.d } } };
     const subs = [...u.subs.filter(x => x.endpoint != s.endpoint), s].slice(-MAX_SUBS);
     await saveUser(env, q.k, subs);
     const r = await notify(env, q.k, { subs }, 'test', s.endpoint);
@@ -122,13 +112,11 @@ export default {
     const path = new URL(req.url).pathname;
     try {
       if (req.method == 'OPTIONS') return new Response(null, { headers: head });
-      if (path == '/key') return new Response(JSON.stringify({ key: (await vapid(env)).pub }), { headers: head });
       if (req.method == 'POST') {
         const [status, body] = await api(path, env, await req.json());
         return new Response(JSON.stringify(body), { status, headers: head });
       }
-      await vapid(env); // 第一次打開這一頁就把鑰匙準備好
-      return new Response('錢錢雞的通知小幫手開好了！把這一頁的網址貼給 Claude。', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
+      return new Response('錢錢雞的通知小幫手開著！', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
     } catch (e) {
       console.log(e.stack || e);
       return new Response('{"e":"error"}', { status: 500, headers: head });
