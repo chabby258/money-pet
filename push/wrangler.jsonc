@@ -5,8 +5,6 @@
   "workers_dev": true,
   // DB 的 id 不用填，第一次部署時 Cloudflare 會自己建立
   "kv_namespaces": [{ "binding": "DB" }],
-  // 還沒上線的分支也會試做一份，故意不接 DB，才不會碰到真的資料
-  "previews": {},
   // 每個整點看一次，幾點要傳寫在 worker.js
   "triggers": { "crons": ["0 * * * *"] }
 }
