@@ -2522,7 +2522,7 @@ function drawPet(){if(outNow())return drawOut(petState());if(fsO){L0.clear();dra
 const bT=()=>(performance.now()-B.t0)/1000;
 // 線的位置：有些怪會讓線停、衝、當機
 const cur=()=>{let s=bT();const g=B.g;if(g=='stop')s=(Math.floor(s/1.5)*1.1+Math.min(s%1.5,1.1))*1.2;else if(g=='rush')s+=.3*Math.sin(s*3);else if(g=='lag')s=Math.floor(s*7)/7;else if(g=='fast')s*=1.5;
- const x=s*B.sp*(B.mad?1.15:1)%104;return 2+(x<52?x:104-x)};
+ const v=B.sp*(B.mad?1.15:1),x=s*v%104,c=2+(x<52?x:104-x);return g=='lag'&&Math.abs(c-B.z)<=v/14?B.z:c};// 當機時一格一格跳，經過黑格一定停在正中間，才不會一直跳過去
 const perf=()=>2.6+(B.s>1?1:0)+(B.egg=='star'&&B.s?1.4:0);
 // 黑格：[中心, 半寬]，有些怪的黑格會跑、會變大小，或一次兩個
 const zones=()=>zone0().map(([z,w])=>[z,B.mb?w*.8:w]);
