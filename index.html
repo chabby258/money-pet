@@ -186,6 +186,7 @@ body:not([data-v=day]) #day.pg,body:not([data-v=adv]) #adv,body:not([data-v=cal]
  <h3>我的生日</h3><form class="ln" id="fd"><input class="in" id="bd" placeholder="月/日，例如 3/25" aria-label="我的生日" autocomplete="off" maxlength="5"><button class="btn y" id="bdB">存起來</button></form><p class="sub" id="bdN" style="margin-top:6px"></p>
  <h3>按鍵上的字</h3><div class="chips" id="ktx"><button data-a="ktx" data-v="on">一直有</button><button data-a="ktx" data-v="auto">要用才有</button><button data-a="ktx" data-v="off">不要</button></div>
  <h3>聲音</h3><div class="chips" id="svx"><button data-a="sv" data-v="0">關</button><button data-a="sv" data-v="1">小聲</button><button data-a="sv" data-v="2">大聲</button></div><p class="sub">手機開靜音時不會有聲音。</p>
+ <h3 id="pnH" hidden>手機通知</h3><div id="pnX" hidden><div class="chips" id="pnx"><button data-a="pn" data-v="0">關</button><button data-a="pn" data-v="1">開</button></div><p class="sub" id="pnT"></p></div>
  <h3>動畫</h3><div class="chips" id="anx"><button data-a="anx" data-v="on">會動</button><button data-a="anx" data-v="off">不要動</button></div>
  <h3>每月預算</h3><div class="chips" id="bon"><button data-a="bon" data-v="0">不設，只記錄</button><button data-a="bon" data-v="1">開啟預算</button></div><form class="ln" id="fb"><input class="in" id="bud" inputmode="numeric" placeholder="例如 15000" aria-label="每月預算金額" autocomplete="off"><button class="btn c">存起來</button></form><p class="sub">預算跟打怪沒有關係，隨時可以開關。</p><p style="margin-top:12px">單一分類的預算</p><div id="cbl"></div><form id="fcb"><div class="ln"><select class="in" id="cbc" aria-label="哪個分類"></select><input class="in" id="cba" inputmode="numeric" placeholder="一個月多少" aria-label="這個分類一個月的預算" autocomplete="off"></div><button class="btn y">存起來</button></form><p class="sub">記帳選到那個分類，上面會顯示還能花多少。快花完的時候寵物會提醒你。</p>
  <h3>每月固定收支</h3><div id="recsum"></div><div id="recl"></div><div class="row" style="gap:8px"><button class="btn y" data-a="recnew">＋ 新增一筆</button><button class="btn c" data-a="bnew">一次新增很多筆</button></div><details class="rhow"><summary>什麼時候會提醒我？</summary><ul class="sub"><li>要繳的錢，三天前先問你餘額夠不夠。</li><li>到了那天再問一次，按一下就記好，金額可以當場改。</li><li>卡費、貸款、保險，前一天就能選從哪個戶頭扣。</li><li>刷卡付的不會先問，繳卡費那次才提醒。</li></ul></details>
@@ -3811,7 +3812,15 @@ function evGet(){const C=cfg();if(C.pet){const p=petState(),k=Object.keys(C.pets
  const q=PL&&PT?.pet;if(q&&SPE[q.sp]){const k=q.sp+'|'+(q.name||''),e=C.evp;if(!e||e.k!=k)putCfg({evp:{k,s:q.s||0}});else if((q.s||0)>e.s)return{s:q.s,p:q,w:`${mate()}的${q.name||'寵物'}`,b:e.s,o:1,save:{evp:{k,s:q.s}}}}return null}
 function evo(){try{if(!live||evT||document.body.dataset.v!='day')return;eggFix();if(!evGet())return;evT=setTimeout(()=>{evT=0;if(document.body.dataset.v!='day')return;if($('dialog[open]')||CHO||CE){evT=setTimeout(()=>{evT=0;evo()},2500);return}const g=evGet();if(!g)return;putCfg(g.save);evShow(g)},1600)}catch(_){}}
 function evShow(g){const sp=g.p.sp,im=[g.p.P?spu('egg_'+g.p.P.egg):spu('egg_dot'),spu('n_'+sp),spu('c_'+sp),spu(g.p.spr),spu(g.p.spr)],nw=im[g.s],od=im[Math.min(g.s-1,3)],[a,b]=evTx(g.s,g.p,g.w),x=$('#evi');clearInterval(evI);$('#evt').textContent='咦？好像有變化…';$('#evb').textContent='';$('#evo').hidden=true;x.src=od;x.className='';$('#evd').showModal();snd('egg');let i=0;const done=()=>{clearInterval(evI);x.src=nw;x.className='pop';$('#evt').textContent=a;$('#evb').textContent=b;$('#evo').hidden=false;$('#evo').focus();snd('grad'in SND?'grad':'loot')};if(still)return done();evI=setInterval(()=>{i++;if(i<8)x.className=i%2?'l':'r';else if(i<20){x.className='bw';x.src=i%2?nw:od}else done()},i<8?130:110)}
-function render(){sorry();evo();djFix();cmpGift();ck15();ck100();ckCap();
+/* ---------- 手機通知：晚上 9 點還沒記帳、10 點還沒撕紙才傳。程式在 push/，那邊只知道今天記了沒、撕了沒 ---------- */
+const PUSH_URL='',pnSW=()=>'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window,pnIOS=()=>/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone,
+ pnPost=(p,b)=>fetch(PUSH_URL+p,{method:'POST',body:JSON.stringify({k:cfg().pnk,...b})}).then(r=>{if(!r.ok)throw Error(r.status)});
+let pnB=0,pnQ=0;
+function paintPn(){$('#pnH').hidden=$('#pnX').hidden=!PUSH_URL;if(!PUSH_URL)return;const on=!!jget('mp-pn',0)&&pnSW()&&Notification.permission=='granted';$$('#pnx button').forEach(b=>{b.setAttribute('aria-pressed',(b.dataset.v=='1')==on);b.disabled=!!pnB});
+ $('#pnT').textContent=pnB?'等一下，正在設定…':pnIOS()?'iPhone 要先加到主畫面：用 Safari 打開，按分享，選「加入主畫面」，再從那個圖示打開來開。':!pnSW()?'這個瀏覽器不能傳通知。':Notification.permission=='denied'?'通知被擋住了，到手機的「設定」裡找到錢錢雞，把通知打開。':'晚上 9 點還沒記帳、10 點還沒撕紙，才會叫你。都做完了就不吵你。每支手機要各開一次。'}
+// 今天記了沒、撕了沒，有變才告訴通知小幫手；沒網路就下次再說
+function pnSync(){if(!PUSH_URL||!live||mode!='db'||late||!cfg().pnk||pnQ)return;const d=today(),s=[cfg().pnk,d,+hasRec(d),+torn(d)].join();if(s==jget('mp-pns',''))return;pnQ=setTimeout(()=>{const d=today(),f=+hasRec(d),t=+torn(d),k=cfg().pnk;pnPost('/st',{d,f,t}).then(()=>{jset('mp-pns',[k,d,f,t].join());pnQ=0;pnSync()},()=>setTimeout(()=>{pnQ=0},3e4))},1200)}
+function render(){sorry();pnSync();paintPn();evo();djFix();cmpGift();ck15();ck100();ckCap();
  const v=document.body.dataset.v,t=today(),C=cfg(),wait=mode=='wait'||mode=='load',p=petState();
  /* 首頁 */
  const nm=C.name;$('#nm').textContent=nm;$('#nd').textContent=p.any?p.kind:EGG[p.P.egg];$('#n2').textContent=p.any?`第 ${p.n} 天`:'';
@@ -4174,6 +4183,11 @@ const A={...LATE,
  add(b){sheet(null,b.closest('#adv')&&day)},edit(b){if($('#adlg').open)$('#adlg').close();const e=S.find(e=>e.id==b.dataset.id);if(e)sheet(e)},
  cbe(b){$('#cbc').value=b.dataset.id;$('#cba').value=cfg().cb?.[b.dataset.id]||'';$('#cba').focus()},cbx(b){const o={...cfg().cb},id=b.dataset.id,v=o[id];delete o[id];putCfg({cb:Object.keys(o).length?o:null});toast('拿掉了',()=>putCfg({cb:{...cfg().cb,[id]:v}}))},budget(){if(cfg().budget){tab('set');A.gp($('#bud'),0,true);$('#bud').focus()}else{ym=today().slice(0,7);tab('stat')}},
  ktx(b){putCfg({kt:b.dataset.v});toast({on:'按鍵的字會一直在',auto:'要用的時候才會出現字',off:'按鍵不顯示字了'}[b.dataset.v])},
+ async pn(b){if(pnB)return;const on=b.dataset.v=='1';if(on&&(pnIOS()||!pnSW()))return snd('no');pnB=1;try{
+  if(on){if(await Notification.requestPermission()!='granted')throw Error('no');paintPn();const g=await navigator.serviceWorker.ready,{key}=await(await fetch(PUSH_URL+'/key')).json(),old=await g.pushManager.getSubscription();await old?.unsubscribe();
+   const s=await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))});if(!cfg().pnk)putCfg({pnk:mk8()+mk8()});await pnPost('/sub',{s:s.toJSON()});jset('mp-pn',1);jset('mp-pns',null);toast('開好了！會先傳一則試試看')}
+  else{jset('mp-pn',null);const s=await(await navigator.serviceWorker.ready).pushManager.getSubscription();if(s){await pnPost('/off',{e:s.endpoint}).catch(()=>{});await s.unsubscribe()}toast('不會再傳通知了')}
+ }catch(e){toast(e.message=='no'?'沒有允許通知，就先不開':'沒有設定好，等一下再試一次')}pnB=0;render()},
  bon(b){putCfg({bon:b.dataset.v=='1'});toast(b.dataset.v=='1'?'開啟預算了':'關掉預算了，只記錄花多少')},
  inCat(b){inC=inC==b.dataset.id?'':b.dataset.id;const y=scrollY;render();scrollTo(0,y)},gom(b){ym=b.dataset.m;pk=0;inC='';render()},
  pat(b,e){tapScr(e)},kb(b){kbtn(+b.dataset.n)},
