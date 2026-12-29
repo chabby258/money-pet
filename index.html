@@ -1716,7 +1716,9 @@ function mrDiary(R,i){const x=R.S[i],sw=h32(R.key+'w'+i)%2,a=sw?R.B.name:R.A.nam
  const re=(k,to,f,hh)=>k=='c'?`${to}吃餅乾吃得好開心`:R.kk(k)==f?`${to}收到${gName(k)}，開心得轉了好幾圈！`:R.kk(k)==hh?`${to}看到${gName(k)}，皺了一下眉頭…`:`${to}開心收下${gName(k)}`;
  if(x.gm)o.push(`你送了${gName(x.gm)}：`+re(x.gm,R.B.name,R.fB,R.hB));if(x.gp)o.push(`${mate()}送了${gName(x.gp)}：`+re(x.gp,R.A.name,R.fA,R.hA));if(x.fm)o.push(`你有餵自己的寵物，${R.A.name}心情很好`);if(x.fp)o.push(`${mate()}有餵自己的寵物，${R.B.name}心情很好`);return o}
 let MRP={},mrq=0;
-function mrSync(){if(mrq||!PL||mode!='db'||late)return;const m=cfg().mr,pm=PT?.mr,t=today();
+// 一打開就用存著的資料先畫，那時 story.js、scene.js 還沒載好。婚禮、寶寶、好朋友的視窗只出現一次，要等載好才跳；真的載不到，整頁載完就照舊的畫面
+const stOK=()=>!!(window.PSO&&window.WS)||document.readyState=='complete';addEventListener('load',()=>render());
+function mrSync(){if(mrq||!PL||mode!='db'||late||!stOK())return;const m=cfg().mr,pm=PT?.mr,t=today();
  if(m?.s=='inv'){if(t>shift(m.t,3)){mrq=1;putCfg({mr:null});toast(`${mate()} 3 天沒回，邀請取消了`)}else if(pm?.id==m.id&&pm.s=='on'){mrq=1;putCfg({mr:{...m,s:'on',st:pm.st}})}else if(pm?.id==m.id&&pm.s=='no'){mrq=1;putCfg({mr:null});toast(`${mate()}說再想想`)}}
  else if(m?.s=='on'){const R=mrCalc(m);if(R&&t>=R.end){mrq=1;const C=cfg();putCfg({mr:null,mg:null,mh:{...(C.mh||{}),[m.id]:{a:m.a,b:m.b,r:R.r,g:C.mg?.id==m.id?C.mg.d:{},e:t,na:R.A.name,nb:R.B.name,sa:R.A.sp,sb:R.B.sp}}});
   if(R.r=='fr')okBox({t:'變成好朋友了',n:`${R.A.name}和${R.B.name}比較適合當朋友，拿到一枚友情徽章！可以再幫牠們找別的對象。`,b:psOf(R.A,R.B)?.t(8)});else setTimeout(famCheck,600)}}
@@ -1793,7 +1795,7 @@ let wdq=0;function wdShow(f,kind){const L=LCD($('#wdl'),50,32,6),mine=!!(cfg().m
   else{const k=f.bb.k,w=wd(k),h=SP[k].length;if(f.bb.tw){L.sp(k,24-w,31-h);L.sp(k,26,31-h,{flip:1})}else L.sp(k,25-(w>>1),31-h-(n%2));hf||=fxFree(f.bb.tw?[[k,24-w,31-h],[k,26,31-h,1]]:[[k,25-(w>>1),31-h],[k,25-(w>>1),30-h]],4,0,2);hf.forEach(([x,y],i)=>{if((n+i)%2){L.line(x,y+2,x+4,y+2);L.line(x+2,y,x+2,y+4)}})}
   L.line(0,31,49,31);L.show()};
  clearInterval(wdq);if(!wdPlay(f,kind,o1.k,o2.k)){draw();wdq=setInterval(()=>{if(!$('#wdg').open)return clearInterval(wdq);draw()},450)}snd(kind=='w'?'full':'loot',1);$('#wdg').showModal()}
-function famCheck(){if(!PL||mode!='db'||late||$('#wdg').open||$('#okd').open)return;const ws=cfg().ws||{},t=today();for(const f of mrFam()){const s=ws[f.id];if(t>=f.hatch&&s!='h'){putCfg({ws:{...ws,[f.id]:'h'}});return wdShow(f,'h')}if(!s&&t>=f.e&&t<f.hatch){putCfg({ws:{...ws,[f.id]:'w'}});return wdShow(f,'w')}}}
+function famCheck(){if(!PL||mode!='db'||late||!stOK()||$('#wdg').open||$('#okd').open)return;const ws=cfg().ws||{},t=today();for(const f of mrFam()){const s=ws[f.id];if(t>=f.hatch&&s!='h'){putCfg({ws:{...ws,[f.id]:'h'}});return wdShow(f,'h')}if(!s&&t>=f.e&&t<f.hatch){putCfg({ws:{...ws,[f.id]:'w'}});return wdShow(f,'w')}}}
 Object.assign(LATE,{wdx(){$('#wdg').close()},chn(){chNext()}});
 // 畢業生：點開看資料、設生日、算幾個月幾天／幾歲幾個月
 // 第一隻的領蛋日以前填成 2000-01-01（把之前的帳都算進去用的），要顯示時改用第一次記帳那天
