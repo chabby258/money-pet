@@ -997,14 +997,17 @@ for(const e in SEC){const[,l,w,F]=SEC[e],er=/^x[78]$/.test(e)?[]:(EARS['a_'+e]||
  for(const[a,x,y]of er)a.split('/').forEach((r,j)=>[...r].forEach((q,k)=>{if(q=='.')return;const X=x+k,G=X<0?L:X>=w?Q:c,I=X<0?X+l:X>=w?X-w:X;if(G[y+j]?.[I]!=null)G[y+j][I]='.'}));
  const jn=G=>G.map(r=>r.join('')).join('/');SEC0[n]={c:jn(c),e:er,h,x:[...(l?[[jn(L),-l,0]]:[]),...(Q[0].length?[[jn(Q),w,0]]:[])]}})}
 // 口罩：只能戴在臉上，不可以蓋到下巴下面的身體。嘴巴、鼻子先擦掉，再從眼睛下面隔一格戴上去
-// w 寬、h 高、dy 往下移幾格、k 擦掉的範圍左右各縮幾格、up 臉太短的，眼睛往上移一格讓出位置、in 眼睛往中間靠
+// w 寬、h 高、dy 往下移幾格、k 擦掉的範圍左右各縮幾格。眼睛都不動，只有大象往上移一格（up），口罩才不會蓋住長鼻子
 const MSK={a_x5:{w:9,k:2},a_x2:{w:9},a_x7:{w:9},a_capy:{w:9,h:5},a_x3:{w:6,dx:1},a_boo:{w:7},a_x8:{w:11,up:1},a_x6:{w:7},a_frog:{w:7},a_x10:{w:7},a_x12:{w:7},
-c_dot:{w:5,up:1},c_stripe:{w:7,up:1,in:1},c_star:{w:5,k:-2},c_bolt:{w:5},c_boo:{w:5,up:1},c_peng:{w:5},c_capy:{w:5},c_x1:{w:5,up:1},c_x2:{w:5},c_x3:{w:5},c_x4:{w:5,up:1},c_x5:{w:5,up:1},c_x6:{w:5,up:1},c_x7:{w:7,up:1},c_x8:{w:5,up:1},c_x9:{w:5},c_x10:{w:5},c_x11:{w:5,up:1},c_x12:{w:5},c_x13:{w:5},c_x14:{w:5},c_budgie:{w:5},c_tit:{w:5},c_frog:{w:5},n_budgie:{dy:1}},
- mskE=t=>{const[l,r,y]=EYE[t]||EYE.n;return[l,r,y+(t=='c_x13'?1:t=='a_bolt'?-1:0)]},mskEye=(t,u)=>{const[l,r,y]=mskE(t);const i=MSK[t].in||0;return[[l,l+i],[r,r-i]].flatMap(([x,z])=>[['o',x,y],['K',z,y-u]])},
+c_dot:{w:5},c_stripe:{w:5},c_star:{w:5,k:-2},c_bolt:{w:5},c_boo:{w:5,h:2},c_peng:{w:5},c_capy:{w:5},c_x1:{w:5},c_x2:{w:5},c_x3:{w:5},c_x4:{w:5},c_x5:{w:5},c_x6:{w:5},c_x7:{w:7},c_x8:{w:5},c_x9:{w:5},c_x10:{w:5},c_x11:{w:5},c_x12:{w:5},c_x13:{w:5},c_x14:{w:5},c_budgie:{w:5},c_tit:{w:5},c_frog:{w:5},n_budgie:{dy:1},n_x4:{k:1}},
+ mskE=t=>{const[l,r,y]=EYE[t]||EYE.n;return[l,r,y+(t=='c_x13'?1:t=='a_bolt'?-1:0)]},
+ mskEye=(t,u)=>{const[l,r,y]=mskE(t);return[l,r].flatMap(x=>[['o',x,y],['K',x,y-u]])},
  mskOn=(t,s,hb)=>{const[l,r,y0]=mskE(t),o=MSK[t]||{},y=y0-(o.up||0),w=o.w||(s==1?5:r-l+3),h=o.h||3,k=o.k||0,T=y+2+(o.dy||0),x=((l+r)>>1)-(w>>1)+(o.dx||0),P=[];
  // 水豚的鼻子很長，眼睛中間那段灰色留著，只擦掉鼻孔
  for(let j=y+1;j<T;j++)P.push([/capy/.test(t)?'h'.repeat(r-l-1).replace(/^h(.*)h$/,s>2?'h$1h':'o$1o'):'o'.repeat(r-l-1-k*2),l+1+k,j]);
- P.push([['K'.repeat(w),...Array.from({length:h-2},(_,i)=>'K'+(i%2?'o':'h').repeat(w-2)+'K'),'.'+'K'.repeat(w-2)+'.'].join('/'),x,T]);
+ P.push([['K'.repeat(w),...Array.from({length:h-2},(_,i)=>'K'+(i%2?'o':'h').repeat(w-2)+'K'),'.'+(h<3?'h':'K').repeat(w-2)+'.'].join('/'),x,T]);
+ // 剛出生的猴子眼睛黏著頭髮，旁邊的頭髮改淺，眼睛才看得出來
+ if(t=='n_x4')P.push(['h/h',2,2],['h/h',6,2]);
  // 耳掛：從口罩兩邊往外畫到臉的邊邊，碰到線就停
  const q=hb[T]||'';for(const[i0,d]of[[x-1,-1],[x+w,1]]){let i=i0;while(q[i]=='.')i+=d;if(q[i])for(let z=i0;z!=i;z+=d)P.push(['h',z,T])}
  return P};
