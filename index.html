@@ -3047,7 +3047,7 @@ function plDraw(L,o){const p=R.pl;if(!p||o.u<0)return;const{a,b,g,k}=p,u=o.u,wa=
  if(k=='flower'){const z=Math.min(1,u/.45),x=a.x+wa+1+(b.x-8-a.x-wa-1)*z;L.sp('pf',Math.round(x),g-11-Math.round(Math.sin(z*Math.PI)*3),{mask:1});if(u>.5)for(let i=0;i<2;i++){const y=(u*4+i/2)%1;L.sp('heart',Math.round(b.x+wb/2-2+[-5,5][i]),Math.round(tb-5-y*7),{mask:1})}}}
 /* ---------- 牧場：畢業的全部出來跑 ---------- */
 let R={};
-// 牧場固定一種大小。自己和對方現在養的、正在談戀愛的一定出來，再加自己選的或輪流的，平常一共 4 隻（談戀愛的時候 5 隻）；一對、一家人一起出來，最多 6 隻
+// 牧場固定一種大小。自己和對方現在養的、正在談戀愛的一定出來，再加自己選的或輪流的，平常一共 4 隻（談戀愛的時候 5 隻）；一對、一家人一起出來，最多 6 隻；談戀愛的時候選了有小孩的一家人，也讓他們整家出來
 // 選了誰、換到哪一批，和小木屋的名單放在一起，兩支手機都看同一份：「+編號」是選的，「~數字」是換了幾批
 const RN=4,rId=o=>o.pid||o.id,rRaw=()=>String(shN('hm')?.l||'').split(',').filter(Boolean),rCh=()=>rRaw().filter(x=>x[0]=='+').map(x=>x.slice(1)),rOf=()=>+(rRaw().find(x=>x[0]=='~')||'~0').slice(1)||0,rSlot=()=>Math.floor(Date.now()/36e5),
  rSet=(ch,of)=>putCfg({hm:{l:[...rRaw().filter(x=>!'+~'.includes(x[0])),...ch.map(x=>'+'+x),...(of?['~'+of]:[])].join(','),t:Date.now()}}),
@@ -3055,7 +3055,7 @@ const RN=4,rId=o=>o.pid||o.id,rRaw=()=>String(shN('hm')?.l||'').split(',').filte
 function rGrp(all){const G=[],in_=new Set(rCore(all)),cp=mrCouples().l,is=(o,c)=>!o.fam&&(rId(o)==c[0]||rId(o)==c[1])||c[2]&&o.fam==c[2],lo=g=>g.map(rId).sort()[0];
  for(const o of all){if(in_.has(o))continue;const c=cp.find(c=>is(o,c)),g=c?all.filter(x=>!in_.has(x)&&is(x,c)):[o];g.forEach(x=>in_.add(x));G.push(g)}return G.sort((a,b)=>lo(a)<lo(b)?-1:1)}
 function rPick(all){const on=new Set(rCore(all)),c0=on.size,mx=rMax(c0);if(all.length<=mx)return all;const G=rGrp(all),n=G.length,st=(rSlot()+rOf())%n,ch=rCh(),has=(g,l)=>g.some(o=>l.includes(rId(o))),v=g=>has(g,rWn)?2:has(g,ch)?1:0,ord=G.map((_,i)=>(st+i)%n).sort((a,b)=>v(G[b])-v(G[a]));
- rGo=0;let sh=0,go=1;for(const i of ord){const g=G[i];if(on.size+g.length<=mx||on.size==c0&&c0+g.length<=6){g.forEach(o=>on.add(o));if(!v(g)&&go)sh++}else if(!v(g))go=0}rGo=Math.max(1,sh);
+ rGo=0;let sh=0,go=1;for(const i of ord){const g=G[i];if(on.size+g.length<=mx||on.size==c0&&(v(g)||c0+g.length<=6)){g.forEach(o=>on.add(o));if(!v(g)&&go)sh++}else if(!v(g))go=0}rGo=Math.max(1,sh);
  return all.filter(o=>on.has(o))}
 // 誰出來玩
 function roPaint(){const G=rGrp(R.all||[]),ch=rCh();$('#rol').innerHTML=G.map((g,i)=>`<button data-a="roT" data-n="${i}" aria-pressed="${g.some(o=>ch.includes(rId(o)))}"><img src="${spu(g[0].k)}" alt=""><span>${g.map(o=>h(o.name)).join('、')}</span></button>`).join('')}
