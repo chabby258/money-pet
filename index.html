@@ -1661,7 +1661,7 @@ Object.assign(LATE,{jdraw(){if(!cfg().jd||$('#snD').open)return;JA={};$('#snM').
   {const px=String(pr||'').split(','),has=k=>own[k]||dOwn(k)||px.includes(k),sd=PL&&me>PL?1:0,or=l=>{const q=l.filter(k=>!has(k)).sort((x,y)=>h32(c+x)-h32(c+y));return PL?[...q.filter((_,i)=>i%2==sd),...q.filter((_,i)=>i%2!=sd)]:q},ld=or(Object.keys(DECO)),ps=px.filter(k=>LOOT[k]?.[1]=='s'&&!own[k]),ls=[...ps,...Object.keys(SNK).map(x=>'sn_'+x).filter(k=>!has(k)).sort((x,y)=>h32(c+x)-h32(c+y))];if(ld.length)ks.push(ld.shift());while(ks.length<2&&ls.length)ks.push(ls.shift());while(ks.length<2&&ld.length)ks.push(ld.shift())}
   const dn=ks.filter(k=>DECO[k]),sn=ks.filter(k=>!DECO[k]),rb=rl.map(dB),room=Math.max(0,6-rb.length),nd=dn.filter(k=>!rb.includes(k)),put=nd.slice(0,room),jr=Object.fromEntries([...Object.entries(cfg().jr||{}),[c,ks.join(',')]].slice(-8));
   JA={k:ks[0],k2:ks[1],t0:performance.now()};$('#snO').disabled=true;$('#snM').textContent='喀啦喀啦…';snd('turn');setTimeout(()=>snd('drw'),1100);
-  putCfg({jd:cfg().jd-1,jcq:q.slice(1).join(','),jr,...(ks.length?{loot:Object.fromEntries(ks.map(k=>[k,{d:today()}])),...(put.length?{rd:{l:[...rb,...put].join(','),t:Date.now()}}:{}),...(sn.length&&!wear('s')?{wear:{s:{v:sn[0]}}}:{})}:P?{pet:{...P,cw:(P.cw||0)+5}}:{})});const px1=String(pr||'').split(',').filter(k=>DECO[k]).map(k=>LOOT[k][0]).join('、');const A=JA,iv=setInterval(()=>{if(JA!==A||!$('#snD').open)return clearInterval(iv);drawJ()},50);
+  putCfg({jd:cfg().jd-1,jcq:q.slice(1).join(','),jr,...(ks.length?{loot:Object.fromEntries(ks.map(k=>[k,{d:today()}])),...(put.length?{rd:rdPut([...rb,...put])}:{}),...(sn.length&&!wear('s')?{wear:{s:{v:sn[0]}}}:{})}:P?{pet:{...P,cw:(P.cw||0)+5}}:{})});const px1=String(pr||'').split(',').filter(k=>DECO[k]).map(k=>LOOT[k][0]).join('、');const A=JA,iv=setInterval(()=>{if(JA!==A||!$('#snD').open)return clearInterval(iv);drawJ()},50);
   setTimeout(()=>{if(JA!==A)return;A.done=1;snd('loot');$('#snM').textContent=ks.length?`抽到${ks.map(k=>LOOT[k][0]).join('、')}！${dn.length?(put.length==nd.length?'牧場裝飾已經擺到牧場了。':'牧場滿了，到寶物櫃換上。'):''}${PL&&c!='djfix'?`${sn.length?`點心${mate()}也${pr?'是':'會抽到'}一樣的。`:''}${dn.length?pr&&px1?`${mate()}的裝飾是${px1}！`:`裝飾${mate()}會抽到別的！`:''}`:''}`:`點心和牧場裝飾都有了！改送 5 塊餅乾`;$('#snO').textContent='好耶';$('#snO').disabled=false},still?300:2400)}});
 /* ---------- 牧場配對（第一批）：邀請、5 天相處、日記、泡泡、送禮、結局 ---------- */
 const h32=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h};
@@ -3640,15 +3640,39 @@ function chNext(){const o=CHO;if(!o)return;const n=o.got.length;if(performance.n
  $('#chl').hidden=true;$('#cht').textContent=o.t;$('#chw').textContent=`${CHT[o.sz]}開出 ${n} 個`;$('#chs').textContent=o.s||'';$('#chg').innerHTML=o.got.map(k=>`<span><img src="${spu('l_'+k)}" alt="">${h(LOOT[k][0])}</span>`).join('');$('#chg').hidden=false;$('#chb').textContent='收進寶物櫃';snd('yes');o.ts=performance.now()}
 $('#chd').addEventListener('close',()=>{clearInterval(chq);const f=CHO?.next;CHO=null;f?.()});
 const dPt=k=>String(PT?.jo??PT?.rdo??'').split(',').includes(k),dOwn=k=>!!(cfg().loot||{})[dB(k)]||dPt(dB(k)),rvS=()=>new Set(String(shN('rv')?.l||'').split(',').filter(Boolean)),rvK=k=>D2[k]&&rvS().has(k)?k+'_2':k;
-function rdNow(){const a=cfg().rd,b=PL?PT?.rd:null,r=a&&b?(a.t>=b.t?a:b):a||b;if(!r)return Object.keys(DECO).filter(dOwn).slice(0,6).map(rvK);return[...new Set(String(r.l||'').split(',').map(dB))].filter(k=>DECO[k]&&dOwn(k)).slice(0,6).map(rvK)}
+const rdSrc=()=>{const a=cfg().rd,b=PL?PT?.rd:null;return a&&b?(a.t>=b.t?a:b):a||b};
+function rdNow(){const r=rdSrc();if(!r)return Object.keys(DECO).filter(dOwn).slice(0,6).map(rvK);return[...new Set(String(r.l||'').split(',').map(dB))].filter(k=>DECO[k]&&dOwn(k)).slice(0,6).map(rvK)}
 const isOn=k=>LOOT[k][1]=='d'?rdNow().some(x=>dB(x)==k):wear(LOOT[k][1])==k;
-// 牧場裡自動排：高的排後面那排，放不下或矮的放前面兩邊
-// 小的排在最下面，大的找空位放，盡量不疊在一起；真的擺不下才放到疊最少的地方
-let rdLK='',rdLV=null;function rdLay(l,W,H){const key=l.join()+W+'x'+H;if(key==rdLK)return rdLV;const it=l.map(k=>({k,w:wd('l_'+k),h:SP['l_'+k].length})).sort((a,b)=>b.h-a.h),o=[],B=[[0,0,23,19]];let fl=2,fr=W-2,lt=1;
- for(const d of it)if(d.h<12){let x;if(lt){x=fl;fl+=d.w+3}else{fr-=d.w;x=fr;fr-=3}lt=!lt;x=Math.max(0,Math.min(W-d.w,x));o.push({k:d.k,x,y:H-1});B.push([x,H-1-d.h,d.w,d.h])}
- const Y=[36,H-3,H-14,44,52].filter((y,i,a)=>y<H&&a.indexOf(y)==i);
- for(const d of it)if(d.h>=12){let bs=1e9,bx=W-d.w,by=36;for(const y of/_(saw|tramp|stage|hyd|crop|cannon|mush|bridge|hoop)/.test(d.k)?[H-3,H-14,52,44,36]:Y)for(let x=W-d.w;x>=0;x-=2){let c=0;for(const[a,b,w,h]of B)c+=Math.max(0,Math.min(x+d.w+1,a+w)-Math.max(x-1,a))*Math.max(0,Math.min(y,b+h)-Math.max(y-d.h,b));if(c<bs-.5){bs=c;bx=x;by=y}if(!c)break}o.push({k:d.k,x:bx,y:by});B.push([bx,by-d.h,d.w,d.h])}
- rdLK=key;return rdLV=o.sort((a,b)=>a.y-b.y)}
+/* 牧場裝飾的位置：每個裝飾有自己該待的地方，會搭的排在一起，擺好就不會動。
+   RDZ[裝飾]＝[區域, 左右偏好 0~1]：b 靠柵欄、m 中間、f 前面草地
+   位置記在 rd.l 名單後面（「名字:x.y.x.y.x.y」，x 是中心，三組是牧場的三種大小），兩個人看到的才會一樣 */
+const RDZ=Object.fromEntries(Object.entries({b:'tree .85,pine 1,apple .7,palm 1,bamb 1,cabin .4,mill .75,clock .6,lamp .6,vane .5,phone .9,vend .8,arch .5,bird .9,light 1,pop .8,hive .95,wash .8,sunfl .5,bush .4,mailbx .3',
+ m:'well .8,swing .2,slide .7,tent .7,hay .1,dog .3,bbq .7,tele .9,fount .5,snow .8,cart .2,stump .6,sign 0,hyd 1,fire .5,scare .1,stage .5,hoop 1,easel .2,mirror .8,cannon .2,saw .3,tramp .6,bench .5',
+ f:'pond .8,pool .8,pic .3,lotus .7,bridge .4,flower 0,tulip .1,mush 1,rock 1,caps .1,mole .5,veg .1,crop .8,lant .9,pump .2'}).flatMap(([z,l])=>l.split(',').map(x=>{const[k,f]=x.split(' ');return['rd_'+k,[z,+f]]}))),
+ // 會搭的：排在旁邊
+ RDP='mailbx-cabin,dog-cabin,sign-cabin,bench-lamp,bridge-pond,lotus-pond,rock-pond,lant-pond,lant-bridge,lant-bamb,tent-fire,stump-fire,bbq-pic,tele-crop,cannon-stage,mirror-stage,hive-flower,hive-sunfl,veg-scare,veg-well,veg-cart,hay-cart,hay-mill,hay-pump,swing-slide,swing-saw,slide-saw,tramp-saw,tramp-slide,phone-light,hyd-light,vend-bench,vend-phone,pop-pool,pop-bench,palm-pool,bird-tree,mush-tree,bush-tree,flower-tulip,flower-arch,tulip-arch,fount-bench,clock-bench'.split(',').map(x=>x.split('-').map(k=>'rd_'+k)),
+ RDS=[[76,72],[90,112],[104,140]];
+// 兩種造型用比較大的那個算，換造型也不用搬
+const rdSz=k=>{const a='l_'+k,b=a+'_2',z=SP[b]&&D2[k];return[Math.max(wd(a),z?wd(b):0),Math.max(SP[a].length,z?SP[b].length:0)]};
+function rdSpot(k,on,W,H,st=1){const[w,h]=rdSz(k),[z,f]=RDZ[k]||['m',.5],hw=w>>1,Y=z=='b'?39:z=='m'?H*.68|0:H-2,yw=z=='b'?3:1,y0=Math.max(h+2,/_(saw|tramp|stage|hyd|crop|cannon|mush|bridge|hoop)$/.test(k)?44:34),fx=f*(W-w),pr=on.filter(o=>RDP.some(([a,b])=>a==k&&b==o.k||b==k&&a==o.k));
+ const ov=(x,y,X,Y,a,b)=>Math.max(0,Math.min(x+w+1,X+a)-Math.max(x-1,X))*Math.max(0,Math.min(y,Y)-Math.max(y-h,Y-b));let bs=1e9,r=null;
+ for(let y=y0;y<H;y+=st)for(let x=0;x<=W-w;x+=st){let c=Math.abs(y-Y)*yw+(z=='b'&&y>H*.74||z=='f'&&y<H*.72?80:0)+Math.abs(x-fx)*.5+ov(x,y,0,19,23,19)*3+ov(x,y,W-27,9,27,9);
+  for(const o of on)c+=ov(x,y,o.x-(o.w>>1),o.y,o.w,o.h)*3;
+  for(const o of pr){const X=o.x-(o.w>>1);c+=(Math.max(0,X-x-w,x-X-o.w)*1.5+Math.abs(y-o.y))/pr.length}
+  if(c<bs-.01){bs=c;r={k,x:x+hw,y,w,h,c}}}
+ return r}
+// l 不含造型；pin 是已經擺好的 {名字:[x,y]}，那些不動
+function rdPos(l,W,H,pin={}){let on=[];const nw=[],out=()=>Object.fromEntries(on.map(o=>[o.k,[o.x,o.y]]));for(const k of l){const p=pin[k];if(p){const[w,h]=rdSz(k);on.push({k,x:p[0],y:p[1],w,h})}else nw.push(k)}
+ if(on.length){for(const k of nw)on.push(rdSpot(k,on,W,H));return out()}
+ // 第一次排：換各種先後順序都排排看（先粗略跳著找），留最順的那一種，再仔細挑一輪
+ const q=k=>'bmf'.indexOf((RDZ[k]||['m'])[0])*1e4-rdSz(k)[0]*rdSz(k)[1],od=[...nw].sort((a,b)=>q(a)-q(b)),go=st=>{for(const k of od){on.splice(on.findIndex(o=>o.k==k),1);on.push(rdSpot(k,on,W,H,st))}};let bt=1e9,bo=[];
+ for(const a of od)for(const b of od){if(a==b&&od.length>1)continue;on=[];for(const k of new Set([a,b,...od]))on.push(rdSpot(k,on,W,H,3));go(3);go(3);const c=on.reduce((s,o)=>s+o.c,0);if(c<bt-.01){bt=c;bo=on}}
+ on=bo;go(1);go(1);return out()}
+const rdPin=i=>{const o={};for(const x of String(rdSrc()?.l||'').split(',')){const[k,v]=x.split(':');if(!v||!DECO[k])continue;const n=v.split('.').slice(i*2,i*2+2).map(Number);if(n.length==2&&n.every(q=>q>0&&q<=140))o[k]=n}return o};
+let rdLK='',rdLV=null;function rdLay(l,W,H){const key=l.join()+W+'x'+H+(rdSrc()?.l||'');if(key==rdLK)return rdLV;const p=rdPos(l.map(dB),W,H,rdPin(Math.max(0,RDS.findIndex(s=>s[0]==W))));
+ rdLK=key;return rdLV=l.map(k=>{const w=wd('l_'+k),[x,y]=p[dB(k)];return{k,x:Math.max(0,Math.min(W-w,x-(w>>1))),y:Math.min(H-1,y)}}).sort((a,b)=>a.y-b.y)}
+// 換裝飾：留著的照現在的位置記下來，只幫新的找位置
+function rdPut(l){const c=rdNow().map(dB),P=RDS.map(([W,H],i)=>{const a=rdPos(c,W,H,rdPin(i));return rdPos(l,W,H,Object.fromEntries(l.filter(k=>a[k]).map(k=>[k,a[k]])))});return{l:[...l,...l.map(k=>k+':'+P.flatMap(p=>p[k]).join('.'))].join(','),t:Date.now()}}
 const lootNm=l=>l.map(k=>LOOT[k][0]).join('、');
 // 連續撕紙幾天（補撕、跳過都算）
 const tStreak=()=>{let k=torn(today())?today():yday(),n=0;while(torn(k)){n++;k=shift(k,-1)}return n};
@@ -4524,7 +4548,7 @@ hit(b,e){if(RD)return;if(B&&!B.done)strike();else if(!B?.lost&&!koing())hiAdv(e)
  btnG(){if(rdHeld()){RD.ep=performance.now();return}if(RD)return RD.ph=='go'?rdSup():raidEnd();if(B&&!B.done)superHit();else if(koing())koSkip();else tab('cal')},
  btnB(){if(RD)return raidEnd();if(koing())return koSkip();if(B&&!B.done){const m=B.mb;B=null;if(m){tab('mb');toast('先撤退，決戰日都可以再來')}else{render();toast('跳過了，帳已經記好')}}else tab('cal')},
  nofight(){const on=skipDay();try{on?localStorage.removeItem(skipKey):localStorage.setItem(skipKey,today())}catch(e){}B=null;render();toast(on?'又可以打怪了':'今天記完帳不會跳打怪')},
- wear(b){const k=b.dataset.k,s=LOOT[k][1];if(s=='d'){const l=rdNow().map(dB),on=l.includes(k);if(!on&&l.length>=6){toast('牧場最多擺 6 個，先收起一個');return}putCfg({rd:{l:(on?l.filter(x=>x!=k):[...l,k]).join(','),t:Date.now()}});toast(on?`${LOOT[k][0]}收起來了`:`${LOOT[k][0]}擺到牧場了`);return}drL=wear(s)==k?null:k;if(s=='w'&&wear(s)!=k){const f=wfOf(k);if(f)toast(`${LOOT[k][0]}：剋${MF[f].split(' ').map(c=>CATS.find(x=>x.id==c)?.n).filter(Boolean).join('、')}的怪，打牠們多 3 成`)}putCfg({wear:{[s]:{v:wear(s)==k?'':k}}})},
+ wear(b){const k=b.dataset.k,s=LOOT[k][1];if(s=='d'){const l=rdNow().map(dB),on=l.includes(k);if(!on&&l.length>=6){toast('牧場最多擺 6 個，先收起一個');return}putCfg({rd:rdPut(on?l.filter(x=>x!=k):[...l,k])});toast(on?`${LOOT[k][0]}收起來了`:`${LOOT[k][0]}擺到牧場了`);return}drL=wear(s)==k?null:k;if(s=='w'&&wear(s)!=k){const f=wfOf(k);if(f)toast(`${LOOT[k][0]}：剋${MF[f].split(' ').map(c=>CATS.find(x=>x.id==c)?.n).filter(Boolean).join('、')}的怪，打牠們多 3 成`)}putCfg({wear:{[s]:{v:wear(s)==k?'':k}}})},
  zero(){const d=today();if(zero[d])put(zero[d],null,d.slice(0,7));else{eat=10;put('z'+d,{d,z:1});toast(`今天沒花錢！記得撕紙，會遇到好打的省錢小怪`)}},
  type(b){if(b.dataset.t=='t'&&F.t!='t'&&!F.id){const A0=accs();if(A0.find(a=>a.id==F.ac)?.k=='card')F.ac=A0.find(a=>a.k=='bank')?.id||'cash'}F.t=b.dataset.t;paint()},close(){$('#dlg').close()},
  cat(b){const was=F.c;F.c=b.dataset.id;if(was!=F.c)F.sc='';if(F.t=='i'&&(F.c=='in-back')!=(was=='in-back')){if(F.c=='in-back'){const l=accs().filter(a=>a.k=='card');F.ac=(l.find(a=>a.id!='card')||l[0])?.id||F.ac}else if(accs(1).find(a=>a.id==F.ac)?.k=='card')F.ac=(accs().find(a=>a.k=='bank')||{id:'cash'}).id;F.more=0;return paint()}if(F.more){F.more=0;return paint()}$$('#cats button').forEach(x=>x.setAttribute('aria-pressed',x==b));paintSc();tips()},
