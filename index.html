@@ -432,6 +432,7 @@ body{background:var(--mb)}
 @media(min-width:600px){#rvd{height:min(860px,100dvh);border:4px solid var(--ink)}}
 </style>
 <script src="vendor/fb.js?v=c7205714" defer></script>
+<script src="story.js" defer></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1700,15 +1701,24 @@ const mrB=s=>s>=2?'bh':s<0?'ba':'bq';
 const DY={bh:['{A}把自己的點心分給{B}吃','{A}和{B}一起曬太陽','{B}偷偷看了{A}好幾次','下雨了，兩隻擠在同一棵樹下','{A}幫{B}趕走一隻蚊子','兩隻靠在一起睡午覺'],bq:['{A}和{B}各玩各的','{B}在{A}旁邊繞了一圈又走掉','兩隻今天都在發呆','{A}想找{B}說話，又不好意思'],ba:['{A}搶了{B}的位置睡午覺','{B}嫌{A}太吵了','兩隻為了一顆蘋果吵架','{A}一直跟著{B}，{B}有點煩','{B}故意背對著{A}']};
 const HTX=['{X}跑來跑去停不下來','{X}安安靜靜地看雲','{X}一直盯著別人的點心','{X}被風吹的聲音嚇了一跳','{X}一直在整理自己的毛'];
 const gName=k=>k=='c'?'餅乾':LOOT[k]?.[0]||'點心';
+// 每一對自己的劇情在 story.js。兩支手機看到的要一樣，所以照動物、再照 id 排，不分誰的寵物。PSD 以前的日子維持原本的日記
+const PSD='2026-12-30',psQ=(k,l)=>[...l].sort((x,y)=>h32(k+x)-h32(k+y)||(x<y?-1:1));
+function psOf(A,B){const O=window.PSO;if(!O||!window.PSP||!O[A.sp]||!O[B.sp])return null;const K=Object.keys(O),[a,b]=[A,B].sort((x,y)=>K.indexOf(x.sp)-K.indexOf(y.sp)||(x.id<y.id?-1:1)),l=window.PSP[O[a.sp]+O[b.sp]]?.split('|');return l&&{a,b,l,t:n=>l[n].replace(/[AB]/g,c=>(c=='A'?a:b).name)}}
+// 結束的配對（紀錄裡的）：n 是第幾句
+const psEnd=(v,n)=>psOf({id:v.a,sp:v.sa||spById(v.a),name:v.na||'牠'},{id:v.b,sp:v.sb||spById(v.b),name:v.nb||'牠'})?.t(n)||'';
+// 先抽這一對專屬的，抽完才抽大家共用的，同一次相處不會重複；多出來的 3 天裡有一天會是曖昧的劇情
+function psDay(R,i){const P=psOf(R.A,R.B);if(!P||R.S[i].d<PSD)return null;const k=R.key+R.S[0].d,xd=5+h32(k+'x')%3;let t='';const u={},us=new Set();for(let j=0;j<=i;j++){if(R.S[j].d<PSD||j==xd)continue;const m=R.S[j].b,q=u[m]??=[...(m=='bh'?[...psQ(k+m,[0,1]),2]:m=='bq'?[2]:[3]).map(P.t),...psQ(k+'g'+m,DY[m]).map(z=>z.replace(/\{([AB])\}/g,(_,c)=>(c=='A'?P.a:P.b).name))];do t=q.shift()||'';while(t&&us.has(t));us.add(t)}
+ const hb=(p,n)=>{const l=(window.PSH?.[window.PSO[p.sp]]||'').split('|');return l[1]?psQ(k+p.id,l)[n%l.length].replace('X',()=>p.name):''},o=[i==xd?P.t(5):t],X=[P.a,P.b],T=p=>trOf(p);
+ if(i<4){const p=X[i%2],q=X[1-i%2];o.push(i>1&&T(p)[0]==T(p)[1]?'':HTX[T(p)[i>>1]].replace('{X}',()=>p.name),hb(q,i>>1))}else o.push(hb(X[i%2],i>>1));return o.filter(Boolean)}
 function mrDiary(R,i){const x=R.S[i],sw=h32(R.key+'w'+i)%2,a=sw?R.B.name:R.A.name,b=sw?R.A.name:R.B.name,l=DY[x.b],o=[l[h32(R.key+'d'+i)%l.length].replaceAll('{A}',a).replaceAll('{B}',b)];
- const P=i%2?R.B:R.A,t=(i%2?R.tb:R.ta)[(i>>1)%2];o.push(HTX[t].replace('{X}',P.name));if(x.b=='bh'){const dz=rdNow().map(dB);if(dz.includes('rd_swing')||dz.includes('rd_slide'))o.push(`兩隻一起去${dz.includes('rd_swing')?'盪鞦韆':'溜滑梯'}`);if(dz.includes('rd_fire'))o.push('晚上兩隻一起圍著營火取暖')}
+ const P=i%2?R.B:R.A,t=(i%2?R.tb:R.ta)[(i>>1)%2];o.push(HTX[t].replace('{X}',P.name));const ps=psDay(R,i);if(ps)o.splice(0,2,...ps);if(x.b=='bh'){const dz=rdNow().map(dB);if(dz.includes('rd_swing')||dz.includes('rd_slide'))o.push(`兩隻一起去${dz.includes('rd_swing')?'盪鞦韆':'溜滑梯'}`);if(dz.includes('rd_fire'))o.push('晚上兩隻一起圍著營火取暖')}
  const re=(k,to,f,hh)=>k=='c'?`${to}吃餅乾吃得好開心`:R.kk(k)==f?`${to}收到${gName(k)}，開心得轉了好幾圈！`:R.kk(k)==hh?`${to}看到${gName(k)}，皺了一下眉頭…`:`${to}開心收下${gName(k)}`;
  if(x.gm)o.push(`你送了${gName(x.gm)}：`+re(x.gm,R.B.name,R.fB,R.hB));if(x.gp)o.push(`${mate()}送了${gName(x.gp)}：`+re(x.gp,R.A.name,R.fA,R.hA));if(x.fm)o.push(`你有餵自己的寵物，${R.A.name}心情很好`);if(x.fp)o.push(`${mate()}有餵自己的寵物，${R.B.name}心情很好`);return o}
 let MRP={},mrq=0;
 function mrSync(){if(mrq||!PL||mode!='db'||late)return;const m=cfg().mr,pm=PT?.mr,t=today();
  if(m?.s=='inv'){if(t>shift(m.t,3)){mrq=1;putCfg({mr:null});toast(`${mate()} 3 天沒回，邀請取消了`)}else if(pm?.id==m.id&&pm.s=='on'){mrq=1;putCfg({mr:{...m,s:'on',st:pm.st}})}else if(pm?.id==m.id&&pm.s=='no'){mrq=1;putCfg({mr:null});toast(`${mate()}說再想想`)}}
  else if(m?.s=='on'){const R=mrCalc(m);if(R&&t>=R.end){mrq=1;const C=cfg();putCfg({mr:null,mg:null,mh:{...(C.mh||{}),[m.id]:{a:m.a,b:m.b,r:R.r,g:C.mg?.id==m.id?C.mg.d:{},e:t,na:R.A.name,nb:R.B.name,sa:R.A.sp,sb:R.B.sp}}});
-  if(R.r=='fr')okBox({t:'變成好朋友了',n:`${R.A.name}和${R.B.name}比較適合當朋友，拿到一枚友情徽章！可以再幫牠們找別的對象。`});else setTimeout(famCheck,600)}}
+  if(R.r=='fr')okBox({t:'變成好朋友了',n:`${R.A.name}和${R.B.name}比較適合當朋友，拿到一枚友情徽章！可以再幫牠們找別的對象。`,b:psOf(R.A,R.B)?.t(8)});else setTimeout(famCheck,600)}}
  setTimeout(()=>mrq=0,1500)}
 function paintMr(){const c=$('#mrC');if(!c)return;c.hidden=!PL;if(!PL)return;mrSync();const C=cfg(),m=C.mr?.s=='no'?null:C.mr,pm=PT?.mr,t=today(),wd2=wedSet(),fk=new Set(Object.values(mhAll()).map(v=>pairK(v.a,v.b)));let ht='<div class="bt"><h3 style="padding:0">牧場配對</h3><span>'+cook()+' 塊餅乾</span></div>';
  const inv=!m&&pm?.s=='inv'&&pm.by&&t<=shift(pm.t,3)?pm:null;
@@ -1729,7 +1739,7 @@ function paintMr(){const c=$('#mrC');if(!c)return;c.hidden=!PL;if(!PL)return;mrS
    const du=MRP.a&&MRP.b?bbDup(mySp(MRP.a),ptSp(MRP.b)):'';if(MRP.a&&MRP.b)ht+=du+`<p class="sub" style="margin-top:8px">牠們合不合，看個性和你們這 5 天送了什麼，沒有運氣喔。結婚後就不能再配別人。確定要讓牠們相處嗎？</p><div class="two" style="margin-top:6px"><button class="btn c" data-a="mrinv">${du?'還是要，':'確定，'}邀請${mate()}</button>${du?'<button class="btn y" data-a="mron">換一對</button>':'<button class="btn" data-a="mroff">先不要</button>'}</div>`;
    else ht+='<button class="btn w" data-a="mroff" style="margin-top:8px">先不要</button>'}}
  const hs=Object.entries(mhAll()).sort((a,b)=>b[1].e.localeCompare(a[1].e)),seen=new Set();const hl=hs.filter(([id])=>!seen.has(id)&&seen.add(id));
- if(hl.length)ht+='<div style="margin-top:10px;border-top:3px dotted var(--lk);padding-top:6px">'+hl.map(([id,v])=>(v.id=id,v)).map(v=>`<p class="bt"><span><img src="${spu(v.r=='fr'?'bfr':'bh')}" alt="" style="width:16px;display:inline-block;vertical-align:-2px;image-rendering:pixelated"> ${h(v.na||'')} ${v.r=='fr'?'和':'♡'} ${h(v.nb||'')}</span><span class="sub">${v.r=='fr'?'好朋友':(f=>!f?'結婚了':famSt(f)=='wed'?'明天生蛋':famSt(f)=='egg'?`蛋還有 ${[...Array(9)].findIndex((_,i)=>shift(today(),i)>=f.hatch)} 天`:`${f.bb?.name||''}${f.bb?.tw?'（雙胞胎）':''}`)(mrFam().find(z=>z.id==v.id))}</span></p>`).join('')+'</div>';
+ if(hl.length)ht+='<div style="margin-top:10px;border-top:3px dotted var(--lk);padding-top:6px">'+hl.map(([id,v])=>(v.id=id,v)).map(v=>`<p class="bt"><span><img src="${spu(v.r=='fr'?'bfr':'bh')}" alt="" style="width:16px;display:inline-block;vertical-align:-2px;image-rendering:pixelated"> ${h(v.na||'')} ${v.r=='fr'?'和':'♡'} ${h(v.nb||'')}</span><span class="sub">${v.r=='fr'?'好朋友':(f=>!f?'結婚了':famSt(f)=='wed'?'明天生蛋':famSt(f)=='egg'?`蛋還有 ${[...Array(9)].findIndex((_,i)=>shift(today(),i)>=f.hatch)} 天`:`${f.bb?.name||''}${f.bb?.tw?'（雙胞胎）':''}`)(mrFam().find(z=>z.id==v.id))}</span></p>${(z=>z&&`<p class="sub">${h(z)}</p>`)(psEnd(v,4))}`).join('')+'</div>';
  if(c.dataset.h!=ht){c.innerHTML=ht;c.dataset.h=ht}famCheck()}
 Object.assign(LATE,{mron(){MRP={on:1};paintMr()},mroff(){MRP={};paintMr()},mrpk(b){MRP[b.dataset.w]=b.dataset.id;if(b.dataset.w=='a')delete MRP.b;paintMr()},
  mrinv(){if(!MRP.a||!MRP.b)return;putCfg({mr:{id:today()+'|'+MRP.a+'|'+MRP.b,a:MRP.a,b:MRP.b,t:today(),s:'inv',by:1,v:3}});MRP={};toast(`邀請送出了，等${mate()}同意`);paintMr()},
@@ -1772,7 +1782,7 @@ const fxFree=(ps,n,up=2,y0=8)=>{const M=new Set;for(const[k,x,y,f]of ps){const W
  const C=[];for(let y=y0;y<=24;y++)for(let x=1;x<=44;x++){let ok=1;for(let j=-1-up;j<=5&&ok;j++)for(let i=-1;i<=5;i++)if(M.has((x+i)+','+(y+j))){ok=0;break}if(ok)C.push([x,y])}
  const o=[];while(C.length&&o.length<n){let b=null,bd=-1;for(const c of C){const d=o.length?Math.min(...o.map(q=>Math.hypot(q[0]-c[0],q[1]-c[1]))):50-Math.abs(c[0]-4)-Math.abs(c[1]-12);if(d>bd){bd=d;b=c}}if(o.length&&bd<8)break;o.push(b)}return o};
 let wdq=0;function wdShow(f,kind){const L=LCD($('#wdl'),50,32,6),mine=!!(cfg().mh||{})[f.id],ka=id=>alumni().find(g=>g.id==id)?.k,kb=id=>Object.values(PT?.al||{}).find(g=>g.id==id)?.k,o1={k:mine?ka(f.a):kb(f.a)},o2={k:mine?kb(f.b):ka(f.b)},arch=rdNow().some(k=>dB(k)=='rd_arch');let n=0,hf=null;
- $('#wgt').textContent=kind=='w'?(f.r=='foe'?'歡喜冤家的婚禮！':'牧場婚禮！'):'寶寶出生了！';$('#wdn').textContent=kind=='w'?`${f.na}和${f.nb}結婚了！明天會生一顆蛋，7 天後孵出寶寶。`:`${f.na}和${f.nb}的寶寶「${f.bb.name}」出生了！${f.bb.tw?'而且是雙胞胎！':''}`;
+ $('#wgt').textContent=kind=='w'?(f.r=='foe'?'歡喜冤家的婚禮！':'牧場婚禮！'):'寶寶出生了！';$('#wdn').textContent=kind=='w'?`${f.na}和${f.nb}結婚了！明天會生一顆蛋，7 天後孵出寶寶。${(z=>z&&'\n'+z)(psEnd(f,f.r=='foe'?7:6))}`:`${f.na}和${f.nb}的寶寶「${f.bb.name}」出生了！${f.bb.tw?'而且是雙胞胎！':''}`;
  const draw=()=>{L.clear();n++;if(kind=='w'){if(arch)L.sp('l_rd_arch',14,30-SP['l_rd_arch'].length);else{L.line(8,4,42,4);for(let x=8;x<=42;x+=4)L.sp('bh',x-2,1)}
    const k1=o1?.k,k2=o2?.k;if(k1&&SP[k1])L.sp(k1,24-wd(k1),31-SP[k1].length,{mask:1});if(k2&&SP[k2])L.sp(k2,26,31-SP[k2].length,{flip:1,mask:1});hf||=fxFree([k1&&SP[k1]&&[k1,24-wd(k1),31-SP[k1].length],k2&&SP[k2]&&[k2,26,31-SP[k2].length,1],arch&&['l_rd_arch',14,30-SP.l_rd_arch.length]].filter(Boolean),4);hf.forEach(([x,y],i)=>{if((n+i)%2)L.sp('bh',x,y-(n%3))})}
   else{const k=f.bb.k,w=wd(k),h=SP[k].length;if(f.bb.tw){L.sp(k,24-w,31-h);L.sp(k,26,31-h,{flip:1})}else L.sp(k,25-(w>>1),31-h-(n%2));hf||=fxFree(f.bb.tw?[[k,24-w,31-h],[k,26,31-h,1]]:[[k,25-(w>>1),31-h],[k,25-(w>>1),30-h]],4,0,2);hf.forEach(([x,y],i)=>{if((n+i)%2){L.line(x,y+2,x+4,y+2);L.line(x+2,y,x+2,y+4)}})}
