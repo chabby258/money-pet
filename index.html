@@ -3148,7 +3148,7 @@ function drawRanch(q){const now=performance.now();if(!R.a)return;if(GMq)return d
  if(!still&&q!==1)for(const o of R.a){if(rxOn(o,now)||o.go)continue;if(o.w>0)o.w--;else{if(!o.stay){o.x+=o.dx*(1+(o.vx??=Math.random()));o.y=Math.max(Math.min(o.y,rTop(o)),o.y+(o.dy||0))}if(o.x<1||o.x>W-22){o.dx*=-1;o.x=Math.max(1,Math.min(W-22,o.x))}o.y=Math.min(H-2,o.y<rTop(o)?Math.min(rTop(o),o.y+1):o.y);if(Math.random()<.12){o.w=3+Math.random()*9|0;o.dy=[-1,0,0,1][Math.random()*4|0];if(Math.random()<.4)o.dx*=-1}}}
  {const cp=mrCouples();if(!still&&q!==1)for(const[ia,ib,fid]of cp.l){const oa=R.a.find(o=>o.id==ia),ob=R.a.find(o=>o.pid==ib);if(oa&&ob&&!rxOn(oa,now)&&!rxOn(ob,now)){oa.y=Math.max(oa.y,rTop(oa),rTop(ob),...(fid?R.a.filter(o=>o.fam==fid).map(rTop):[]));ob.x=Math.min(W-22,oa.x+wd(oa.k)+1);if(ob.x<oa.x+wd(oa.k))oa.x=Math.max(1,ob.x-wd(oa.k)-1);ob.y=oa.y;ob.dx=oa.dx;ob.w=oa.w;if(fid){let x=ob.x+wd(ob.k)+1;for(const kd of R.a.filter(o=>o.fam==fid)){const w=wd(kd.k);kd.x=x+w>W-1?Math.max(1,oa.x-w-1-(x-ob.x-wd(ob.k)-1)):x;x+=w+1;kd.y=oa.y;kd.dx=oa.dx;kd.w=oa.w}}}}}
  if(!still&&q!==1)decoMove(now);ctMove(now);if(R.dc)dcMove(rdLay(rdNow(),R.W,R.H));
- const DQ=rdLay(rdNow(),W,H);rdBrook(L,DQ,W,H);let di=0;const dq=y=>{while(di<DQ.length&&DQ[di].y<=y){const d=DQ[di++];dcB(L,d)||L.sp('l_'+d.k,d.x,d.y-SP['l_'+d.k].length,{mask:1});if(dB(d.k)=='rd_pond')rdMouth(L,DQ,d,H)}};
+ const DQ=rdLay(rdNow(),W,H);rdBrook(L,DQ,W,H);let di=0;const dq=y=>{while(di<DQ.length&&DQ[di].y<=y){const d=DQ[di++];if(dB(d.k)=='rd_pond'&&rdFed(DQ)==d)rdLake(L,DQ,W,H);else dcB(L,d)||L.sp('l_'+d.k,d.x,d.y-SP['l_'+d.k].length,{mask:1})}};
  let big=null;for(const o of[...R.a].sort((a,b)=>a.y-b.y)){dq(Math.round(o.y));const h=rxOn(o,now);if(h&&o.rx?.t==o.tj&&rxFc(o)){big=o;continue}const p=h?rxP(o,now):null,ks=(p?.r?.a||p?.r?.k)=='nap'&&(still||p.t>xT(p.r.n)+1e3&&p.t<xT(p.r.n)+3650)?shutE(o.k):o.k,k=p?.q&&!o.mk?sqz(ks):ks,s=SP[k],mv=!o.w&&!h&&!o.stay,y=Math.round(o.y-(o.lf||0))-s.length-(h?p.y:ps&&ps.u>=0&&(o==R.pl.a||o==R.pl.b)?o==R.pl.a?ps.ha:ps.hb:o.go?now/90&1:mv&&fr?1:0),x=Math.round(o.x)+(p?p.x:0);if(p?.ln!=null&&!o.mk)xPut(L,k,x,y+s.length,p.f,p.ln,p.sq);else L.sp(k,x,y-mup(o.mk,o.k),{mask:1,flip:p?p.f:o.dx<0});if(o.mk)mnt(L,o.mk,x+wd(o.k)/2,y+s.length);{const bq=mrCouples().b[o.pid||o.id];if(bq&&!h)L.sp(bq,x+(wd(o.k)>>1)-2,Math.max(BAR+1,y-7-mup(o.mk,o.k)))}if(h)rxD(L,p,o,x,y-mup(o.mk,o.k),wd(o.k),Math.round(o.y));if(!h&&!ps&&R.a.length>1&&(o==sa||o==sb))L.sp(o==sa?'arrow':'arr2',x+(wd(o.k)>>1)-1,y-5-mup(o.mk,o.k))}
  dq(1e9);decoFx(L,W,H);if(big)rxFace(L,big,now);if(ps)plDraw(L,ps);if(PL){const on=mateUp(),q=on?'onl':'offl',x=W-2-wd(q);L.box(x-15,1,W-x+15,7,0);L.sp(q,x,2,{v:on?1:.5});L.sp('two',x-9,2,{v:on?1:.5});if(on){if(still||T%2)L.box(x-14,3,3,3,1);else L.box(x-13,4,1,1,1)}else{L.box(x-14,3,3,3,.5);L.dot(x-13,4,0)}}drawBar(L,W,H);L.show()}
 // 摸一下：跳三下、冒愛心、叫一聲。反應照真的時間畫，不等平常那個慢慢的節奏
@@ -3733,12 +3733,16 @@ let rdLK='',rdLV=null;function rdLay(l,W,H){const key=l.join()+W+'x'+H+(rdSrc()?
 // 小木橋下面有一條小溪，從後面流過來；有池塘就流進池塘
 // 小溪流進前面的池塘
 const rdFed=DQ=>{const b=DQ.find(d=>dB(d.k)=='rd_bridge'),p=DQ.find(d=>dB(d.k)=='rd_pond');return b&&p&&p.y>b.y&&p.y-b.y<20&&Math.abs(p.x+15-b.x-15)<9?p:null};
-// 池塘上面開一個口，讓溪水接進去
-function rdMouth(L,DQ,p,H){if(rdFed(DQ)!=p)return;const b=DQ.find(d=>dB(d.k)=='rd_bridge'),y=p.y-10,u=(y-26)/(H-26),w=2+u*6,c=b.x+15+Math.sin(y*.22)*(2-u*1.2);L.box(Math.round(c-w)+1,y-2,Math.round(c+w)-Math.round(c-w)-1,4,0);for(const s of[-1,1])L.line(Math.round(c+s*w),y-2,Math.round(c+s*w),y,.8);for(let i=0;i<3;i++)L.line(Math.round(c-2+i),y-1+i*2,Math.round(c+i),y-1+i*2,(T+i)%3?.45:.2)}
+// 橋和池塘一起擺：小溪過了橋就慢慢變寬，變成一片池塘，岸邊有蘆葦和荷葉
+function rdLake(L,DQ,W,H){const b=DQ.find(d=>dB(d.k)=='rd_bridge'),c=b.x+15,y0=b.y-3,n=H-1-y0,w0=2+(b.y-26)/(H-26)*6,hw=(y,s)=>{const t=Math.max(0,(y-y0)/n),q=Math.max(0,Math.min(1,t*1.45-.32));return w0+(18-w0)*q*q*(3-2*q)+Math.sin(y*.9+s)*.7};
+ let P=null;for(let y=b.y-3;y<H;y++){const l=Math.round(c-hw(y,0)),r=Math.round(c+hw(y,2));L.box(l,y,r-l+1,1,0);if(P){L.line(P[0],y-1,l,y,1);L.line(P[1],y-1,r,y,1)}P=[l,r]}
+ const f=still?0:T>>2;for(const[x,y,w]of[[-3,1,4],[0,4,4],[-6,7,4],[3,8,5],[-3,10,5],[6,12,6],[-9,13,4],[-1,13,4]])if(b.y+y<H-1){const q=(f+y)%3-1;L.line(c+x+q,b.y+y,c+x+w+q,b.y+y,.45)}
+ for(const[x,y]of[[-9,11],[8,10]]){L.line(c+x-2,b.y+y,c+x+2,b.y+y);L.line(c+x-1,b.y+y-1,c+x+1,b.y+y-1)}L.dot(c-10,b.y+8);L.dot(c-11,b.y+9);L.dot(c-9,b.y+9);
+ for(const[x,h]of[[15,6],[17,9],[19,7]]){const y=b.y+10;L.line(c+x,y-h,c+x,y);L.box(c+x-1,y-h,2,3,1)}}
 function rdBrook(L,DQ,W,H){const b=DQ.find(d=>dB(d.k)=='rd_bridge');if(!b)return;const c=b.x+15;
  for(const s of[-1,1])for(let i=0;i<3;i++){const x=s<0?b.x-5-i*4:b.x+32+i*4;if(x>0&&x<W-3)L.box(x,b.y-1+(i%2),2,1,.6)}
  let y1=26;for(const d of DQ)if(d!=b&&d.y<b.y-8&&d.x<c+5&&d.x+wd('l_'+d.k)>c-5)y1=Math.max(y1,d.y);
- const po=rdFed(DQ),ye=po?po.y-9:H;
+ const po=rdFed(DQ),ye=po?b.y+1:H;
  for(let y=y1;y<ye;y++){const u=(y-26)/(H-26),w=2+u*6,m=Math.sin(y*.22)*(2-u*1.2);for(const s of[-1,1])L.dot(Math.round(c+m+s*w),y,.8);if((y*3+(still?0:T))%7<2)L.line(Math.round(c+m-1-(y%3)),y,Math.round(c+m+1),y,.45)}}
 
 // 疊到幾格
