@@ -84,7 +84,7 @@ body:not([data-v=day]) #day.pg,body:not([data-v=adv]) #adv,body:not([data-v=cal]
   <button class="btn set" data-a="tab" data-v="set" aria-label="設定"><img data-ic="gear" alt=""></button></div>
  <div class="in2">
   <div id="inf"><p id="mood" style="font-size:20px;text-align:center;min-height:28px" aria-live="polite"></p>
-  <div class="us" id="fsR" hidden><button data-a="fsgo"><span id="fsn"></span></button><button class="btn c" id="fsb" data-a="fsgo">掛襪子</button></div><div class="us" id="dmR" hidden><button data-a="dmgo"><span id="dmN"></span></button><button class="btn c" data-a="dmgo">去選</button></div><div id="tear"></div><div id="due"></div><div class="us" id="snR" hidden><button data-a="jdraw"><span>一起餵滿 10 天了！</span></button><button class="btn c" data-a="jdraw">抽獎</button></div><div class="us" id="gdr" hidden><button data-a="gdl"><span id="gdrn"></span></button><button class="btn c" data-a="gdl">去觀禮</button></div><div class="us" id="rvr" hidden><button data-a="rvo"><span id="rvn"></span></button><button class="btn c" data-a="rvo">看回顧</button></div><div class="us" id="yrr" hidden><button data-a="yrgo"><span id="yrn"></span></button><button class="btn c" data-a="yrgo">看回顧</button></div><div class="us" id="bkr" hidden><button data-a="backup"><span>新的月份，備份一下</span></button><span style="display:flex"><button class="btn c" data-a="backup">備份</button><button class="btn" data-a="bkskip">跳過</button></span></div>
+  <div class="us" id="fsR" hidden><button data-a="fsgo"><span id="fsn"></span></button><button class="btn c" id="fsb" data-a="fsgo">掛襪子</button></div><div class="us" id="dmR" hidden><button data-a="dmgo"><span id="dmN"></span></button><button class="btn c" data-a="dmgo">去選</button></div><div id="tear"></div><div id="due"></div><div class="us" id="snR" hidden><button data-a="jdraw"><span>一起餵滿 10 天了！</span></button><button class="btn c" data-a="jdraw">抽獎</button></div><div class="us" id="gdr" hidden><button data-a="gdl"><span id="gdrn"></span></button><button class="btn c" data-a="gdl">去觀禮</button></div><div class="us" id="rvr" hidden><button data-a="rvo"><span id="rvn"></span></button><button class="btn c" data-a="rvo">看回顧</button></div><div class="us" id="yrr" hidden><button data-a="yrgo"><span id="yrn"></span></button><button class="btn c" data-a="yrgo">上車</button></div><div class="us" id="bkr" hidden><button data-a="backup"><span>新的月份，備份一下</span></button><span style="display:flex"><button class="btn c" data-a="backup">備份</button><button class="btn" data-a="bkskip">跳過</button></span></div>
   <div class="two"><button class="btn" id="tb"><span>今天</span><b id="tsum"></b></button><button class="btn" id="feed" data-a="tab" data-v="stat"><span id="fl"></span><b id="fv"></b></button></div>
   <div class="us" id="us" hidden><button data-a="tab" data-v="ranch"><img id="usi" alt="" hidden><span id="usn"></span></button><button class="btn c" id="usb" data-a="poke">戳一下</button></div>
   <div class="gw"><button data-a="tab" data-v="ranch" aria-label="看成長"><span class="bt"><span id="grow"></span><span id="cnt"></span></span><i class="hpb"><i id="gb"></i></i></button><button class="btn" id="swap" data-a="swap" hidden>換蛋</button><button class="btn" id="grd2" data-a="grad" hidden>畢業</button></div>
@@ -231,6 +231,8 @@ dialog::backdrop{background:#3b3535aa}@media(min-width:600px){dialog{margin:auto
 </dialog>
 <dialog id="rvd" aria-label="每月回顧"><div class="rvt"><button class="btn" data-a="rvp" data-n="-1" aria-label="上個月">◀</button><h2 id="rvh"></h2><button class="btn" data-a="rvp" data-n="1" aria-label="下個月">▶</button></div>
  <div class="rvb"><div class="scrn"><canvas id="l7" role="img" aria-label="寵物和這個月的評價"></canvas><div class="lp"><p id="rvw" style="font-size:20px;min-height:28px;text-align:center"></p></div></div><div id="rvg" class="rvg"></div></div><div class="rvf"><button class="btn y w" data-a="rvx">收起來</button></div></dialog>
+<dialog id="yad" aria-labelledby="yah"><div class="yah"><button class="btn" data-a="yaz" aria-label="關閉">✕</button><h2 id="yah"></h2><button class="btn" data-a="yad">看數字</button></div>
+ <div class="yas"><canvas id="l12" role="img" aria-label="年末列車開過這一年"></canvas><div id="yam" aria-hidden="true"></div><div class="yab"><p id="yax" aria-live="polite"></p></div></div><div id="yaf"></div></dialog>
 <dialog id="ydd" aria-labelledby="ydt" style="text-align:center"><h2 id="ydt"></h2><p class="sub" id="yds" style="margin:10px 0 6px"></p><div id="ydb"></div></dialog>
 <dialog id="tcd" aria-labelledby="tct" style="text-align:center"><h2 id="tct"></h2><p class="sub" id="tcs" style="white-space:pre-line;margin:10px 0 14px"></p><button class="btn c w big" data-a="tcy">確定，撕！</button><button class="btn w" data-a="tcn" style="margin-top:8px">還沒，再記一下</button></dialog>
 <dialog id="zdlg" aria-label="今日結帳"><button class="btn" id="zx" data-a="zoff" aria-label="關閉">✕</button><div class="roll" id="zr"><div class="zw"><div class="zp" id="zy"></div><canvas id="zc2"></canvas></div><div class="zp" id="zp"></div></div></dialog>
@@ -432,6 +434,13 @@ body{background:var(--mb)}
 .rvg>*{visibility:hidden}.rvg>.on{visibility:visible;animation:rvp .18s steps(3) both}@keyframes rvp{from{transform:translateY(12px)}to{transform:none}}
 .rvf{flex:none;padding:8px 12px max(12px,env(safe-area-inset-bottom));border-top:3px solid var(--ink)}.rvf .btn{min-height:46px;font-size:21px}.rvq{background:#FFF2A5}#rvgo{margin:4px 0 10px;min-height:48px}#rvr.us>button:first-child span{white-space:nowrap}
 @media(min-width:600px){#rvd{height:min(860px,100dvh);border:4px solid var(--ink)}}
+#yad{border:0;padding:max(8px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));height:100dvh;max-height:100dvh;overflow:auto;background:radial-gradient(#ffffff30 0 1.5px,transparent 2px) 0 0/46px 58px,radial-gradient(#ffe27a55 0 1.5px,transparent 2px) 21px 33px/70px 82px,#2C4058;touch-action:manipulation}#yad[open]{display:flex;flex-direction:column;gap:9px}
+.yah{flex:none;display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;text-align:center;color:#FFE27A}.yah h2{font-size:23px;line-height:1.2;white-space:nowrap}.yah .btn{min-height:40px;padding:0 9px;font-size:16px;color:var(--ink)}
+.yas{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:9px}#l12{display:block;width:min(100%,calc((100dvh - 330px)*1.25));margin:0 auto;border:4px solid var(--ink);outline:4px solid #C98B3A;outline-offset:-1px;image-rendering:pixelated}
+#yam{display:flex;justify-content:center;gap:3px;height:52px;align-items:end;border-bottom:3px dashed #FFE27A88;padding:0 2px 3px}#yam span{flex:1;max-width:56px;text-align:center;font-size:14px;line-height:1.2;color:#ffffff70}#yam i{display:block;background:#FFE27A;visibility:hidden;margin:0 2px 2px}#yam .on{color:#FFFDF4}#yam .on i{visibility:visible}#yam .cur{color:#FFE27A}#yam .cur i{background:var(--coral)}
+.yab{background:#FFFDF4;border:3px solid var(--ink);padding:9px 10px;min-height:120px;display:grid;place-items:center;text-align:center}.yab p{font-size:19px;line-height:1.5;overflow-wrap:anywhere}.yab b{font-weight:400;color:#A8323F}.yab i{font-style:normal;background:var(--yellow);padding:0 6px;display:table;margin:0 auto}
+#yaf{flex:none;display:grid;gap:7px;align-content:end;min-height:56px}#yaf .btn{min-height:52px;font-size:21px}#yaf.yaq{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}#yaf.yaq .btn{font-size:17px;padding:4px;line-height:1.25}#yaf.yae{grid-template-columns:1fr 1fr}#yaf.yae .btn:first-child{grid-column:1/-1}#yaf.yae .btn+.btn{min-height:44px;font-size:18px}
+@media(max-height:700px){.yab{min-height:96px;padding:6px 8px}.yab p{font-size:17px}}@media(min-width:600px){#yad{height:min(860px,100dvh);border:4px solid var(--ink)}}
 </style>
 <script src="vendor/fb.js?v=c7205714" defer></script>
 <script src="story.js" defer></script>
@@ -2177,7 +2186,7 @@ function paintFam(){paintRk();setTimeout(rkTabs);const d=$('#dtC'),x=$('#bbdx');
  const t=$('#ranch h2');if(t)t.textContent=rnName()?rnName()+'牧場':'牧場';
  {const pm=PT?.mr,m=cfg().mr,inv=PL&&!(m&&m.s!='no')&&pm?.s=='inv'&&pm.by&&today()<=shift(pm.t,3),R0=m?.s=='on'?mrCalc(m):null;if(inv)UO=1;$('#usC').hidden=!PL;$('#usS').textContent=inv?'有新的配對邀請！':R0?`${R0.A.name} ♡ ${R0.B.name} 相處第 ${Math.min(mrDay(m.st),R0.n-1)+1} 天`:m?.s=='inv'?`等${mate()}同意`:'配對・合體技・家族把戲';$('#usA').textContent=UO?'▲':'▼';if(!UO)$('#mrC').hidden=$('#dtC').hidden=true}}
 
-function paintUs(){paintJ();paintMr();paintFam();{const n=dmTodo();$('#dmR').hidden=!n;if(n)$('#dmN').textContent=`今天要幫${n}選！`}if($('#wdlg').open){const q=[...$$('#wdlg .chips')].map(x=>x.scrollLeft);paintW();$$('#wdlg .chips').forEach((x,i)=>x.scrollLeft=q[i]||0)}{const m=rvDue();$('#gdr').hidden=!cLate()||!!dues().length;if(cLate())$('#gdrn').textContent=`${mate()}的${cLate().name}畢業了！`;fsRow();$('#rvr').hidden=!m||!!cLate()||!!dues().length||!!cfg().jd;if(m){$('#rvr').dataset.m=m;$('#rvn').textContent=`${+m.slice(5)} 月過關了！`}const y=yrDue();$('#yrr').hidden=!y||!!m||!!cLate()||!!dues().length||!!cfg().jd;if(y)$('#yrn').textContent=`${y} 年過關了！`;$('#bkr').hidden=!needBk()||!!dues().length||!!m||!!y||!!cfg().jd}const b=$('#us');if(!b)return;b.hidden=!PL;if(PL){const f=fed2();$('#usn').textContent=PT?`${mate()}${f?'今天餵過了':'今天還沒餵'}`:'等對方打開記帳本';const k=look2(PT?.pet);$('#usi').hidden=!k;if(k){const s=spu(k);if($('#usi').getAttribute('src')!=s)$('#usi').src=s}$('#usb').textContent=f?'摸摸牠':'戳一下'}
+function paintUs(){paintJ();paintMr();paintFam();{const n=dmTodo();$('#dmR').hidden=!n;if(n)$('#dmN').textContent=`今天要幫${n}選！`}if($('#wdlg').open){const q=[...$$('#wdlg .chips')].map(x=>x.scrollLeft);paintW();$$('#wdlg .chips').forEach((x,i)=>x.scrollLeft=q[i]||0)}{const m=rvDue();$('#gdr').hidden=!cLate()||!!dues().length;if(cLate())$('#gdrn').textContent=`${mate()}的${cLate().name}畢業了！`;fsRow();$('#rvr').hidden=!m||!!cLate()||!!dues().length||!!cfg().jd;if(m){$('#rvr').dataset.m=m;$('#rvn').textContent=`${+m.slice(5)} 月過關了！`}const y=yrDue();$('#yrr').hidden=!y||!!m||!!cLate()||!!dues().length||!!cfg().jd;if(y)$('#yrn').textContent=`${y} 年末列車進站了！`;$('#bkr').hidden=!needBk()||!!dues().length||!!m||!!y||!!cfg().jd}const b=$('#us');if(!b)return;b.hidden=!PL;if(PL){const f=fed2();$('#usn').textContent=PT?`${mate()}${f?'今天餵過了':'今天還沒餵'}`:'等對方打開記帳本';const k=look2(PT?.pet);$('#usi').hidden=!k;if(k){const s=spu(k);if($('#usi').getAttribute('src')!=s)$('#usi').src=s}$('#usb').textContent=f?'摸摸牠':'戳一下'}
  $('#u0').hidden=!!PL;$('#u1').hidden=!PL;if(PL)$('#u1n').textContent=`正在和${mate()}一起養`;if(document.activeElement!=$('#nk'))$('#nk').value=nick();$('#ml').textContent=who.mail||''}
 {const S=$('.scr');let on=0;const mv=e=>{if(!on||CARE?.k!='bath'||CARE.c||CARE.F)return;const r=$('#l1').getBoundingClientRect();lk=performance.now();pgScrub((e.clientX-r.left)/r.width*50-5,(e.clientY-r.top)/r.height*40-4,3.6)};S.addEventListener('pointerdown',e=>{const r=$('#l1').getBoundingClientRect();bTop=(e.clientY-r.top)/r.height*40<9;if(CARE?.k!='bath'||bTop)return;on=1;try{S.setPointerCapture(e.pointerId)}catch(x){}mv(e)});S.addEventListener('pointermove',mv);for(const k of['pointerup','pointercancel','lostpointercapture'])S.addEventListener(k,()=>on=0);$('#wdlg').addEventListener('close',dressSay)}
 Object.assign(LATE,{sv(b){sv=b.dataset.v;try{localStorage.setItem('mp-sd',sv)}catch(e){}render();snd('pat')},dress(){if(petOf().none)return pickDlg();wishSet();paintW();$('#wdlg').showModal()},wclose(){$('#wdlg').close()},
@@ -4008,7 +4017,7 @@ function statP(T0){const t=today(),C=cfg(),w=SVP=='w',a=w?SW:SY+'-01-01',b=w?shi
  const PL0=fl(S.filter(e=>e.d>=pa&&e.d<=cut)),pv=tot(PL0,T0),pc=pv?byC(PL0,T0):null,nc=byC(now?L.filter(e=>e.d<=t):L,T0),nw=now?tot(L.filter(e=>e.d<=t),T0):oT,df=nw-pv,cs={};L.forEach(e=>{if(e.t==T0)cs[e.c]=(cs[e.c]||0)+e.a});
  const r=Object.entries(cs).sort((x,y)=>y[1]-x[1]),tp=r.length>6?r.slice(0,5).concat([['',r.slice(5).reduce((s,x)=>s+x[1],0)]]):r,G=tp.map(([id,v])=>({id,a:v,q:colOf(id),n:id?catOf({c:id}).n:'其他小筆',p:Math.round(v/oT*100)}));
  const bs=w?[0,1,2,3,4,5,6].map(i=>{const d=shift(a,i);return[d,tot(L.filter(e=>e.d==d),T0),'週'+WK[D(d).getDay()],'go','d']}):[1,2,3,4,5,6,7,8,9,10,11,12].map(k=>{const m=SY+'-'+p2(k);return[m,tot(L.filter(e=>e.d.startsWith(m)),T0),k+'月','svm','m']}),bm=Math.max(1,...bs.map(x=>x[1])),hi=bs.reduce((x,y)=>y[1]>x[1]?y:x);
- $('#chart').innerHTML=`${!w&&T0=='e'?`<button class="btn y w" id="rvgo" data-a="yrgo" data-y="${SY}">看 ${SY} 年回顧</button>`:''}<p>${w?(now?'這週':'那週'):(now?'今年':SY+'年')}${NF?'平常':''}${wd0}了 <span class="huge">${$$$(oT)}</span></p><p class="sub">${pv?`跟${w?'上週':'去年'}${now?'同一天':''}比，${df?(df>0?'多':'少')+wd0+' '+$$$(Math.abs(df)):'剛好一樣'}`:`${w?'上週':'去年'}沒有紀錄可以比`}</p>${nfBtn(LA,T0)}
+ $('#chart').innerHTML=`${!w&&T0=='e'?`<button class="btn y w" id="rvgo" data-a="yrgo" data-y="${SY}">搭 ${SY} 年末列車（年回顧）</button>`:''}<p>${w?(now?'這週':'那週'):(now?'今年':SY+'年')}${NF?'平常':''}${wd0}了 <span class="huge">${$$$(oT)}</span></p><p class="sub">${pv?`跟${w?'上週':'去年'}${now?'同一天':''}比，${df?(df>0?'多':'少')+wd0+' '+$$$(Math.abs(df)):'剛好一樣'}`:`${w?'上週':'去年'}沒有紀錄可以比`}</p>${nfBtn(LA,T0)}
   <h3>什麼占最多</h3><div class="pie"><canvas id="pie" width="64" height="64" role="img" aria-label="${h(G.map(x=>x.n+x.p+'%').join('、'))}"></canvas><div id="pc"></div></div><p class="sub" style="text-align:center">點圓餅或下面的分類看明細</p>
   ${r.map(([id,v])=>{const c=catOf({c:id});return`<button class="cat" data-a="inCat" data-id="${h(id)}"><img src="${ic(c.i)}" alt=""><span><span class="bt"><span>${h(c.n)}</span><span>${$$$(v)}　${Math.round(v/oT*100)||'不到 1'}%</span></span><u style="width:${Math.max(1,v/r[0][1]*100)}%;background:${colOf(id)}"></u>${cmpTx(id,nc[id]||0,pc,w?'上週':'去年')}</span></button>${inC==id?scSum(L.filter(e=>e.t==T0&&e.c==id),id)+`<div class="box" style="margin-bottom:8px">${L.filter(e=>e.t==T0&&e.c==id).map(e=>entry(e,1)).join('')}</div>`:''}`}).join('')}
   ${top5(L,T0)}<h3>${w?'每天':'每個月'}${wd0}多少</h3><div class="six ${w?'s7':'s12'}">${bs.map(([k,v,lb,act,dk])=>`<button data-a="${act}" data-${dk}="${k}" class="${v&&k==hi[0]?'on':''}" aria-label="${lb} ${$$$(v)}"><em>${v?v>=1e4?(v/1e4).toFixed(1).replace('.0','')+'萬':v.toLocaleString('en-US'):''}</em><i style="height:${v?Math.max(3,v/bm*84):0}px"></i><span>${w?WK[D(k).getDay()]:k.slice(5)*1}</span></button>`).join('')}</div>
@@ -4789,7 +4798,7 @@ function rvHtml(d){const L=(a,b)=>`<p class="l"><span>${a}</span><span>${b}</spa
  if(d.both>=0)R.push(C(`和${h(mate())}的默契`,`<p>${d.both?`有 <span style="font-size:26px">${d.both}</span> 天兩個人都記了帳${d.both>=20?'，超有默契！':''}`:'這個月還沒有同一天都記帳'}</p>`,'rvq'));
  return R.join('')}
 /* ---------- 年度回顧：跟每月回顧同一個畫面，換成一整年 ---------- */
-// 12/31 到隔年 1/7，每月回顧看完以後，首頁會多一行；平常在統計的「年」也看得到
+// 12/31 到隔年 1/7，每月回顧看完以後，首頁會多一行；平常在統計的「年」也看得到。先搭年末列車（下面 ytShow），搭完或按「看數字」才是這一頁
 const yrDue=()=>{if(!live)return'';const t=today(),x=t.slice(5),y=x=='12-31'?+t.slice(0,4):x<='01-07'?t.slice(0,4)-1:0;return y&&cfg().ry!=y&&S.some(e=>e.t=='e'&&e.d.startsWith(y+'-'))?y:''};
 function yrData(y){const t=today(),now=y==+t.slice(0,4),Y=y+'-',end=now?t:Y+'12-31',f=firstD(),st=f>Y+'01-01'?f:Y+'01-01',inY=d=>!!d&&d.startsWith(Y),X=S.filter(e=>e.t=='e'&&inY(e.d)),has=[...logged()].filter(d=>d>=st&&d<=end).sort(),days=Math.max(1,Math.round((D(end)-D(st))/864e5)+1),rt=has.length/days,
  cnt=(l,k)=>{const c={};l.forEach(e=>{const z=k(e);if(z)(c[z]??=[0,0])[0]++,c[z][1]+=e.a});return Object.entries(c)},by=(l,k)=>cnt(l,k).sort((a,b)=>b[1][1]-a[1][1]);
@@ -4809,7 +4818,106 @@ function yrHtml(d){const L=(a,b)=>`<p class="l"><span>${a}</span><span>${b}</spa
  if(d.won.length)R.push(C('打倒的大魔王',d.won.map(k=>L(`${+k.slice(5)} 月`,MB[+k.slice(5)][0])).join('')));
  if(d.wed.length)R.push(C('這一年結婚的',d.wed.map(v=>`<p>${h(v.na||'牠')} ♡ ${h(v.nb||'牠')}</p>`).join('')));
  return R.join('')}
-Object.assign(LATE,{yrgo(b){const y=+b.dataset.y||yrDue()||+today().slice(0,4);if(y==yrDue())putCfg({ry:y});if(!$('#rvd').open)$('#rvd').showModal();rvShow('',y)},yrm(b){$('#rvd').close();SVP='m';ym=b.dataset.m;inC='';tab('stat')},yrc(b){const y=RV.y;$('#rvd').close();SVP='y';SVT='e';SY=y;inC=b.dataset.id;tab('stat')}});
+/* ---------- 年末列車：年度回顧先搭一趟火車，一個月一站，那個月的寵物和怪獸會上車；到站以後才是詳細數字 ---------- */
+// 乘客說的話：照怪獸的圖案分
+const YTS={food:'我很燙，坐旁邊的小心。',lip:'火車再晃，我也能畫好。',love:'不要坐我上面，我會彈出來。',play:'下一節車廂一定是稀有的。',trip:'可以幫我放到上面的架子嗎？',furni:'不用找位子，我就是位子。',cloth:'我只帶了八套衣服，很少吧？',shop:'車上的廁所交給我。',bus:'火車好準時喔，我不習慣。',car:'塞車的時候，還是火車好。',home:'我腳太長，可以坐走道嗎？',power:'過山洞的時候我會發光，大概。',sub:'我買的票會自動續到明年。',game:'等一下，我在轉圈圈……',sport:'我站著就好，順便練腿。',med:'暈車的來找我，有點苦。',beauty:'窗戶照出來的你也很好看。',abroad:'請問這班有到機場嗎？',insure:'不會下雨啦，但是我有帶我自己。',tax:'查票……不是，查稅。',book:'車上很適合看我，但你在滑手機。',filial:'不用買我的票啦！（已經把手伸出來了）',fan:'啊啊啊啊啊火車開了啊啊啊！',star:'我也不知道我要去哪裡。'},
+ YTA={snack:'food',gift:'love',daily:'shop',fix:'home',phone:'sub',loss:'tax',card:'tax'},ytSay=k=>`「${YTS[YTA[k]||k]||'借過借過，我也要上車。'}」`,
+ YW=80,YH=64,YP=50,YR=56,YL=34,L12=LCD($('#l12'),YW,YH,9);
+let YT=null;
+// 火車的聲音：一首歌切成 12 小段，每到一站放一段，最後看整列車的時候從頭放到尾
+const YTU=[[523,659,784,659],[698,880,784],[659,784,1047,988],[880,784],[698,880,1047,880],[784,659,523],[587,698,880,784],[740,784],[1047,988,880,784],[880,698,1047],[988,784,587,988],[1047,1319,1568,2093]];
+YTU.forEach((l,i)=>SND['yt'+(i+1)]=l.map((f,j)=>[f,j==l.length-1?190:95]));
+Object.assign(SND,{yt_w:[[880,70,988],[0,40],[880,70,988],[988,330,932]],yt_c:[[196,20],[0,26],[147,26]],yt_d:[[420,520,98],[0,60],[98,70],[0,90],[98,70]],yt_o:[[196,90],[185,90],[175,90],[165,220]],yt_q:[[2093,45],[0,25],[2093,45],[0,70],[1568,45],[0,25],[1568,45]],yt_all:YTU.flatMap((l,i)=>l.map((f,j)=>[f,j==l.length-1?(i%4==3?300:210):105]))});
+// 上車的叫聲：寵物用牠平常的叫聲，怪獸照圖案各有一個音
+const ytCry=k=>{const q=spIn(k);let n='v_'+q;if(!q){let h=7;for(const c of k)h=(h*31+c.charCodeAt(0))%997;const f=[262,294,330,392,440,523,587,659][h%8];n='yt_m'+h;SND[n]??=[[f,45,f*1.5|0],[0,25],[f*(h%3?1.25:.75)|0,95,f]]}snd(SND[n]?n:'pat',0,1)},ytHush=()=>sCH.forEach(H=>{H.n.forEach(o=>{try{o.stop()}catch(e){}});H.n=[];H.e=0});
+function ytDeck(y){const d=yrData(y),C=[],b=s=>`<b>${s}</b>`,me1=h(cfg().name),host=look(petState()),mk=PL&&PT?look2(PT.pet):'',t=today(),M=k=>SP['m_'+k]?'m_'+k:'m_star',Y=y+'-',cnt=l=>{const c={};l.forEach(e=>{const k=moOf(e);c[k]=(c[k]||0)+1});return Object.entries(c).sort((p,q)=>q[1]-p[1])},
+ all=cnt(d.X).filter(([k],i,a)=>a.findIndex(z=>MO[z[0]][0]==MO[k][0])==i),top=all.slice(0,3),f=firstD(),m0=f>Y+'01-01'?+f.slice(5,7):1,m1=d.now?+t.slice(5,7):12,mx=Math.max(...d.ms.slice(m0-1,m1)),used=new Set,cars=[];
+ C.push({k:'dep',x:`${me1}：${y} 年末列車要開了！<br>一個月停一站，看看今年誰上了車。`,go:'上車'});
+ // 選項的順序每次都一樣，不會重開就換位子
+ if(top.length>1)C.push({k:'ask',x:'先猜猜看，今年誰最常來找你？<br>到站再告訴你答對沒。',op:top.map((v,i)=>[v,(i*7+y+d.X.length)%top.length]).sort((p,q)=>p[1]-q[1]).map(([[k]])=>({m:M(k),n:MO[k][0],ok:k==top[0][0]}))});
+ for(let m=m0;m<=m1;m++){const p=Y+p2(m),X=d.X.filter(e=>e.d.startsWith(p)),v=d.ms[m-1],ms=cnt(X),w=ms.find(([k])=>!used.has(MO[k][0]))||ms[0],gr=d.gr.filter(g=>g.end.startsWith(p)),bo=d.won.includes(p),we=d.wed.filter(q=>q.e.startsWith(p)),r=[],l=[];
+  if(m==m0&&mk&&SP[mk]){r.push(mk);l.push(`${h(mate())}的寵物也一起搭車！`)}
+  gr.slice(0,2).forEach(g=>r.push(g.k));if(gr.length)l.push(`${gr.map(g=>b(h(g.name||'牠'))).join('、')}長大了，跳上車！`);
+  if(we.length)l.push(b(`${h(we[0].na||'牠')} ♡ ${h(we[0].nb||'牠')}`)+(we.length>1?` 等 ${we.length} 對`:'')+'在這站結婚');
+  if(bo)l.push(`大魔王${b(MB[m][0])}被打倒，在後面哭`);
+  if(d.big&&d.big.d.startsWith(p)&&l.length<2)l.push(`今年最大一筆：${h(d.big.n||catOf(d.big).n)} ${$$$(d.big.a)}`);
+  if(w){r.push(M(w[0]));if(l.length<2)l.push(`${b(MO[w[0]][0])}${used.has(MO[w[0]][0])?'又上車':'上車'}，這個月來了 ${w[1]} 次`);if(l.length<2&&!used.has(MO[w[0]][0]))l.push(ytSay(w[0]));used.add(MO[w[0]][0])}
+  cars.push(r);C.push({k:'st',m,r,bo,x:(v?`花了 ${b($$$(v))}${v==mx&&m1>m0?'，今年最高的一站':''}`:'這一站沒有花錢，風景很好')+l.slice(0,2).map(s=>'<br>'+s).join('')})}
+ C.push({k:'tun',w:'過山洞了，好黑……',o:d.o,x:`${d.now?'到現在':'一整年'}一共花了 ${b($$$(d.o))}${d.i?`<br>賺了 ${$$$(d.i)}，${d.i>=d.o?`留下 ${b($$$(d.i-d.o))}`:`多花了 ${$$$(d.o-d.i)}`}`:''}<br>山洞出口到了，深呼吸。`});
+ if(top.length)C.push({k:'big',w:'查票！最常搭這班車的是……',m:M(top[0][0]),x:`${b(MO[top[0][0]][0])}，今年來了 ${b(d.mon[1][0]+' 次')}<br>${ytSay(top[0][0])}`});
+ {const lg=[...logged()].filter(q=>q.startsWith(Y)),n=PL&&PT?lg.filter(q=>PT.days?.[q.slice(0,7)]?.['d'+q.slice(8)]).length:0;C.push({k:'all',x:`你記了 ${b(d.has+' 天')}，最長連續 ${b(d.best+' 天')}${n?`<br>有 ${b(n+' 天')}和${h(mate())}都記了帳`:''}${d.fav?`<br>最常買「${h(d.fav[0])}」，${d.fav[1][0]} 次`:''}`})}
+ C.push({k:'end',x:d.now&&t.slice(5)<'12-31'?`${me1}：先開到這裡！<br>今年還沒過完，後面還有站。`:`${me1}：${y+1} 到了！<br>謝謝你又陪我們一年，下車囉。`});
+ return{y,d,C,host,mk,cars,m0,m1,mx,ds:[`記帳 ${d.has} 天`,d.gr.length&&`養大 ${d.gr.length} 隻`,d.won.length&&`打倒 ${d.won.length} 隻大魔王`].filter(Boolean).join('・')}}
+function ytShow(y){const D=ytDeck(y);if(YT)clearInterval(YT.iv);const g=YT={...D,i:0,pick:null};if(!$('#yad').open)$('#yad').showModal();$('#yah').textContent=`${y} 年末列車`;
+ // 路線圖：一站一根，開過去才長出來，越高花越多
+ $('#yam').innerHTML=Array.from({length:g.m1-g.m0+1},(_,i)=>{const m=g.m0+i;return`<span data-m="${m}"><i style="height:${Math.max(2,Math.round(g.d.ms[m-1]/(g.mx||1)*26))}px"></i>${m}</span>`}).join('');
+ ytGo(0);if(!still)g.iv=setInterval(()=>{if(YT!=g||!$('#yad').open)return clearInterval(g.iv);if(!document.hidden)ytTick()},45)}
+function ytGo(i){const g=YT,c=g.C[i];g.i=i;if(c.k=='end'&&g.y==yrDue())putCfg({ry:g.y});$$('#yam span').forEach(s=>{const m=+s.dataset.m,l=g.C.slice(0,i+1).filter(x=>x.k=='st').pop()?.m||0;s.className=m<=l?c.k=='st'&&m==l?'on cur':'on':''});ytPh(!still&&(c.k=='st'||c.w)?'go':'on')}
+function ytPh(p){const g=YT,c=g.C[g.i],f=$('#yaf'),B=(a,t,k='',z='')=>`<button class="btn ${k} w" data-a="${a}"${z}>${t}</button>`;g.ph=p;g.t0=performance.now();g.sn=-1;
+ if(p=='go'){ytHush();snd(c.k=='st'?'yt_w':c.k=='tun'?'yt_d':'yt_q');$('#yax').innerHTML=c.k=='st'?`<b>${c.m} 月站</b><br>哐噹、哐噹……`:c.w;f.className='';f.innerHTML=B('yao','快一點');return}
+ const o=c.k=='big'&&g.pick!=null?g.C.find(x=>x.op).op[g.pick]:null;$('#yax').innerHTML=(o?`<i>${o.ok?'你猜對了！':'你猜錯了'}</i>`:'')+c.x;
+ if(c.op){f.className='yaq';f.innerHTML=c.op.map((o,i)=>B('yap',o.n,'y',` data-n="${i}"`)).join('')}
+ else if(c.k=='end'){f.className='yae';f.innerHTML=B('yas','存車票','y')+B('yad','看詳細數字')+B('yar','再搭一次')}
+ else{f.className='';const n=g.C[g.i+1];f.innerHTML=B('yax',c.go||(n.k=='st'?'下一站':n.k=='end'?'到站了':'繼續開'),'y')}
+ ytHush();snd({dep:'yt_w',ask:'ask',tun:still?'coin':'cn',big:o&&!o.ok?'no':'win',all:'yt_all',end:'gfin'}[c.k]||'yt'+c.m);if(c.bo)snd('yt_o',1);if(still)ytTick()}
+function ytTick(){const g=YT,c=g.C[g.i],t=still?9:(performance.now()-g.t0)/1000;if(g.ph=='go'){
+  // 哐噹：中間開最快，快到站就慢下來
+  const z=t/1.7,n=c.k=='st'?(z*z*(3-2*z)*9)|0:-1;if(n>g.sn&&t>.55&&t<1.6)snd('yt_c',0,1);g.sn=n;if(t>1.7)return ytPh('on')}
+ else if(!still){let n=g.sn;
+  if(c.k=='st'){n=Math.floor((t-.35)/.275);if(n!=g.sn&&n>=0&&n<c.r.length*2)n%2?ytCry(c.r[n>>1]):snd('jump',0,1)}
+  else if(c.k=='tun'){n=Math.min(12,t/1.4*12|0);if(n!=g.sn)n<12?snd('cn'):snd('coin')}
+  else if(c.k=='all'){n=t*4|0;if(n!=g.sn&&t<6&&n%2)snd('yt_c',0,1)}g.sn=n}ytDraw(L12,g,c,t)}
+// 每個月的風景，x 是整片往左右移多少
+function ytSky(L,m,x,n){const D=(a,b,v)=>{a=Math.round(a);if(a>=x&&a<x+YW)L.dot(a,b,v)},S=(k,a,b,o)=>L.sp(k,Math.round(x+a),b,o),fall=(k,f)=>{for(let i=0;i<k;i++)f(x+((i*23+(i%3-1)*n*4)%YW+YW)%YW,((n*(f.v||8)+i*13)%46)|0,i)};
+ for(let i=0;i<YW;i++){const y=38-Math.round(cSin((i+m*20)/11)*3+cSin((i+m*7)/5)*1.5);D(x+i,y,.3);if(i%3==0)D(x+i,y+4,.18)}
+ if(m==12||m==1)fall(16,(a,b,i)=>D(a,b,i%2?.8:.4));
+ if(m==2)for(let i=0;i<4;i++){const a=x+42+i*10;for(let q=0;q<3;q++)D(a+2,q,.5);for(let v=0;v<4;v++)for(let u=0;u<5;u++)D(a+u,3+v+(i%2)*2,(v==0||v==3)&&u%4==0?0:u%2?.4:.85)}
+ if(m==3||m==4){S('tree3',58,24,{v:.45});fall(12,(a,b,i)=>{D(a,b,.7);if(i%2)D(a+1,b,.35)})}
+ if(m==5||m==6)for(let i=0;i<16;i++){const a=x+(i*29)%YW,b=(n*40+i*17)%46|0;D(a,b,.5);D(a,b+1,.5)}
+ if(m==7||m==8){S('sun0',64,5,{v:.8});for(let v=0;v<3;v++)for(let i=0;i<YW;i+=1)if((i+(n*3|0)*(v%2?1:-1)+v*3+800)%7<3)D(x+i,42+v*3,.45)}
+ if(m==9){cCirc({dot:(a,b,v)=>D(a,b,v)},x+66,13,7,.8);D(x+63,11,.4);D(x+68,15,.4);D(x+66,9,.4);for(const[a,b]of[[44,6],[52,16],[40,20],[76,26]])D(x+a,b,.7)}
+ if(m==10||m==11){S(m==10?'tree2':'tree1',62,m==10?29:33,{v:.45});fall(9,(a,b,i)=>{D(a+cSin(n*3+i)*2,b,.8);D(a+1+cSin(n*3+i)*2,b+1,.5)})}}
+const YYUE='.KKKKK./.K...K./.KKKKK./.K...K./.KKKKK./.K...K./.K...K./K....K./K...KK.'.split('/');
+function ytPlat(L,x,m){x=Math.round(x);if(Math.abs(x)>YW+12)return;L.box(x-6,YP,YW+12,2,1);for(let i=-6;i<YW+6;i+=2)for(let y=YP+2;y<YR;y+=2)L.dot(x+i+(y/2)%2,y,.4);
+ const s=String(m),w=s.length*8+12;L.box(x+7,0,1,9,.6);L.box(x+w-2,0,1,9,.6);L.box(x+3,8,w+2,16,1);L.box(x+4,9,w,14,0);dig(L,m,x+5+s.length*4,11,1);YYUE.forEach((r,j)=>[...r].forEach((c,i)=>{if(c=='K')L.dot(x+6+s.length*8+i,12+j)}))}
+// 一節敞篷車廂：x 是左邊；乘客站在裡面，前面的板子擋住腳
+const ytWall=(L,x)=>{L.box(x+1,47,YL-3,6,1);L.box(x+2,48,YL-5,4,0);for(let i=3;i<YL-5;i+=4)L.box(x+i,48,3,4,.35)};
+function ytCar(L,x,r,n,o={}){x=Math.round(x);if(x>YW||x<-YL-2)return;const bob=(calm||still||!o.mv)?0:((n*6+x/9|0)%5==0?1:0);r.forEach((k,i)=>cSt(L,k,x+17+(i-(r.length-1)/2)*(r.length>2?10:15),YP-1-bob,{mask:1}));ytWall(L,x);L.box(x+YL-2,50,3,1,1);ytWh(L,x+7,n,o.mv);ytWh(L,x+YL-10,n,o.mv)}
+function ytWh(L,x,n,mv){L.box(x-2,52,5,4,1);L.box(x-1,51,3,6,1);const a=mv?(n*12|0)%4:0;L.dot(x+[0,1,0,-1][a],54+[-1,0,1,0][a]-0,0);L.dot(x,54,0)}
+// 火車頭：你的寵物開車
+function ytLoco(L,x,g,n,mv,nd){x=Math.round(x);const b=mv&&!calm&&!still?(n*7|0)%2:0;cSt(L,g.host,x+9,46-b,{mask:1});L.box(x,43,19,10,1);L.box(x+2,45,15,3,0);L.sp('heart',x+6,46-0,{v:0});L.box(x+18,40,11,13,1);L.box(x+20,42,7,1,0);L.box(x+22,34,4,6,1);L.box(x+21,33,6,2,1);L.box(x+29,44,2,5,1);L.box(x+29,51,3,3,1);ytWh(L,x+5,n,mv);ytWh(L,x+14,n,mv);ytWh(L,x+24,n,mv);
+ if(!nd)for(let i=0;i<4;i++){const q=still?i/4+.1:((n*(mv?.9:.4)+i/4)%1),X=x+24-q*(mv?26:6),Y=31-q*16,r=1+q*3|0;for(let v=-r;v<=r;v++)for(let u=-r;u<=r;u++)if(u*u+v*v<=r*r+1)L.dim(X+u|0,Y+v|0,9),L.dot(X+u|0,Y+v|0,.45*(1-q)+.1)}}
+const ytRail=(L,o)=>{L.box(0,YR+1,YW,1,1);for(let i=0;i<YW+8;i+=6)L.box(i-((o%6)+6)%6,YR+3,3,2,.55);for(let i=0;i<9;i++)L.dot(((i*31-o)%YW+YW)%YW,YR+6,.4)};
+function ytDraw(L,g,c,t){const n=calm||still?.3:performance.now()/1000,on=g.ph=='on',S=g.C.filter(x=>x.k=='st'),j=S.indexOf(c),LX=34;L.clear();
+ if(c.k=='dep'||c.k=='ask'){ytSky(L,g.m0,0,n);ytRail(L,0);if(c.k=='dep'){const q=still?1:Math.min(1,t/1.1),X=LX-90*(1-q)*(1-q);ytCar(L,X-YL,[],n,{mv:q<1});ytLoco(L,X,g,n,q<1)}else c.op.forEach((o,i)=>{const X=YW/c.op.length*(i+.5);L.box(X-10|0,44,20,YR-43,1);L.box(X-9|0,45,18,YR-45,.3);cSt(L,o.m,X,44-(((n*3|0)%c.op.length)==i?2:0))})}
+ if(c.k=='st'){const z=on?1:Math.min(1,t/1.7),q=z*z*(3-2*z),mv=!on&&z<.97,pr=S[j-1],o=(j+q)*92;if(q<1)ytSky(L,pr?pr.m:g.m0,-q*YW,n);ytSky(L,c.m,(1-q)*YW,n);
+  if(c.bo&&q>.5)cSt(L,'m_mb'+c.m,on?64+(calm||still?0:Math.round(cSin(n*20)*.6)):64+(1-q)*92,YP,{v:.45});
+  if(pr)ytPlat(L,-q*92,pr.m);ytPlat(L,(1-q)*92,c.m);ytRail(L,o);
+  // 新的空車廂從火車頭後面拉出來，舊的往後退
+  const sh=j?Math.min(1,z*2)*YL:0,rd=c.r.map((k,i)=>on?still?1:Math.max(0,Math.min(1,(t-.35-i*.55)/.5)):0);
+  for(let i=j-1;i>=0&&i>j-4;i--)ytCar(L,LX-YL-sh-(j-1-i)*YL,S[i].r,n,{mv});ytCar(L,j?LX-sh:LX-YL,c.r.filter((k,i)=>rd[i]>=1&&i>=0).length==c.r.length?c.r:[],n,{mv});ytLoco(L,LX,g,n,mv);
+  if(!(rd.every(v=>v>=1)&&on))c.r.forEach((k,i)=>{const v=rd[i],x1=LX-YL+17+(i-(c.r.length-1)/2)*(c.r.length>2?10:15),x0=72+Math.max(0,i-rd.filter(z=>z>0).length)*16+(1-q)*92,e=v;cSt(L,k,x0+(x1-x0)*e,YP-e-Math.sin(e*3.14)*26,{});if(v>=1){ytWall(L,LX-YL)}});
+ }
+ if(c.k=='tun'){if(!on){const q=Math.min(1,t/1.3);ytSky(L,g.m1,0,n);ytRail(L,n*60);ytCar(L,LX-YL,g.cars[g.cars.length-1]||[],n,{mv:1});ytLoco(L,LX,g,n,1);const X=YW-q*(YW+8)|0;for(let y=0;y<YR+1;y++)for(let x=Math.max(0,X+(y<16?(16-y)*(16-y)/20|0:0));x<YW;x++)L.dot(x,y,1)}
+  else{const v=still?c.o:Math.round(Math.min(1,t/1.4)*c.o),s=String(v),K=s.length<=8;L.box(0,0,YW,YH,1);[...s].forEach((d,i)=>{const w=K?8:4,k=K?x2('n3'+d):'n3'+d;SP[k].forEach((r,b)=>[...r].forEach((p,a)=>{if(p=='K')L.dot(40-s.length*w/2+i*w+a|0,(K?14:18)+b,0)}))});
+   const E=[g.host,...g.cars.flat().slice(-3)],G=E.length;E.forEach((k,i)=>{if(!calm&&!still&&((n*2+i*1.3)%4)<.18)return;const x=12+i*(56/Math.max(1,G-1))|0,y=40+(i%2)*4;for(const a of[-3,2]){L.box(x+a,y,2,3,0);}});for(let i=0;i<YW;i+=9)L.box((i-(n*50|0)%9+9)%YW,YR+2,4,1,.4)}}
+ if(c.k=='big'){ytSky(L,g.m1,0,n);if(!on){ytPlat0(L);cSt(L,g.host,14+t*14,YP-((n*6|0)%2));L.sp(x2('note'),54,20+((n*4|0)%2));}
+  else{ytPlat0(L);const k=x2(c.m),X=YW-3-Math.max(17,wd(k)/2|0),hop=calm||still?0:Math.round(Math.abs(cSin(n*5))*3);cSt(L,k,X,YP-hop);if(!still)cBurst(L,X,30,t-.05,14,34);cSt(L,g.host,14,YP-(hop?1:0))}}
+ if(c.k=='all'){ytSky(L,g.m1,0,n);const N=g.cars.length,len=N*YL+YW+50,o=still?20:(t*34)%len,x0=o+20;ytRail(L,-n*34);for(let i=0;i<N;i++)ytCar(L,x0-YL*(i+1),g.cars[N-1-i],n,{mv:1});ytLoco(L,x0,g,n,1)}
+ if(c.k=='end'){ytPic(L,g,(n*3|0)%2);if(!still)for(let i=0;i<14;i++)L.dot((i*17+((n*2+i)|0)%2)%YW,(n*(7+i%4*3)+i*11)%46|0,i%3?1:.5)}
+ L.show()}
+const ytPlat0=L=>{L.box(0,YP,YW,2,1);for(let i=0;i<YW;i+=2)for(let y=YP+2;y<YH;y+=2)L.dot(i+(y/2)%2,y,.35)};
+// 到站合照：後面是火車，今年畢業的站後排，你和對方的站前面
+function ytPic(L,g,fr=0){const s=String(g.y+(g.d.now&&today().slice(5)<'12-31'?0:1));L.box(22,3,36,15,1);L.box(23,4,34,13,0);dig(L,s,40,6,1);L.box(26,0,1,3,.6);L.box(53,0,1,3,.6);const G=g.d.gr.map(q=>q.k).slice(0,6),N=G.length;L.box(0,YP-8,YW,1,.5);G.forEach((k,i)=>cSt(L,k,N==1?40:11+i*(58/(N-1)),YP-9,{v:.6}));ytPlat0(L);if(g.mk&&SP[g.mk]){cSt(L,g.host,29,YP+4-fr);cSt(L,g.mk,52,YP+3+fr,{flip:1})}else cSt(L,g.host,40,YP+4-fr)}
+// 存車票：不寫金額，傳給別人看也沒關係
+async function ytPhoto(){const g=YT;if(!g)return;const k=document.createElement('canvas'),L=LCD(k,YW,YH,11);LCS.delete(k);L.clear();ytPic(L,g);for(const[a,b]of[[8,8],[14,20],[66,6],[70,19]])L.sp('star5',a,b);L.show();await document.fonts.load('40px Cubic').catch(()=>{});
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),T=(s,y,z,o='#3B3535')=>{let f=z;x.fillStyle=o;do x.font=`${f}px Cubic`;while(x.measureText(s).width>840&&--f>18);x.fillText(s,540,y)};x.imageSmoothingEnabled=false;x.fillStyle='#2C4058';x.fillRect(0,0,1080,1350);x.fillStyle='#FFFDF4';x.fillRect(60,60,960,1230);x.fillStyle='#2C4058';for(let y=60;y<1290;y+=60){x.fillRect(60,y,18,30);x.fillRect(1002,y,18,30)}
+ x.textAlign='center';T('錢錢雞鐵道',150,48,'#6B5F5A');x.fillStyle='#3B3535';x.fillRect(90,180,900,724);x.drawImage(k,100,190,880,704);T(g.m0==g.m1?`${g.m0} 月`:`${g.m0} 月　→　${g.m1} 月`,1000,68);x.fillStyle='#6B5F5A';for(let i=0;i<22;i++)x.fillRect(110+i*40,1040,22,6);T(`${g.y} 年末列車`,1115,48);T(g.ds,1180,40,'#6B5F5A');T(`乘客：${cfg().name}${PL?`、${mate()}`:''}`,1240,40,'#6B5F5A');
+ const b=await new Promise(r=>c.toBlob(r,'image/png'));if(await saveFile(`${g.y}年末列車.png`,b,'image/png'))toast('車票存好了')}
+function ytEnd(){const g=YT;YT=null;if(g){clearInterval(g.iv);ytHush()}if($('#yad').open)$('#yad').close()}
+function ytNum(y){ytEnd();if(y==yrDue())putCfg({ry:y});if(!$('#rvd').open)$('#rvd').showModal();rvShow('',y)}
+$('#yad').addEventListener('click',e=>{if(e.target==e.currentTarget)e.stopImmediatePropagation()},true);$('#yad').addEventListener('close',()=>{if(!$('#yad').open)ytEnd()});
+Object.assign(LATE,{yrgo(b){const y=+b.dataset.y||yrDue()||+today().slice(0,4),t=today();if(S.some(e=>e.t=='e'&&e.d.startsWith(y+'-')&&e.d<=t))ytShow(y);else ytNum(y)},yap(b){const g=YT;if(!g?.C[g.i].op)return;g.pick=+b.dataset.n;ytGo(g.i+1)},yao(){if(YT?.ph=='go')ytPh('on')},yax(){if(YT?.ph=='on')ytGo(YT.i+1)},yas:ytPhoto,yad(){if(YT)ytNum(YT.y)},yar(){if(YT)ytShow(YT.y)},yaz:ytEnd,yrm(b){$('#rvd').close();SVP='m';ym=b.dataset.m;inC='';tab('stat')},yrc(b){const y=RV.y;$('#rvd').close();SVP='y';SVT='e';SY=y;inC=b.dataset.id;tab('stat')}});
 const L7=LCD($('#l7'),57,34,12);
 function drawRv(){const d=RV,L=L7,p=petState(),k=look(p),t=still?9:(performance.now()-d.t0)/1000,H=SP[k].length;L.clear();if(!d.m)return L.show();
  const jump=!still&&t>1.2?Math.round(Math.abs(Math.sin(t*4))*3):0;if(!still&&t<30||still)for(let i=0;i<14;i++){const y=((still?i*7:t*(6+i%3*2)+i*9)%30)|0;L.dot((i*13+((t*2|0)+i)%2)%57,y,i%2?1:.5)}
