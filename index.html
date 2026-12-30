@@ -4393,9 +4393,9 @@ var cmpG=0;function cmpGift(){try{if(cmpG||mode!='db'||document.body.dataset.v!=
 var ck15G=0;function ck15(){try{if(ck15G||!live||mode!='db'||document.body.dataset.v!='day'||!PL||!PT?.n||!cfg().pet||cfg().ck15||!oldP())return;const me1=nick(),m=mate();if(/恩/.test(me1)||!(/璿/.test(me1)||/恩/.test(m)))return;ck15G=1;setTimeout(()=>{if(cfg().ck15||!cfg().pet){ck15G=0;return}putCfg({ck15:1,pet:{...cfg().pet,cw:(cfg().pet.cw||0)+15}});snd('loot');toast('畢業時不見的餅乾，補你 15 塊！')},4500)}catch(_){}}
 // 一次性：每個玩家補償 99 塊餅乾（12/26 以前就開始記帳的）
 var ckHG=0;function ck100(){try{if(ckHG||!live||mode!='db'||document.body.dataset.v!='day'||!cfg().pet||cfg().ck100||!oldP())return;ckHG=1;setTimeout(()=>{if(cfg().ck100||!cfg().pet||document.body.dataset.v!='day'||$('dialog[open]')||CHO){ckHG=0;return}putCfg({ck100:1,pet:{...cfg().pet,cw:(cfg().pet.cw||0)+99}});snd('loot');okBox({t:'補償禮物',n:'送你 99 塊餅乾！',b:`現在有 ${cook()} 塊`,s:'謝謝你陪牠，也謝謝你幫忙抓問題。'})},7000)}catch(_){}}
-// 每天第一次打開送 5 塊餅乾。早上 5 點以後才算新的一天，幾點起床都領得到；從背景叫回來也算打開
+// 每天第一次打開送 2 塊餅乾。早上 5 點以後才算新的一天，幾點起床都領得到；從背景叫回來也算打開
 // 等雲端資料到了、畫面空下來才送，不會打斷記帳和打怪，也不會跟別的禮物疊在一起
-const MCN=5,MCH=5,mcDue=()=>live&&!late&&mode=='db'&&!!cfg().pet&&(cfg().mc||'')<today()&&new Date().getHours()>=MCH,
+const MCN=2,MCH=5,mcDue=()=>live&&!late&&mode=='db'&&!!cfg().pet&&(cfg().mc||'')<today()&&new Date().getHours()>=MCH,
  mcBusy=()=>document.body.dataset.v!='day'||$('dialog[open]')||CHO||CE||RD||B&&!B.done||CARE||G3||!$('#toast').hidden;
 var mcT=0;function mornCk(){try{if(mcT||!mcDue())return;mcT=setTimeout(async()=>{await isReady;mcT=0;if(document.hidden||!mcDue())return;if(mcBusy()){mcT=setTimeout(()=>{mcT=0;mornCk()},1500);return}
  const P=cfg().pet,full=cook()+MCN>CKM;putCfg({mc:today(),pet:{...P,cw:(P.cw||0)+MCN}});snd('loot');okBox({t:new Date().getHours()<12?'早安！':'你來了！',n:`送你 ${MCN} 塊餅乾`,b:`現在有 ${cook()} 塊`,s:full?`餅乾最多放 ${CKM} 塊，快拿去餵${cfg().name}。`:'明天打開還有。'})},1200)}catch(_){}}
