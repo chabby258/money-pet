@@ -1783,7 +1783,7 @@ const ptAl=()=>Object.values(PL&&PT?.al||{}).filter(g=>g.id&&g.sp).map(g=>({id:g
 const mhAll=()=>({...(PL&&PT?.mh||{}),...(cfg().mh||{})});
 const wedSet=()=>{const s=new Set();for(const v of Object.values(mhAll()))if(v.r=='wed'||v.r=='foe'){s.add(v.a);s.add(v.b)}return s};
 const pairK=(a,b)=>[a,b].sort().join('+');
-const MR_C=1,MR_S=2,MR2='2026-12-23'; // 送餅乾、送點心要花的餅乾；MR2 以後開始的配對用新的算法
+const MR_C=1,MR_S=2,MR2='2026-12-23'; // 送餅乾、送點心要花的餅乾；MR2 以後開始的配對用新的算法；v 5 以後邀請的，要多一點點好感才會結婚（每天都餵、都送普通點心，好朋友約 5%）
 // 相處期間，當天有餵自己的寵物，好感再 +1（記在送禮紀錄裡，鑰匙是 f＋日期）
 const fedMk=()=>{const C=cfg(),m=C.mr,t=today();if(m?.s!='on')return{};const g=C.mg?.id==m.id?{...C.mg.d}:{};if(g['f'+t])return{};g['f'+t]=1;return{mg:{id:m.id,d:g}}};
 // 送過牠什麼、牠喜不喜歡，都會記住
@@ -1793,7 +1793,7 @@ function mrCalc(m){if(!m?.st)return null;const A=myAl().find(g=>g.id==m.a),B=ptA
  const gm=(C.mg?.id==m.id?C.mg.d:C.mh?.[m.id]?.g)||{},gp=(PT?.mg?.id==m.id?PT.mg.d:PT?.mh?.[m.id]?.g)||{};
  const TV=(id,sp)=>n3?[...(TAS[sp]||'__')]:favOf(id);const nw=m.st>=MR2,n3=v>=3,kk=k=>n3?SNC[k]||k:k,gv=(k0,f,x,k=kk(k0))=>!k?0:k=='c'?1:k==f?nw?4:3:k==x?-2:nw?2:1;
  const[fA,hA]=TV(m.a,A.sp),[fB,hB]=TV(m.b,B.sp),D=v>=4?dmOf(A,B,key,gm.fq,gp.fq):null,S=[];for(let i=0;i<8;i++){const d=shift(m.st,i),fm=nw&&gm['f'+d]?1:0,fp=nw&&gp['f'+d]?1:0,g=gv(gm[d],fB,hB)+gv(gp[d],fA,hA)+fm+fp,z=(nw?Math.max(-2,base):base)+g+(h32(key+'e'+i)%3-1)+(D&&i==3?D.p:0);S.push({d,gm:gm[d],gp:gp[d],fm,fp,s:z,b:nw?z>=4?'bh':z<1?'ba':'bq':mrB(z)})}
- const t5=S.slice(0,5).reduce((a,x)=>a+x.s,0),g5=nw?18:8,g8=nw?29:13,ext=t5>=(nw?12:5)&&t5<g5,t8=S.reduce((a,x)=>a+x.s,0),n=ext?8:5,ok=ext?t8>=g8:t5>=g5;
+ const t5=S.slice(0,5).reduce((a,x)=>a+x.s,0),g5=v>=5?19:nw?18:8,g8=v>=5?30:nw?29:13,ext=t5>=(nw?12:5)&&t5<g5,t8=S.reduce((a,x)=>a+x.s,0),n=ext?8:5,ok=ext?t8>=g8:t5>=g5;
  return{A,B,ta,tb,base,key,S,n,kk,n3,v,D,g5,go:ext?g8:g5,end:shift(m.st,n),ext,r:ok?(base<0?'foe':'wed'):'fr',fA,fB,hA,hB}}
 const mrDay=st=>{let i=0;while(i<30&&shift(st,i)<today())i++;return i};
 const mrB=s=>s>=2?'bh':s<0?'ba':'bq';
@@ -1895,7 +1895,7 @@ Object.assign(LATE,{abd(b){const v=abAll().find(x=>x.id==ABS),R=v&&abDays(v);if(
  abo(b){abOpen(b.dataset.id)},abx(){$('#absd').close()},abw(b){const v=abAll().find(x=>x.id==ABS);if(!v)return;$('#absd').scrollTop=0;snd(b.dataset.k=='h'?'loot':'full',1);abPic(v,$('#abcv'),b.dataset.k,$('#absd'))},
  abc(){const v=abAll().find(x=>x.id==ABS);if(!v)return;$('#absd').close();if(hmSet().has(v.id))return toast('牠們在小木屋休息，先去小木屋叫出來');rWant([v.a,v.b]);scrollTo(0,0)}});
 Object.assign(LATE,{mron(){MRP={on:1};paintMr()},mroff(){MRP={};paintMr()},mrpk(b){MRP[b.dataset.w]=b.dataset.id;if(b.dataset.w=='a')delete MRP.b;paintMr()},
- mrinv(){if(!MRP.a||!MRP.b)return;putCfg({mr:{id:today()+'|'+MRP.a+'|'+MRP.b,a:MRP.a,b:MRP.b,t:today(),s:'inv',by:1,v:4}});MRP={};toast(`邀請送出了，等${mate()}同意`);paintMr()},
+ mrinv(){if(!MRP.a||!MRP.b)return;putCfg({mr:{id:today()+'|'+MRP.a+'|'+MRP.b,a:MRP.a,b:MRP.b,t:today(),s:'inv',by:1,v:5}});MRP={};toast(`邀請送出了，等${mate()}同意`);paintMr()},
  mrcan(){putCfg({mr:null});paintMr()},
  mryes(){const p=PT?.mr;if(!p)return;putCfg({mr:{id:p.id,a:p.b,b:p.a,t:p.t,st:today(),s:'on',...(p.v?{v:p.v}:{})}});toast('開始相處了！');paintMr()},
  mrno(){const p=PT?.mr;if(!p)return;putCfg({mr:{id:p.id,s:'no'}});paintMr()},
