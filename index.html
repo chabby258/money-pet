@@ -4824,6 +4824,12 @@ const YTS={food:'我很燙，坐旁邊的小心。',lip:'火車再晃，我也�
  YTA={snack:'food',gift:'love',daily:'shop',fix:'home',phone:'sub',loss:'tax',card:'tax'},ytSay=k=>`「${YTS[YTA[k]||k]||'借過借過，我也要上車。'}」`,
  YW=80,YH=64,YP=50,YR=56,YL=34,L12=LCD($('#l12'),YW,YH,9);
 let YT=null;
+// 火車的聲音：一首歌切成 12 小段，每到一站放一段，最後看整列車的時候從頭放到尾
+const YTU=[[523,659,784,659],[698,880,784],[659,784,1047,988],[880,784],[698,880,1047,880],[784,659,523],[587,698,880,784],[740,784],[1047,988,880,784],[880,698,1047],[988,784,587,988],[1047,1319,1568,2093]];
+YTU.forEach((l,i)=>SND['yt'+(i+1)]=l.map((f,j)=>[f,j==l.length-1?190:95]));
+Object.assign(SND,{yt_w:[[880,70,988],[0,40],[880,70,988],[988,330,932]],yt_c:[[196,20],[0,26],[147,26]],yt_d:[[420,520,98],[0,60],[98,70],[0,90],[98,70]],yt_o:[[196,90],[185,90],[175,90],[165,220]],yt_q:[[2093,45],[0,25],[2093,45],[0,70],[1568,45],[0,25],[1568,45]],yt_all:YTU.flatMap((l,i)=>l.map((f,j)=>[f,j==l.length-1?(i%4==3?300:210):105]))});
+// 上車的叫聲：寵物用牠平常的叫聲，怪獸照圖案各有一個音
+const ytCry=k=>{const q=spIn(k);let n='v_'+q;if(!q){let h=7;for(const c of k)h=(h*31+c.charCodeAt(0))%997;const f=[262,294,330,392,440,523,587,659][h%8];n='yt_m'+h;SND[n]??=[[f,45,f*1.5|0],[0,25],[f*(h%3?1.25:.75)|0,95,f]]}snd(SND[n]?n:'pat',0,1)},ytHush=()=>sCH.forEach(H=>{H.n.forEach(o=>{try{o.stop()}catch(e){}});H.n=[];H.e=0});
 function ytDeck(y){const d=yrData(y),C=[],b=s=>`<b>${s}</b>`,me1=h(cfg().name),host=look(petState()),mk=PL&&PT?look2(PT.pet):'',t=today(),M=k=>SP['m_'+k]?'m_'+k:'m_star',Y=y+'-',cnt=l=>{const c={};l.forEach(e=>{const k=moOf(e);c[k]=(c[k]||0)+1});return Object.entries(c).sort((p,q)=>q[1]-p[1])},
  all=cnt(d.X).filter(([k],i,a)=>a.findIndex(z=>MO[z[0]][0]==MO[k][0])==i),top=all.slice(0,3),f=firstD(),m0=f>Y+'01-01'?+f.slice(5,7):1,m1=d.now?+t.slice(5,7):12,mx=Math.max(...d.ms.slice(m0-1,m1)),used=new Set,cars=[];
  C.push({k:'dep',x:`${me1}：${y} 年末列車要開了！<br>一個月停一站，看看今年誰上了車。`,go:'上車'});
@@ -4848,14 +4854,19 @@ function ytShow(y){const D=ytDeck(y);if(YT)clearInterval(YT.iv);const g=YT={...D
  ytGo(0);if(!still)g.iv=setInterval(()=>{if(YT!=g||!$('#yad').open)return clearInterval(g.iv);if(!document.hidden)ytTick()},45)}
 function ytGo(i){const g=YT,c=g.C[i];g.i=i;if(c.k=='end'&&g.y==yrDue())putCfg({ry:g.y});$$('#yam span').forEach(s=>{const m=+s.dataset.m,l=g.C.slice(0,i+1).filter(x=>x.k=='st').pop()?.m||0;s.className=m<=l?c.k=='st'&&m==l?'on cur':'on':''});ytPh(!still&&(c.k=='st'||c.w)?'go':'on')}
 function ytPh(p){const g=YT,c=g.C[g.i],f=$('#yaf'),B=(a,t,k='',z='')=>`<button class="btn ${k} w" data-a="${a}"${z}>${t}</button>`;g.ph=p;g.t0=performance.now();g.sn=-1;
- if(p=='go'){$('#yax').innerHTML=c.k=='st'?`<b>${c.m} 月站</b><br>哐噹、哐噹……`:c.w;f.className='';f.innerHTML=B('yao','快一點');return}
+ if(p=='go'){ytHush();snd(c.k=='st'?'yt_w':c.k=='tun'?'yt_d':'yt_q');$('#yax').innerHTML=c.k=='st'?`<b>${c.m} 月站</b><br>哐噹、哐噹……`:c.w;f.className='';f.innerHTML=B('yao','快一點');return}
  const o=c.k=='big'&&g.pick!=null?g.C.find(x=>x.op).op[g.pick]:null;$('#yax').innerHTML=(o?`<i>${o.ok?'你猜對了！':'你猜錯了'}</i>`:'')+c.x;
  if(c.op){f.className='yaq';f.innerHTML=c.op.map((o,i)=>B('yap',o.n,'y',` data-n="${i}"`)).join('')}
  else if(c.k=='end'){f.className='yae';f.innerHTML=B('yas','存車票','y')+B('yad','看詳細數字')+B('yar','再搭一次')}
  else{f.className='';const n=g.C[g.i+1];f.innerHTML=B('yax',c.go||(n.k=='st'?'下一站':n.k=='end'?'到站了':'繼續開'),'y')}
- snd({dep:'gin',ask:'ask',tun:'coin',big:o&&!o.ok?'no':'win',all:'yes',end:'gfin'}[c.k]||'ok');if(still)ytTick()}
-function ytTick(){const g=YT,c=g.C[g.i],t=still?9:(performance.now()-g.t0)/1000;if(g.ph=='go'){const n=t*4|0;if(n!=g.sn&&n%4<2)snd('step');g.sn=n;if(t>1.7)return ytPh('on')}
- else if(c.k=='st'&&!still){const n=Math.floor((t-.35)/.55);if(n!=g.sn&&n>=0&&n<c.r.length)snd('jump');g.sn=n}ytDraw(L12,g,c,t)}
+ ytHush();snd({dep:'yt_w',ask:'ask',tun:still?'coin':'cn',big:o&&!o.ok?'no':'win',all:'yt_all',end:'gfin'}[c.k]||'yt'+c.m);if(c.bo)snd('yt_o',1);if(still)ytTick()}
+function ytTick(){const g=YT,c=g.C[g.i],t=still?9:(performance.now()-g.t0)/1000;if(g.ph=='go'){
+  // 哐噹：中間開最快，快到站就慢下來
+  const z=t/1.7,n=c.k=='st'?(z*z*(3-2*z)*9)|0:-1;if(n>g.sn&&t>.55&&t<1.6)snd('yt_c',0,1);g.sn=n;if(t>1.7)return ytPh('on')}
+ else if(!still){let n=g.sn;
+  if(c.k=='st'){n=Math.floor((t-.35)/.275);if(n!=g.sn&&n>=0&&n<c.r.length*2)n%2?ytCry(c.r[n>>1]):snd('jump',0,1)}
+  else if(c.k=='tun'){n=Math.min(12,t/1.4*12|0);if(n!=g.sn)n<12?snd('cn'):snd('coin')}
+  else if(c.k=='all'){n=t*4|0;if(n!=g.sn&&t<6&&n%2)snd('yt_c',0,1)}g.sn=n}ytDraw(L12,g,c,t)}
 // 每個月的風景，x 是整片往左右移多少
 function ytSky(L,m,x,n){const D=(a,b,v)=>{a=Math.round(a);if(a>=x&&a<x+YW)L.dot(a,b,v)},S=(k,a,b,o)=>L.sp(k,Math.round(x+a),b,o),fall=(k,f)=>{for(let i=0;i<k;i++)f(x+((i*23+(i%3-1)*n*4)%YW+YW)%YW,((n*(f.v||8)+i*13)%46)|0,i)};
  for(let i=0;i<YW;i++){const y=38-Math.round(cSin((i+m*20)/11)*3+cSin((i+m*7)/5)*1.5);D(x+i,y,.3);if(i%3==0)D(x+i,y+4,.18)}
@@ -4903,7 +4914,7 @@ async function ytPhoto(){const g=YT;if(!g)return;const k=document.createElement(
  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),T=(s,y,z,o='#3B3535')=>{let f=z;x.fillStyle=o;do x.font=`${f}px Cubic`;while(x.measureText(s).width>840&&--f>18);x.fillText(s,540,y)};x.imageSmoothingEnabled=false;x.fillStyle='#2C4058';x.fillRect(0,0,1080,1350);x.fillStyle='#FFFDF4';x.fillRect(60,60,960,1230);x.fillStyle='#2C4058';for(let y=60;y<1290;y+=60){x.fillRect(60,y,18,30);x.fillRect(1002,y,18,30)}
  x.textAlign='center';T('錢錢雞鐵道',150,48,'#6B5F5A');x.fillStyle='#3B3535';x.fillRect(90,180,900,724);x.drawImage(k,100,190,880,704);T(g.m0==g.m1?`${g.m0} 月`:`${g.m0} 月　→　${g.m1} 月`,1000,68);x.fillStyle='#6B5F5A';for(let i=0;i<22;i++)x.fillRect(110+i*40,1040,22,6);T(`${g.y} 年末列車`,1115,48);T(g.ds,1180,40,'#6B5F5A');T(`乘客：${cfg().name}${PL?`、${mate()}`:''}`,1240,40,'#6B5F5A');
  const b=await new Promise(r=>c.toBlob(r,'image/png'));if(await saveFile(`${g.y}年末列車.png`,b,'image/png'))toast('車票存好了')}
-function ytEnd(){const g=YT;YT=null;if(g)clearInterval(g.iv);if($('#yad').open)$('#yad').close()}
+function ytEnd(){const g=YT;YT=null;if(g){clearInterval(g.iv);ytHush()}if($('#yad').open)$('#yad').close()}
 function ytNum(y){ytEnd();if(y==yrDue())putCfg({ry:y});if(!$('#rvd').open)$('#rvd').showModal();rvShow('',y)}
 $('#yad').addEventListener('click',e=>{if(e.target==e.currentTarget)e.stopImmediatePropagation()},true);$('#yad').addEventListener('close',()=>{if(!$('#yad').open)ytEnd()});
 Object.assign(LATE,{yrgo(b){const y=+b.dataset.y||yrDue()||+today().slice(0,4),t=today();if(S.some(e=>e.t=='e'&&e.d.startsWith(y+'-')&&e.d<=t))ytShow(y);else ytNum(y)},yap(b){const g=YT;if(!g?.C[g.i].op)return;g.pick=+b.dataset.n;ytGo(g.i+1)},yao(){if(YT?.ph=='go')ytPh('on')},yax(){if(YT?.ph=='on')ytGo(YT.i+1)},yas:ytPhoto,yad(){if(YT)ytNum(YT.y)},yar(){if(YT)ytShow(YT.y)},yaz:ytEnd,yrm(b){$('#rvd').close();SVP='m';ym=b.dataset.m;inC='';tab('stat')},yrc(b){const y=RV.y;$('#rvd').close();SVP='y';SVT='e';SY=y;inC=b.dataset.id;tab('stat')}});
