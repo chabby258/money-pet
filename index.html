@@ -4835,7 +4835,7 @@ function ytDeck(y){const d=yrData(y),C=[],b=s=>`<b>${s}</b>`,me1=h(cfg().name),h
   if(we.length)l.push(b(`${h(we[0].na||'牠')} ♡ ${h(we[0].nb||'牠')}`)+(we.length>1?` 等 ${we.length} 對`:'')+'在這站結婚');
   if(bo)l.push(`大魔王${b(MB[m][0])}被打倒，在後面哭`);
   if(d.big&&d.big.d.startsWith(p)&&l.length<2)l.push(`今年最大一筆：${h(d.big.n||catOf(d.big).n)} ${$$$(d.big.a)}`);
-  if(w){r.push(M(w[0]));if(l.length<2)l.push(`${b(MO[w[0]][0])}${used.has(MO[w[0]][0])?'又上車了':'上車'}，這個月來了 ${w[1]} 次`);if(l.length<2&&!used.has(MO[w[0]][0]))l.push(ytSay(w[0]));used.add(MO[w[0]][0])}
+  if(w){r.push(M(w[0]));if(l.length<2)l.push(`${b(MO[w[0]][0])}${used.has(MO[w[0]][0])?'又上車':'上車'}，這個月來了 ${w[1]} 次`);if(l.length<2&&!used.has(MO[w[0]][0]))l.push(ytSay(w[0]));used.add(MO[w[0]][0])}
   cars.push(r);C.push({k:'st',m,r,bo,x:(v?`花了 ${b($$$(v))}${v==mx&&m1>m0?'，今年最高的一站':''}`:'這一站沒有花錢，風景很好')+l.slice(0,2).map(s=>'<br>'+s).join('')})}
  C.push({k:'tun',w:'過山洞了，好黑……',o:d.o,x:`${d.now?'到現在':'一整年'}一共花了 ${b($$$(d.o))}${d.i?`<br>賺了 ${$$$(d.i)}，${d.i>=d.o?`留下 ${b($$$(d.i-d.o))}`:`多花了 ${$$$(d.o-d.i)}`}`:''}<br>山洞出口到了，深呼吸。`});
  if(top.length)C.push({k:'big',w:'查票！最常搭這班車的是……',m:M(top[0][0]),x:`${b(MO[top[0][0]][0])}，今年來了 ${b(d.mon[1][0]+' 次')}<br>${ytSay(top[0][0])}`});
