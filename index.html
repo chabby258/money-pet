@@ -817,8 +817,8 @@ const FCS={beard:'KKKKK/KKoKK/KKKKK/.KKK.',curl:'K.K.K/KKKKK/.K.K.'};
 function face(k,[l,r,y,md=0],body,big=r-l>4&&!(r-l<7&&body?.[0]?.length<14),sm,dk){const[,ty,S0,S1]=FCE[k],R=big&&S1?S1:S0,P=[],put=(m,x,y)=>P.push([m,x,y]),cx=(l+r)>>1,rev=m=>m.split('/').map(q=>[...q].reverse().join('')).join('/'),
  ext=j=>{const q=body?.[j];return q?[q.search(/[Kh]/),Math.max(q.lastIndexOf('K'),q.lastIndexOf('h'))]:[l-5,r+5]},strap=(j,a,b)=>{const[x0,x1]=ext(j);if(a>x0)put('K'.repeat(a-x0),x0,j);if(x1>b)put('K'.repeat(x1-b),b+1,j)},
  bridge=(w,j)=>{const x=l+(w>>1)+1,n=r-l-w;if(n>0)put('K'.repeat(n),x,j)};
- if(sm&&FCS[k]&&sm.length==4&&typeof sm[3]=='boolean'){const[x,e,r,z]=sm;P.push(shlO(x,e,r));put(k=='curl'?'KK.KK':z?'KKKKK/KKoKK/.KKK.':'.KKK./KKoKK',x+2,k=='curl'||z?r-1:r-2)}
- else if(sm&&typeof sm[3]=='boolean'&&/^(paci|duck|gum)$/.test(k)){const[x,e,r,z]=sm;if(k=='gum'){put('KKKKK',x+4,r-2);put('.KKK./KohoK/KoooK/KoooK/.KKK.',x+9,r-4)}else{P.push(shlO(x,e,r));put(k=='duck'?'.KKK./KoooK/KKKKK':'.KKK./.KoK.',x+2,z?r-1:r-2)}}
+ if(sm&&FCS[k]&&sm.length==4&&typeof sm[3]=='boolean'){const[x,e,r,z]=sm;P.push(shlO(x,e,r,body));put(k=='curl'?'KK.KK':z?'KKKKK/KKoKK/.KKK.':'.KKK./KKoKK',x+2,k=='curl'||z?r-1:r-2)}
+ else if(sm&&typeof sm[3]=='boolean'&&/^(paci|duck|gum)$/.test(k)){const[x,e,r,z]=sm;if(k=='gum'){put('KKKKK',x+4,r-2);put('.KKK./KohoK/KoooK/KoooK/.KKK.',x+9,r-4)}else{P.push(shlO(x,e,r,body));put(k=='duck'?'.KKK./KoooK/KKKKK':'.KKK./.KoK.',x+2,z?r-1:r-2)}}
  else if(sm&&FCS[k]){const[x,,t,n0]=sm,e0=y+(body[y]?.[l]=='K'?0:1),c=k=='curl',j=t+(t-e0<2&&c?1:0),n=c?j+3>=body.length?2:3:n0,z=0;for(let i=e0+1;i<j+n;i++)for(let q=l-z;q<=r+z;q++)if((q>=l&&q<=r||i>=j&&/[Kh]/.test(body[i]?.[q<l?q-1:q+1]||''))&&/[Kh]/.test(body[i]?.[q]||''))put('o',q,i);put(!c&&n<4?'KKKKK/KKoKK/.KKK.':n<3?'K.K.K/KKKKK':FCS[k],x,j)}
  else if(dk&&k=='patch'){put('ooooo/ooooo/ooooo',l,y-1);put('KKKK/KKKK/.KK.',l,y-1);for(let i=l+4,j=y-2;j>=0&&!/[Kh]/.test(body[j]?.[i]||'K');i++,j--)put('K',i,j);put('h',l-1,y)}
  else if(dk&&k=='rose')put('.....ooooo/.....oKKKo/KKKKKKKhKo/..K..oKKKo/.....ooooo',cx-2,y+md+1);
@@ -1015,8 +1015,8 @@ const MSK={c_dot:[3,5,6,4],c_stripe:[3,5,6,4,1],c_star:[3,5,4,3],c_bolt:[5,5,5,3
  a_dot:[3,7,6,4],a_stripe:[4,7,6,4,1],a_star:[3,7,5,4],a_bolt:[14,5,4,4,1],a_peng:[6,7,8,4],a_boo:[3,7,5,4,2],a_frog:[3,7,4,4,2],a_capy:[5,9,6,5],a_budgie:[3,7,5,4],a_tit:[2,7,5,4],a_x1:[4,7,8,4],a_x2:[5,7,6,4,2],a_x3:[10,6,8,4],a_x4:[5,7,6,5,2],a_x5:[6,7,10,4],a_x6:[4,7,7,4,2],a_x7:[3,7,5,4,1],a_x8:[5,9,6,5,2],a_x9:[4,7,8,4],a_x10:[4,7,5,5,2],a_x11:[3,7,7,4],a_x12:[5,7,6,5,2],a_x13:[5,7,8,4],a_x14:[2,7,6,4]},
  // 剛孵出來的：蛋殼要看得到。回傳 [眼睛在第幾列, 蛋殼邊緣第幾列, 臉太短]
  shl=(t,hb)=>{const y=(EYE[t]||EYE.n)[2],r=hb.findIndex((l,i)=>i>y&&/KKKKKKKKK/.test(l)&&/K.K.K.K.K/.test(hb[i+1]||'')),x=hb[r].indexOf('KKKKKKKKK'),e=hb.findIndex((l,i)=>i>=y&&l[x+4]!='K'&&(l[x+2]=='K'||l[x+3]=='K'));return[x,e,r,/_x(1|4|6|13|14)$/.test(t)]},
- shlO=(x,e,r)=>[Array(r-e-1).fill('ooooooo').join('/'),x+1,e+1],
- mskOn=(t,s,hb)=>{if(s==1){const[x,e,r,z]=shl(t,hb),y=z?r-1:e+1;return[shlO(x,e,r),...(t=='n_x9'?[['o',x+4,e]]:[]),['h.....h',x+1,y],z?['.KKK./KhhhK/.KKK.',x+2,y]:['.KKK./'+Array(r-e-2).fill('KhhhK').join('/'),x+2,y]]}
+ /* 擦掉原本的嘴巴，臉兩邊的線要留著 */shlO=(x,e,r,hb)=>[hb.slice(e+1,r).map(l=>[1,2,3,4,5,6,7].map(i=>(i==1||i==7)&&l[x+i]=='K'?'.':'o').join('')).join('/'),x+1,e+1],
+ mskOn=(t,s,hb)=>{if(s==1){const[x,e,r,z]=shl(t,hb),y=z?r-1:e+1;return[shlO(x,e,r,hb),...(t=='n_x9'?[['o',x+4,e]]:[]),[[1,7].map(i=>hb[y][x+i]=='K'?'.':'h').join('.....'),x+1,y],z?['.KKK./KhhhK/.KKK.',x+2,y]:['.KKK./'+Array(r-e-2).fill('KhhhK').join('/'),x+2,y]]}
   const[l,r,y0]=EYE[t]||EYE.n,ey=y0+(t=='c_x13'?1:t=='a_bolt'?-1:0),[x,w,y,n,e=0]=MSK[t],P=[],at=(i,j)=>(hb[j]||'')[i]||' ',p=t=='a_x5'?2:t=='c_star'?-1:1;
   // 先擦掉原本的嘴巴和腮紅
   for(let j=ey+(/capy/.test(t)&&s>1?0:1);j<y+n;j++)for(let i=l-2;i<=r+2;i++){const c=at(i,j);if(c=='h'||c=='K'&&i>=l+p&&i<=r-p)P.push(['o',i,j])}
