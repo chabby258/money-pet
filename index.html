@@ -488,6 +488,7 @@ plane:'.....KK...../....KWWK..../....KTTK..../....KWWK..../..KKKWWKKK../.KWWWWWW
 sport:'.KK......KK./.KCK....KCK./KKCK....KCKK/KCCK....KCCK/KCCKKKKKKCCK/KCCGGGGGGCCK/KCCKKKKKKCCK/KCCK....KCCK/KKCK....KCKK/.KCK....KCK./.KK......KK.',
 beauty:'...KKKKK..Y./..KQQQQQKYYY/.KQWWQQQQKY./.KQWQQQQQK../.KQQQQQQQK../.KQQQQQQQK../..KQQQQQK.Y./...KKKKK.YYY/....KTK...Y./....KTK...../....KTK...../....KKK.....',
 loss:'KK........../KWK........./KWRK......../KWKRK...KK../KWWKRK.KRRK./KWWWKRKRKKRK/KWWWWKRK.KRK/KWWWWWK.K.RK/KWWWWWWWKRRR/KWWWWWWWWKR./KKKKKKKKKKKK',
+gain:'........KK.../.......KRRK../......KRRRRK./.....KRRRRRRK/.KKK.KKKRRKKK/KYYYK..KRRK../KKKKK..KRRK../KYYYK..KRRK../KKKKK..KRRK../KYYYK..KRRK../.KKK...KKKK..',
 card:'KKKKKKKKKKKK/KCCCCCCCCCCK/KKKKKKKKKKKK/KKKKKKKKKKKK/KCCCCCCCCCCK/KCYYCCCCCCCK/KCYYCCCWWWCK/KCCCCCCCCCCK/KKKKKKKKKKKK',
 cash:'....KK..KK../...KYYKKYYK./...KYYYYYYK./....KKKKKK../...KBBBBBBK./..KBBBYYBBBK/..KBBYYYYBBK/..KBBBYYBBBK/..KBBBBBBBBK/...KKKKKKKK.',
 bank:'.....KK...../...KKTTKK.../.KKTTTTTTKK./KTTTTTTTTTTK/KKKKKKKKKKKK/.KWWKWWKWWK./.KWWKWWKWWK./.KWWKWWKWWK./.KWWKWWKWWK./KKKKKKKKKKKK/KTTTTTTTTTTK/KKKKKKKKKKKK',
@@ -1611,7 +1612,7 @@ const $$$=n=>(n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US');
 const WK='日一二三四五六';
 /* ---------- 分類 ---------- */
 const CATS=[['food','飲食','food'],['lip','美妝美髮','lip'],['furni','家具家電','sofa'],['play','娛樂','gacha'],['trip','國旅','trip'],['cloth','服飾包包','shop'],['daily','生活購物','bagg'],['bus','交通','bus'],['car','汽機車','car'],['home','房租雜費','home'],['power','水電網路','power'],['gift','交際','gift'],['game','線上遊戲','play'],['sport','運動','sport'],['med','醫療保健','med'],['beauty','醫美','beauty'],['abroad','出國','plane'],['insure','保險','insure'],['tax','稅金','tax'],['loss','投資賠錢','loss',1],['book','學習','book'],['filial','孝親紅包','redbag'],['fan','追星','fan'],['sub','訂閱','sub'],['star','其他','star'],['love','約會','heart',1],['snack','點心','snack',1],['shop','購物','bagg',1],['phone','電話網路','phone',1]].map(([id,n,i,off])=>({id,i,n,t:'e',off}))
-.concat([['pay','薪水'],['coin','獎金'],['pencil','兼差'],['bull','股利','in-stock'],['bank','利息','in-int'],['card','刷卡回饋','in-back'],['star','其他收入']].map(([i,n,id])=>({id:id||'in-'+i,i,n,t:'i'})));
+.concat([['pay','薪水'],['coin','獎金'],['pencil','兼差'],['bull','股利','in-stock'],['gain','投資利得'],['bank','利息','in-int'],['card','刷卡回饋','in-back'],['star','其他收入']].map(([i,n,id])=>({id:id||'in-'+i,i,n,t:'i'})));
 const PAYS=['現金','信用卡','行動支付','悠遊卡','轉帳'];
 const TONE=['c','t','y'];
 /* 舊分類併進新分類，原本的名字留在備註 */
