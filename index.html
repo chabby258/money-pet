@@ -1818,10 +1818,12 @@ const psEnd=(v,n)=>psOf({id:v.a,sp:v.sa||spById(v.a),name:v.na||'牠'},{id:v.b,s
 // 每一對的劇本在 drama.js，MR 的 v 是 4 以後的配對才用。第 3 天兩個人各自幫自己的寵物選（存在自己的送禮紀錄，鑰匙是 fq，值是 0 或 1），第 4 天才一起看到；沒選的寵物自己決定
 const DMP={3:5,1:2,'-1':-2,'-2':-4},DMT={3:'選得超合拍，愛心加很多！',1:'選得不錯，愛心加了一點',"-1":'有點不合拍，愛心少了一點',"-2":'唉呀，完全沒對上，愛心少了一些'};
 function dmOf(A,B,key,qa,qb){const P=psOf(A,B),O=window.PSO,l=P&&window.PST?.[O[P.a.sp]+O[P.b.sp]]?.split('|');if(!l||l.length!=12)return null;
- const t=s=>s.replace(/[AB]/g,c=>(c=='A'?P.a:P.b).name),au=g=>h32(key+g.id+trOf(g)[0]+'q')%2,me=P.a.id==A.id,k=(q,g)=>q===0||q===1?q:au(g),ka=me?k(qa,A):k(qb,B),kb=me?k(qb,B):k(qa,A),o=l[6+ka*2+kb],n=parseInt(o);
- return{P,t,sc:l[0],q:me?[l[4],l[5]]:[l[5],l[4]],k:me?[ka,kb]:[kb,ka],on:[qa,qb].map(q=>q===0||q===1),n,p:DMP[n]||0,d:[l[1],l[2],l[3],o.slice(2),l[10]],e:t(l[11])}}
-// 第 i 天的故事，用 ＞ 隔開留到明天的那句。多出來的 3 天先把第 5 天的故事說完，再曖昧一天
-const dmDay=(R,i)=>{const D=R.D,t=i<5?D.t(D.d[i]):i==5?D.e:D.P.t(i==6?5:{bh:0,bq:2,ba:3}[R.S[i].b]);return t.split('＞')};
+ const t=s=>s.replace(/[AB]/g,c=>(c=='A'?P.a:P.b).name),au=g=>h32(key+g.id+trOf(g)[0]+'q')%2,me=P.a.id==A.id,k=(q,g)=>q===0||q===1?q:au(g),ka=me?k(qa,A):k(qb,B),kb=me?k(qb,B):k(qa,A),o=l[6+ka*2+kb],n=parseInt(o),x=window.PSB?.[O[P.a.sp]+O[P.b.sp]]?.split('|'),ok=x?.length==9;
+ return{P,t,x:ok&&x.map(t),sc:l[0],q:me?[l[4],l[5]]:[l[5],l[4]],k:me?[ka,kb]:[kb,ka],on:[qa,qb].map(q=>q===0||q===1),n,p:DMP[n]||0,d:[l[1],l[2],l[3],o.slice(2),(ok?x[ka*2+kb]:'')+l[10]],e:t(l[11])}}
+// 結局：收尾（多三天的日記已經看過了）＋接過去的那句＋story.js 的結局。好朋友的那句直接換掉
+const dmEnd=(R,r,z)=>{const D=R?.D,x=D?.x;return D?(R.ext?'':D.e+'\n')+(x?r=='fr'?x[8]:x[r=='foe'?7:6]+'\n'+z:z):z};
+// 第 i 天的故事，用 ＞ 隔開留到明天的那句。x 是把故事接起來的句子（drama.js 的 PSB）：第 5 天先接第 4 天的結果。多出來的 3 天先把第 5 天的故事說完，再兩天接到結局
+const dmDay=(R,i)=>{const D=R.D,t=i<5?D.t(D.d[i]):i==5?D.e:i>5&&D.x?D.x[i-2]:D.P.t(i==6?5:{bh:0,bq:2,ba:3}[R.S[i].b]);return t.split('＞')};
 // 今天輪到自己幫寵物選、還沒選的話，給牠的名字（首頁和「一起養」那頁的提醒）
 const dmTodo=()=>{const C=cfg(),m=C.mr;if(!PL||!live||m?.s!='on'||today()!=shift(m.st,2)||C.mg?.id==m.id&&C.mg.d?.fq!=null)return'';const R=mrCalc(m);return R?.D?R.A.name:''};
 const dmPk=(D,j)=>D.t(D.q[j].split('~')[1+D.k[j]]);
@@ -1856,7 +1858,7 @@ const stOK=()=>!!(window.PSO&&window.WS&&window.PST)||document.readyState=='comp
 function mrSync(){if(mrq||!PL||mode!='db'||late||!stOK())return;const m=cfg().mr,pm=PT?.mr,t=today();
  if(m?.s=='inv'){if(t>shift(m.t,3)){mrq=1;putCfg({mr:null});toast(`${mate()} 3 天沒回，邀請取消了`)}else if(pm?.id==m.id&&pm.s=='on'){mrq=1;putCfg({mr:{...m,s:'on',st:pm.st}})}else if(pm?.id==m.id&&pm.s=='no'){mrq=1;putCfg({mr:null});toast(`${mate()}說再想想`)}}
  else if(m?.s=='on'){const R=mrCalc(m);if(R&&t>=R.end&&(R.v<4||window.PST&&window.PSP)){mrq=1;const C=cfg();putCfg({mr:null,mg:null,mh:{...(C.mh||{}),[m.id]:{a:m.a,b:m.b,r:R.r,g:C.mg?.id==m.id?C.mg.d:{},e:t,st:m.st,v:m.v||PT?.mr?.id==m.id&&PT.mr.v||0,na:R.A.name,nb:R.B.name,sa:R.A.sp,sb:R.B.sp}}});
-  if(R.r=='fr')okBox({t:'變成好朋友了',n:`${R.A.name}和${R.B.name}比較適合當朋友，拿到一枚友情徽章！可以再幫牠們找別的對象。`,b:(R.D&&!R.ext?R.D.e+'\n':'')+(psOf(R.A,R.B)?.t(8)||'')});else setTimeout(famCheck,600)}}
+  if(R.r=='fr')okBox({t:'變成好朋友了',n:`${R.A.name}和${R.B.name}比較適合當朋友，拿到一枚友情徽章！可以再幫牠們找別的對象。`,b:dmEnd(R,'fr',psOf(R.A,R.B)?.t(8)||'')});else setTimeout(famCheck,600)}}
  setTimeout(()=>mrq=0,1500)}
 function paintMr(){const c=$('#mrC');if(!c)return;c.hidden=!PL;if(!PL)return;mrSync();const C=cfg(),m=C.mr?.s=='no'?null:C.mr,pm=PT?.mr,t=today(),wd2=wedSet(),fk=new Set(Object.values(mhAll()).map(v=>pairK(v.a,v.b)));let ht='<div class="bt"><h3 style="padding:0">牧場配對</h3><span>'+cook()+' 塊餅乾</span></div>';
  const inv=!m&&pm?.s=='inv'&&pm.by&&t<=shift(pm.t,3)?pm:null;
@@ -1887,7 +1889,7 @@ function abAll(){const M=cfg().mh||{},P=PL&&PT?.mh||{},me=new Set(myAl().map(g=>
 // 5 天的日記是算出來的。以前結束的沒有存開始那天：從邀請那天、結束那天、結局倒推，對得起來才用
 function abDays(v){const go=(st,x)=>{const R=mrCalc({id:v.id,a:v.a,b:v.b,st,v:x});return R&&{...R,past:1}};if(v.st)return go(v.st,v.v);const t=v.id.split('|')[0],gs_=[cfg().mh?.[v.id],PT?.mh?.[v.id]].flatMap(z=>Object.keys(z?.g||{}).map(d=>d.replace('f','')));
  for(const x of[3,0])for(const n of[5,8]){const st=shift(v.e,-n);if(st<t||st>shift(t,3)||gs_.some(d=>d<st||d>=v.e))continue;const R=go(st,x);if(R&&R.n==n&&R.r==v.r)return R}return null}
-const abTx=v=>{const R=v.v>=4&&abDays(v),z=psEnd(v,v.r=='fr'?8:v.r=='foe'?7:6);return R?.D&&!R.ext?R.D.e+'\n'+z:z};
+const abTx=v=>{const R=v.v>=4&&abDays(v),z=psEnd(v,v.r=='fr'?8:v.r=='foe'?7:6);return dmEnd(R,v.r,z)};
 function abPic(v,cv,kind,dg){const ka=abK(v.a),kb=abK(v.b),f=mrFam().find(z=>z.id==v.id);cv.setAttribute('aria-label',`${v.na}和${v.nb}`);if(f){const o=v.a==f.a?[ka,kb]:[kb,ka];if(wdPlay(f,kind||'w',...o,cv,dg,!kind))return}
  const L=LCD(cv,66,44,6);L.clear();if(SP[ka])L.sp(ka,30-wd(ka),42-SP[ka].length);if(SP[kb])L.sp(kb,36,42-SP[kb].length,{flip:1});L.sp(v.r=='fr'?'bfr':'bh',v.r=='fr'?30:31,3);L.line(0,42,65,42);L.show()}
 // 全家把戲：學會的可以表演，下一個可以學，再下一個要等
