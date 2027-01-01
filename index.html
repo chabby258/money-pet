@@ -2245,7 +2245,7 @@ const CT0=1.25,CT1=1.1,ctBig=([a,b])=>cw_(a)*ch_(a)>=cw_(b)*ch_(b)?0:1,ctAt=o=>[
 function ctNew(k,os,e=0){const w=R.a.filter(o=>!os.includes(o)&&!o.stay).sort((a,b)=>rKey(a)<rKey(b)?-1:1),n=w.length;return{k,X:CTA[k],os,t0:performance.now()-e,i:0,w,fr:new Map(R.a.map(o=>[o,ctAt(o)])),sx:w.map((o,i)=>i>3?[9,67][i%2]:n<2?12:n<3?[12,64][i]:76*(i+.5)/Math.min(4,n))}}
 /* 兩支手機演同一場：按的人把「哪一招~幾點開始~哪一家」傳過去，對方從同一個時間點接著演。
    晚進牧場、中途離開再回來，也是從演到一半的地方接上。兩個人同時按，就演先按的那一場 */
-const ctFam=k=>/^(rope|circle|pile)$/.test(k),ctMs=k=>still?3200:(CT0+CTA[k].s+CT1)*1000;let ctL=null,ctP_=null,ctZ=0,ctJ=0;
+const ctFam=k=>/^(rope|circle|pile)$/.test(k),ctAll=k=>(CT0+CTA[k].s+CT1)*1000,ctMs=k=>still?3200:ctAll(k);let ctL=null,ctP_=null,ctZ=0,ctJ=0;
 // 誰上場：雙人技是按的人那隻在前面；一家人是爸媽照編號排，兩邊才會一樣
 function ctWho(k,f,mine){if(!ctFam(k))return mine?['me','q']:['q','me'];const z=mrFam().find(z=>ctH(z.id)==f);return z?[z.a,z.b].sort().concat('bb'+z.id,'bc'+z.id):[]}
 // 家的編號很長，傳短的就好
@@ -2253,7 +2253,9 @@ const ctH=id=>cHash(String(id)).toString(36),ctCast=ids=>ids.map(i=>R.a.find(o=>
 // 誰先按：時間一樣就看帳號，兩邊算出來才會一樣
 const ctBf=(a,b)=>a.T-b.T||(!a.mine==!b.mine?0:(a.mine?me:PL)<(b.mine?me:PL)?-1:1);
 function ctRead(e,mine){const[k,t,f]=String(e?.s||'').split('~'),T=parseInt(t,36);return e?.k=='ct'&&Object.hasOwn(CTA,k)&&T?{k,T,f:f||'',mine}:null}
-function ctGo(k,f){if(!R.a||R.pl||GMq)return;ctJoin();if(R.ct)return toast('等一下，還在表演');const c={k,f:f?ctH(f):'',T:sNow(),mine:1};if(!ctRun(c,0))return toast('牠們要都在牧場上才能表演');ctL=c;
+function ctGo(k,f){if(!R.a||R.pl||GMq)return;ctJoin();
+ // 自己關了動畫，一下就演完；對方那邊還在演，這時候再按的對方會看不到，所以一起等
+ if(R.ct||still&&[ctL,ctP_].some(c=>c&&Math.abs(sNow()-c.T)<ctAll(c.k)-700))return toast('等一下，還在表演');const c={k,f:f?ctH(f):'',T:sNow(),mine:1};if(!ctRun(c,0))return toast('牠們要都在牧場上才能表演');ctL=c;
  gs({pz:{i:Date.now().toString(36)+Math.random().toString(36).slice(2,4),k:'ct',b:'m',f:null,s:[k,c.T.toString(36),c.f].join('~')}});return true}
 // e：已經演了幾毫秒；ctZ：上一場演完的時間，在那之前按的都不再演
 function ctRun(c,e){const{k}=c,ids=ctWho(k,c.f,c.mine);if(R.ct)ctEnd();ctJ=1;try{setRanch();rWant(ids)}finally{ctJ=0}const os=ctCast(ids);if(os.length<(ctFam(k)?3:2))return;
