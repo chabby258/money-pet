@@ -1852,7 +1852,7 @@ let dmK='';const dmCv=document.createElement('canvas'),dmC2=document.createEleme
 function dmPlay(R,i,cv){const W=window.WS,ks=[R.A,R.B].map(g=>abK(g.id)),P=R.D?.P;if(!W||!P||!ks.every(k=>SP[k]))return cv.remove();cv.setAttribute('aria-label',`${R.A.name}和${R.B.name}第 ${i+1} 天`);const o=W.parse(dmSc(R,i)),L=LCD(cv,W.W,W.H,6),m=P.a.id==R.A.id,act={A:ks[m?0:1],B:ks[m?1:0]},t0=performance.now(),T=o.n*W.PH+W.HOLD;clearInterval(cv.t);
  const go=t=>{L.clear();W.draw(L,SP,o,act,t,shutE);L.show()};if(still||calm)return go(T-.1);go(0);cv.t=setInterval(()=>{if(!cv.isConnected){cv.t=0;return clearInterval(+cv.q)}if(cv.offsetParent&&!document.hidden)go((performance.now()-t0)/1000%T)},100);cv.q=cv.t}
 function psDay(R,i){const P=psOf(R.A,R.B);if(!P||R.S[i].d<PSD)return null;const k=R.key+R.S[0].d,xd=5+h32(k+'x')%3;let t='';const u={},us=new Set();for(let j=0;j<=i;j++){if(R.S[j].d<PSD||j==xd)continue;const m=R.S[j].b,q=u[m]??=[...(m=='bh'?[...psQ(k+m,[0,1]),2]:m=='bq'?[2]:[3]).map(P.t),...psQ(k+'g'+m,DY[m]).map(z=>z.replace(/\{([AB])\}/g,(_,c)=>(c=='A'?P.a:P.b).name))];do t=q.shift()||'';while(t&&us.has(t));us.add(t)}
- const hb=(p,n)=>{const l=(window.PSH?.[window.PSO[p.sp]]||'').split('|');return l[1]?psQ(k+p.id,l)[n%l.length].replace('X',()=>p.name):''},o=[i==xd?P.t(5):t],X=[P.a,P.b],T=p=>trOf(p);
+ const hb=(p,n)=>{const l=(window.PSH?.[window.PSO[p.sp]]||'').split('|'),sm=P.a.sp==P.b.sp;/* 兩隻同一種動物，習慣也一樣：排在一起輪流用，不然不同天會看到同一句 */return l[1]?psQ(k+(sm?'h':p.id),l)[(sm?i:n)%l.length].replace('X',()=>p.name):''},o=[i==xd?P.t(5):t],X=[P.a,P.b],T=p=>trOf(p);
  if(i<4){const p=X[i%2],q=X[1-i%2];o.push(i>1&&T(p)[0]==T(p)[1]?'':HTX[T(p)[i>>1]].replace('{X}',()=>p.name),hb(q,i>>1))}else o.push(hb(X[i%2],i>>1));return o.filter(Boolean)}
 function mrDiary(R,i){const x=R.S[i],sw=h32(R.key+'w'+i)%2,a=sw?R.B.name:R.A.name,b=sw?R.A.name:R.B.name,l=DY[x.b],o=[l[h32(R.key+'d'+i)%l.length].replaceAll('{A}',a).replaceAll('{B}',b)];
  const P=i%2?R.B:R.A,t=(i%2?R.tb:R.ta)[(i>>1)%2];o.push(HTX[t].replace('{X}',P.name));const ps=psDay(R,i);if(ps)o.splice(0,2,...ps);if(x.b=='bh'&&!R.past){const dz=rdNow();if(dz.includes('rd_swing')||dz.includes('rd_slide'))o.push(`兩隻一起去${dz.includes('rd_swing')?'盪鞦韆':'溜滑梯'}`);if(dz.includes('rd_fire'))o.push('晚上兩隻一起圍著營火取暖')}
@@ -2245,7 +2245,7 @@ const CT0=1.25,CT1=1.1,ctBig=([a,b])=>cw_(a)*ch_(a)>=cw_(b)*ch_(b)?0:1,ctAt=o=>[
 function ctNew(k,os,e=0){const w=R.a.filter(o=>!os.includes(o)&&!o.stay).sort((a,b)=>rKey(a)<rKey(b)?-1:1),n=w.length;return{k,X:CTA[k],os,t0:performance.now()-e,i:0,w,fr:new Map(R.a.map(o=>[o,ctAt(o)])),sx:w.map((o,i)=>i>3?[9,67][i%2]:n<2?12:n<3?[12,64][i]:76*(i+.5)/Math.min(4,n))}}
 /* 兩支手機演同一場：按的人把「哪一招~幾點開始~哪一家」傳過去，對方從同一個時間點接著演。
    晚進牧場、中途離開再回來，也是從演到一半的地方接上。兩個人同時按，就演先按的那一場 */
-const ctFam=k=>/^(rope|circle|pile)$/.test(k),ctMs=k=>still?3200:(CT0+CTA[k].s+CT1)*1000;let ctL=null,ctP_=null,ctZ=0,ctJ=0;
+const ctFam=k=>/^(rope|circle|pile)$/.test(k),ctAll=k=>(CT0+CTA[k].s+CT1)*1000,ctMs=k=>still?3200:ctAll(k);let ctL=null,ctP_=null,ctZ=0,ctJ=0;
 // 誰上場：雙人技是按的人那隻在前面；一家人是爸媽照編號排，兩邊才會一樣
 function ctWho(k,f,mine){if(!ctFam(k))return mine?['me','q']:['q','me'];const z=mrFam().find(z=>ctH(z.id)==f);return z?[z.a,z.b].sort().concat('bb'+z.id,'bc'+z.id):[]}
 // 家的編號很長，傳短的就好
@@ -2253,7 +2253,9 @@ const ctH=id=>cHash(String(id)).toString(36),ctCast=ids=>ids.map(i=>R.a.find(o=>
 // 誰先按：時間一樣就看帳號，兩邊算出來才會一樣
 const ctBf=(a,b)=>a.T-b.T||(!a.mine==!b.mine?0:(a.mine?me:PL)<(b.mine?me:PL)?-1:1);
 function ctRead(e,mine){const[k,t,f]=String(e?.s||'').split('~'),T=parseInt(t,36);return e?.k=='ct'&&Object.hasOwn(CTA,k)&&T?{k,T,f:f||'',mine}:null}
-function ctGo(k,f){if(!R.a||R.pl||GMq)return;ctJoin();if(R.ct)return toast('等一下，還在表演');const c={k,f:f?ctH(f):'',T:sNow(),mine:1};if(!ctRun(c,0))return toast('牠們要都在牧場上才能表演');ctL=c;
+function ctGo(k,f){if(!R.a||R.pl||GMq)return;ctJoin();
+ // 自己關了動畫，一下就演完；對方那邊還在演，這時候再按的對方會看不到，所以一起等
+ if(R.ct||still&&[ctL,ctP_].some(c=>c&&Math.abs(sNow()-c.T)<ctAll(c.k)-700))return toast('等一下，還在表演');const c={k,f:f?ctH(f):'',T:sNow(),mine:1};if(!ctRun(c,0))return toast('牠們要都在牧場上才能表演');ctL=c;
  gs({pz:{i:Date.now().toString(36)+Math.random().toString(36).slice(2,4),k:'ct',b:'m',f:null,s:[k,c.T.toString(36),c.f].join('~')}});return true}
 // e：已經演了幾毫秒；ctZ：上一場演完的時間，在那之前按的都不再演
 function ctRun(c,e){const{k}=c,ids=ctWho(k,c.f,c.mine);if(R.ct)ctEnd();ctJ=1;try{setRanch();rWant(ids)}finally{ctJ=0}const os=ctCast(ids);if(os.length<(ctFam(k)?3:2))return;
