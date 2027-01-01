@@ -1932,7 +1932,7 @@ function bbMix(a,b){const f=e=>{const E=EARS['c_'+e]||[],y=EYE['c_'+e]||[3,7,3],
  const g=[...top.map(r=>('.'.repeat(-L0)+r).padEnd(W,'.')),...bot.map(r=>('.'.repeat(off-L0)+r).padEnd(W,'.'))].map(r=>[...r]),j=top.length,ed=r=>{const k=r.map((c,i)=>/[Kh]/.test(c)?i:-1).filter(i=>i>=0);return k.length?[k[0],k.at(-1)]:null};
  if(j&&j<g.length){const e1=ed(g[j-1]),e2=ed(g[j]);if(e1&&e2)for(const z of[0,1])for(let x=Math.min(e1[z],e2[z]);x<=Math.max(e1[z],e2[z]);x++)if(g[j][x]=='.')g[j][x]='K'}
  const R=g.map(r=>r.join(''));R.e=[ea[0]-L0,ea[1]-L0,ea[2],top.length];return R}
-// 爸爸或媽媽是隱藏款：寶寶會帶著牠的特色，兩邊都是就兩種都有。不在 BABY 裡，遇到以前畫面上不能提到（數量也不行）
+// 爸爸或媽媽是隱藏款：寶寶會帶著牠的特色，兩邊都是就兩種都有，同一種的兩隻隱藏款就加倍。不在 BABY 裡，遇到以前畫面上不能提到（數量也不行）
 const RNE={dot:[5,9,6],stripe:[4,8,6],star:[5,9,5],bolt:[8,12,5],peng:[6,10,4],boo:[4,8,5],frog:[4,8,2],capy:[3,9,5],budgie:[5,9,5],tit:[4,8,4],x1:[4,8,6],x2:[6,10,7],x3:[13,17,7],x4:[7,11,5],x5:[4,8,5],x6:[5,9,6],x7:[8,12,4],x8:[8,12,4],x9:[4,8,6],x10:[6,10,5],x11:[4,8,7],x12:[6,12,5],x13:[6,12,5],x14:[4,8,5]},
  BSN={dot:'蓬',stripe:'炸',star:'鵝',bolt:'長',peng:'跳',boo:'塞',frog:'鼓',capy:'融',budgie:'金',tit:'擠',x1:'獅',x2:'彈',x3:'樓',x4:'手',x5:'反',x6:'拖',x7:'魚',x8:'垂',x9:'雪',x10:'濕',x11:'九',x12:'背',x13:'剃',x14:'飛'},
  // 先改身體（O 裡的順序），再把尾巴、翅膀、耳朵放在身體後面。圖裡空白是透明，點是蓋住後面的空白
@@ -1977,14 +1977,41 @@ function bbSec(R0,[e1,e2,ey],j,tr,stay=0,sp=0){const P=14,W=Math.max(...R0.map(r
  x12(){back('KK   KK/KhK KhK/ KKKKK/K.....K/K.K.K.K/K..K..K/ KKKKK/  K..K/  KKK',xr-1,bot-9)},
  x13(){const c=[],w=((xr-xl)>>1);for(let x=-w-1;x<=w+1;x++){const d=Math.abs(x);if(d%4!=2&&d<w)c.push([cx+x,top-4]);if(d<=w)c.push([cx+x,top-3]);c.push([cx+x,top-2],[cx+x,top-1]);if(d<=w)c.push([cx+x,top])}add(c);for(const[a,b]of[[-3,-2],[1,-3],[4,-1],[-1,-1]])if(g[top+b][cx+a]=='.')g[top+b][cx+a]='K';for(let x=xl+2;x<xr-1;x+=3)for(const y of[j+1,j+3])if(y<bot-1&&g[y][x]=='.')g[y][x]='h'},
  x14(){both('KKKKKKK/.h.h.K/h.h.K/.h.K/hKK/KK',0,ey+3)}};
- geo();for(const e of BSO)if(tr.includes(e))T[e]();
+ // 同一種、兩隻都是隱藏款：特色加倍，跟只有一隻隱藏款的不一樣
+ const TAIL='   K K K/ KKhKhK/KKhhhhKK/ KhhhhhK/KKhhhhKK/ KhhhhhK/KKhhhKK/  KhhKK/  KhKK/ KhhK/KhhK/KKK',
+ T2={
+ dot(){const c=[];for(let y=top-2;y<=bot;y++){const t=Math.min(y-top+2,bot-y+1),e=(t<1?-3:t<2?0:t<4?2:3)+(y&1?2:0);for(let x=xl-e;x<=xr+e;x++)if(t||x%2)c.push([x,y])}ring(c,'h')},
+ stripe(){T.stripe();back(mir(TAIL),xl-7,bot-12)},
+ star(){T.star();both('   KKK/ KKhhK/K.hhhK/.hhhK/hhKK/KK',1,j-4)},
+ bolt(){neck(['K...KK','K...K.','K...KK','K...K.','K...KK','K...K.','K...KK','K...K.']);back('       KK/      K.K/     K.hK/KKKKK.K/K....K/...KK/KKK',xr,bot-7)},
+ peng(){T.peng();back('K   K   K/KK  K  KK/KKK K KKK/ KKKKKKK/  KKKKK',cx-4,top-5);both('      KK/   KKKK/KKKKK/KKK',0,ey-7)},
+ boo(){const c=[];for(const[y,e]of[[-1,2],[0,4],[1,6],[2,7],[3,7],[4,6],[5,4]])for(let a=0;a<=e;a++)c.push([xl-a,ey+y],[xr+a,ey+y]);add(c);for(const[a,y]of[[2,1],[3,1],[2,2],[3,2],[4,2],[3,3],[4,3],[5,2]]){g[ey+y][xl-a]='h';g[ey+y][xr+a]='h'}},
+ frog(){T.frog();both('  KKK/ K...K/K.h..K/K....K/ K...K/  KKK',1,ey-2)},
+ capy(){T.capy();const a=xl-7,b=xr+7,m=g[bot].map((c,x)=>x<a||x>b?'.':x==a||x==b?'K':x%5==0?'h':'.');g[bot]=m;g.splice(bot+1,0,m.map((c,x)=>x>a&&x<b?'K':'.'));geo();both('K/hK/hhK/hhK',0,bot-5)},
+ budgie(){T.budgie();both('   KKKKK/ KKh.h.K/KhhhhhK/K.h.hK/KhhKK/KKK',0,ey-5)},
+ tit(){T.tit();const q='  KKKK/ K....K/K..K.K/K....K/ K..K';back('  KKKKK/ K.....K/K..K.K..K/K...K...K/ K.....K/  KKKKK',cx-4,top-5);back(q,xl+(xr-xl>>1)-10,top-1);back(mir(q),cx+4,top-1)},
+ x1(){T.x1();const c=[];for(let y=top-4;y<=bot-1;y++){const t=Math.min(y-top+4,bot-1-y),e=t<1?-1:t<2?2:y%2?7:5;for(let x=xl-e;x<=xr+e;x++)if(t||x%2)c.push([x,y])}ring(c,'.')},
+ x2(){T.x2();both('KKKK/   K/KKKK/K/KKKK/   K/KKKK/K..K/KKKK',1,bot-9)},
+ x3(){for(const r of g)for(let x=0;x<xl;x++)r[x]='.';geo();const w=['K.KK.KK.K','K.KK.KK.K','K.......K'];back(['    K    ','    K    ','KKKKKKKKK','K.......K',...w,...w,...w,...w,...w,'KKKKKKKKK'].join('/'),xl-8,bot-19);back(['KKKKKK','K....K','KhhK.K','K....K','KhhK.K','K....K','KKKKKK'].join('/'),xl-13,bot-6)},
+ x4(){both('   KKKK/   K..K/   KKhK/    KhK/    KhK/    KhK/   KhhK/KKKhK/hhhK/KKK',0,ey-6);both('KKK/.hK/KhK/ KhK/ KhK/KKhKK/K...K/KKKKK',0,bot-7)},
+ x5(){const N=g.map(r=>[...r]);for(let y=top+1;y<bot-1;y++)for(let x=xl+1;x<xr;x++)if(M[y][x]&&D4.every(([a,b])=>M[y+b][x+a]))N[y][x]='K';g=N;for(const e of[e1,e2])for(const a of[-1,0,1])for(const b of[-1,0,1])g[ey+b][e+a]=a||b?'.':'K';for(const a of[-1,0,1])g[ey+3][cx+a]='.';for(const s of[xl-3,xr-2])back(' KKKK/K....K/K....K/K....K/ KKKK',s,top-3)},
+ x6(){const h=bot-top+5;for(let y=0;y<=h;y++){const o=y<2?-1:y<4?2:y<8?3:y>h-4?6+(y&1):4+(y&1);for(let x=xl-o;x<=xr+o;x++)if(!M[top-5+y][x]){if(y==h&&x%2)continue;g[top-5+y][x]=(x*2+y)%7==0&&y>3?'h':'K';M[top-5+y][x]=1}}},
+ x7(){T.x7();back(' K K K/KhKhKhK/KhhhhhK/ KhhhK/ KhhhK/  KKK',cx-3,top-5)},
+ x8(){both('  KKKKK/ K.....K/K.hhhh.K/.hhhhhhK/.hhhhhhK/.hhhhhhK/.hhhhhhK/.hhhhhhK/.hhhhhK/K.hhhK/ KKKK',0,ey-3)},
+ x9(){T.x9();back(['   KKK','  K.h.K',' K.h...K',' K...h.K',' Kh....K'].join('/'),cx-4,top-5);both('   KK/ KKhK/K.h.K/.h.hK/h.hK/.hK/KK',1,ey-2)},
+ x10(){T.x10();both('  K/ KhK/KhhhK/KhhhK/ KKK',3,ey-2);back('  K/ KhK/KhhhK/KhhhK/ KKK',cx-2,top-6);for(let x=xl-6;x<=xr+6;x++)if(!M[bot][x])g[bot][x]='K'},
+ x11(){const t='  KKK/ KhhhK/KhhhhK/K.hhhK/K...K/ K..K/  KKK';both(t,-4,top-5);both('   KKK/ KKhhhK/KhhhhhK/K..hKK/K.KK/KK',0,ey-5);both('  KKKKK/KK..hhhK/....hhK/KKKKKK',0,ey+1);both('KKKKK/...hhK/..hhhK/KKKKK',0,bot-3)},
+ x12(){T.x12();const b='KK   KK/KhK KhK/ KKKKK/K.....K/K.K.K.K/K..K..K/ KKKKK';back(b,cx-3,top-6);back(b+'/ K..K/  KKK',xl-5,bot-9)},
+ x13(){T.x13();geo();T.x13()},
+ x14(){both('KKKKKKK/.h.h.hK/h.h.h.K/.h.h.hK/h.h.hK/.h.hK/h.hK/KKK',0,ey+1);both('  KK/KKhK/.hhK/KKK',0,ey-3)}};
+ geo();if(tr[1]==tr[0])T2[tr[0]]();else for(const e of BSO)if(tr.includes(e))T[e]();
  mask();g.forEach((r,y)=>r.forEach((c,x)=>{if(c!='.'&&D4.every(([a,b])=>!M[y+b]?.[x+a]))r[x]='.'}));let a=W,b=0,t=0;for(const r of g){const x=r.findIndex(c=>c!='.');if(x>=0){a=Math.min(a,x);b=Math.max(b,W-1-[...r].reverse().findIndex(c=>c!='.'))}}while(!g[t].some(c=>c!='.'))t++;while(!g.at(-1).some(c=>c!='.'))g.pop();return g.slice(t).map(r=>r.slice(a,b+1).join(''))}
 // 蝸牛、刺蝟一定當頭（殼和刺才看得到）；雞配柴犬、熊貓用雞的頭，才不會跟別隻長一樣
 function babyOf(sa,sb,id='',ha='',hb=''){if(!SPE[sa]||!SPE[sb])return null;const Z=Object.keys(SPE);if(Z.indexOf(sa)>Z.indexOf(sb))[sa,sb,ha,hb]=[sb,sa,hb,ha];const k=pairK(sa,sb),same=sa==sb,tw=h32(id+'tw')%100<(same?35:12),z=['x3',/x1$|x5/.test(k)&&'dot','x6','x14'].find(e=>e==sa||e==sb),[h,b]=z?[z,z==sa?sb:sa]:h32(k)%2?[sa,sb]:[sb,sa],nk='bb_'+k;
  SP[nk]??=same?RND[h].split('/'):k=='x3+x6'?(r=>['.K.K.K.K'.padEnd(r[0].length,'.'),...r])(bbMix(h,b)):bbMix(h,b);
- const tr=[ha=='sec'&&sa,hb=='sec'&&sb].filter((x,i,a)=>x&&a.indexOf(x)==i),sk=tr.length?nk+'.'+tr.join('.'):nk;
+ const tr=[ha=='sec'&&sa,hb=='sec'&&sb].filter(Boolean),sk=tr.length?nk+'.'+tr.join('.'):nk;
  if(tr.length)SP[sk]??=(()=>{const m=same?null:bbMix(h,b).e,d=k=='x3+x6'?1:0;return bbSec(SP[nk],same?RNE[h]:[m[0],m[1],m[2]+d],same?RNE[h][2]+3:m[3]+d,tr,/x3$|x14/.test(h),d)})();
- const ch=s=>BHP[s]||(SPE[s]?.[2]||'寶')[0];return{k:sk,name:tr.map(e=>BSN[e]).join('')+(same?'小'+ch(h)+ch(h):ch(h)+ch(b)+'寶'),tw}}
+ const ch=s=>BHP[s]||(SPE[s]?.[2]||'寶')[0];return{k:sk,name:(same&&tr[1]?'超'+BSN[sa]:tr.map(e=>BSN[e]).join(''))+(same?'小'+ch(h)+ch(h):ch(h)+ch(b)+'寶'),tw}}
 // 這兩種動物已經結過婚了，再配也是一樣的寶寶：提醒換一對
 const bbHad=(a,b)=>{const k=a&&b&&babyOf(spById(a),spById(b),'',habById(a),habById(b))?.k;return k&&mrFam().find(f=>f.bb?.k==k)};
 const bbDup=(x,z)=>{const f=bbHad(x,z);if(!f)return'';const a=spById(x),b=spById(z);const n=k=>h(SPE[k][2]),y=famSt(f)=='baby';return`<p class="box" style="margin-top:8px">${a==b?`兩隻${n(a)}`:`${n(a)}和${n(b)}`}已經${y?`生過「${h(f.bb.name)}」`:'結過婚'}了，再配一次，寶寶會長得一樣。要不要換一對約會？</p>`};
