@@ -4169,8 +4169,6 @@ const tStreak=()=>{let k=torn(today())?today():yday(),n=0;while(torn(k)){n++;k=s
 // 省錢小怪那天後來補記了支出：下一次掉寶機率扣 1 成
 function penTake(){const T=tearOf(),l=Object.keys(T).filter(d=>T[d].sv&&!T[d].pc&&S.some(e=>e.d==d&&e.t=='e'&&!e.z));if(!l.length)return 0;const N={...T};l.forEach(d=>N[d]={...N[d],pc:1});putCfg({tear:N});return .1*l.length}
 const dropCh=()=>Math.min(.6,.3+.05*Math.max(0,tStreak()-1));
-// 發薪日：這個月第一次撕到有「薪水」的那天
-const payDay=d=>S.some(e=>e.d==d&&e.t=='i'&&e.c=='in-pay')&&!Object.entries(tearOf()).some(([x,v])=>x!=d&&x.slice(0,7)==d.slice(0,7)&&v.pay);
 /* ---------- 月底大魔王的攻擊力：這個月存下來的比例越高越痛，最低 0.9 倍、最高 1.3 倍 ---------- */
 const svMul=()=>{const m=mbOf().m,M=inM(m),i=tot(M,'i'),o=tot(M,'e'),r=i>0?(i-o)/i:0;return .9+Math.max(0,Math.min(.5,r))*.8};
 /* ---------- 每個月收入和支出的線圖 ---------- */
@@ -4526,8 +4524,8 @@ function tearMon(d,k){const days=k=='w'?wkOf(d).filter(x=>x<=d):[d],c={};S.forEa
  if(top)return{t:'e',c:top[0],a:top[1],n:'',id:'tear-'+d,d,lv:k=='w'?1:0};
  const T=tearOf(),sv=k=='d'&&wkOf(d).filter(x=>x!=d&&T[x]?.sv).length<2;return{t:'e',c:'star',a:0,n:'',id:'tear-'+d,d,lv:k=='w'?1:0,sv}}
 // 今天沒記帳就撕紙＝今天沒花錢：蓋章，也算有餵（集點卡、養大天數都算）
-function tearGo(d){if(!hasRec(d)&&d==today())put('z'+d,{d,z:1});const k=tKind(d),late=d!=today(),e=k=='m'?null:tearMon(d,k),pay=payDay(d),T={...tearOf()};for(const x in T)if(x<shift(today(),-70))delete T[x];T[d]={k,late:late?1:0,sv:e?.sv?1:0,pay:pay?1:0,at:Date.now()};putCfg({tear:T});if(cfg().pet)pgCk(2);
- const ex=[];if(pay)ex.push(['發薪日！',chestGive('m')]);if(k=='m'&&D(d).getDay()==0)ex.push(['週日的寶箱',chestGive('m')]);
+function tearGo(d){if(!hasRec(d)&&d==today())put('z'+d,{d,z:1});const k=tKind(d),late=d!=today(),e=k=='m'?null:tearMon(d,k),T={...tearOf()};for(const x in T)if(x<shift(today(),-70))delete T[x];T[d]={k,late:late?1:0,sv:e?.sv?1:0,at:Date.now()};putCfg({tear:T});if(cfg().pet)pgCk(2);
+ const ex=[];if(k=='m'&&D(d).getDay()==0)ex.push(['週日的寶箱',chestGive('m')]);
  $('#zdlg').open&&$('#zdlg').close();$('#dlg').open&&$('#dlg').close();
  const go=()=>{if(k=='m'){snd('win');tmb=1;tab('day');LATE.rvo({dataset:{m:d.slice(0,7)},closest:()=>null});return}fight({...e,tear:d})};
  const nx=i=>{if(i>=ex.length)return go();chOpen({t:ex[i][0],sz:'m',got:ex[i][1],s:'撕紙也拿到 2 塊餅乾',next:()=>nx(i+1)})};nx(0)}
@@ -4643,6 +4641,12 @@ const MCN=2,MCH=5,mcDue=()=>live&&!late&&mode=='db'&&!!cfg().pet&&(cfg().mc||'')
  mcBusy=()=>document.body.dataset.v!='day'||$('dialog[open]')||CHO||CE||RD||B&&!B.done||CARE||G3||!$('#toast').hidden;
 var mcT=0;function mornCk(){try{if(mcT||!mcDue())return;mcT=setTimeout(async()=>{await isReady;mcT=0;if(document.hidden||!mcDue())return;if(mcBusy()){mcT=setTimeout(()=>{mcT=0;mornCk()},1500);return}
  const P=cfg().pet,c0=cook(),ad=Math.max(0,Math.min(MCN,CKM-c0)),full=c0+ad>=CKM;putCfg({mc:today(),pet:{...P,cw:(P.cw||0)+ad}});snd('loot');okBox({t:new Date().getHours()<12?'早安！':'你來了！',n:ad?`送你 ${ad} 塊餅乾`:'餅乾已經滿了！',b:ad?`現在有 ${cook()} 塊${full?'，滿了！':''}`:'今天的放不進去',s:full?`餅乾最多放 ${CKM} 塊，先拿去餵${cfg().name}，明天才放得下。`:'明天打開還有。'})},1200)}catch(_){}}
+// 發薪寶箱：每個月記下第一筆「薪水」就送，不用等撕紙，也不管那筆是幾號的。記完帳、畫面空下來才跳
+// 固定收入看它是哪個月的薪水（1 號遇到假日會提早記在上個月底）。上個月的晚點補記也算。舊規則撕紙時給過的（tear 的 pay）不重複給
+const payM=e=>e.id.match(/^r.*-(\d{4}-\d\d)$/)?.[1]||e.d.slice(0,7),
+ payDue=()=>{if(!live||late||mode!='db'||!cfg().pet)return'';const t=today(),T=tearOf(),G=cfg().payg||{},lo=shiftM(t.slice(0,7),-1);return S.filter(e=>e.t=='i'&&e.c=='in-pay'&&!e.z&&e.d<=t&&!T[e.d]?.pay).map(payM).filter(m=>m>=lo&&m>='2027-01'&&!G[m]&&!Object.keys(T).some(d=>T[d].pay&&d.slice(0,7)==m)).sort()[0]||''};
+var payT=0;function payCk(){if(payT||!payDue())return;payT=setTimeout(async()=>{await isReady;payT=0;const m=payDue();if(!m)return;if(document.hidden||mcBusy())return payCk();
+ putCfg({payg:{...Object.fromEntries(Object.entries(cfg().payg||{}).sort().slice(-5)),[m]:1}});const g=chestGive('m');render();chOpen({t:'發薪日！',sz:'m',got:g,s:`${+m.slice(5)} 月的薪水寶箱`})},1000)}
 /* 之前兩個人抽到一樣的，等於白抽，補恩恩重抽一次 */
 var djG=0;function djFix(){try{if(djG||!live||mode!='db'||document.body.dataset.v!='day'||!PL||!PT?.n||cfg().djf||!oldP())return;if(!/恩/.test(nick())||/恩/.test(mate()))return;const n=Object.keys(cfg().loot||{}).some(k=>'sd'.includes(LOOT[k]?.[1])&&dPt(k));if(!n)return;djG=1;setTimeout(()=>{if(cfg().djf)return;putCfg({djf:1,jd:(cfg().jd||0)+1,jcq:[...String(cfg().jcq||'').split(',').filter(Boolean),'djfix'].join(',')});snd('loot');toast('之前抽到重複的，補你重抽一次！到牧場的集點卡抽')},5200)}catch(_){}}
 /* 以前先記帳才領蛋的人，那天沒算到，補回來 */
@@ -4666,7 +4670,7 @@ function pnSync(){if(!PUSH_URL||!live||mode!='db'||late||!cfg().pnk||pnQ)return;
 // 預設要開：手機第一次打開時問一次，按「好」就開（iPhone 規定要本人按過才能傳）。說過不用就不再問，設定裡還是能開
 let pnA=0;function pnAsk(){if(pnA||!PUSH_URL||!live||mode!='db'||late||!/iPhone|iPad|Android/.test(navigator.userAgent)||!pnSW()||pnIOS()||jget('mp-pn',null)!=null||Notification.permission=='denied'||!cfg().pet)return;pnA=1;
  const go=()=>{if(jget('mp-pn',null)!=null)return;if(v0()!='day'||$('dialog[open]')||RD||B&&!B.done||document.hidden)return setTimeout(go,4e3);$('#pnd').showModal()};setTimeout(go,3e3)}
-function render(){sorry();pnSync();paintPn();pnAsk();evo();djFix();cmpGift();ck15();ck100();mornCk();ckCap();
+function render(){sorry();pnSync();paintPn();pnAsk();evo();djFix();cmpGift();ck15();ck100();mornCk();payCk();ckCap();
  const v=document.body.dataset.v,t=today(),C=cfg(),wait=mode=='wait'||mode=='load',p=petState();
  /* 首頁 */
  const nm=C.name;$('#nm').textContent=nm;$('#nd').textContent=p.any?p.kind:EGG[p.P.egg];$('#n2').textContent=p.any?`第 ${p.n} 天`:'';
