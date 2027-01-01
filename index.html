@@ -4291,8 +4291,8 @@ function chB(){const b=B;if(!b?.cho||CHO||koing()||$('dialog[open]')||v0()!='adv
 // 只給還沒有撕紙的舊月份回顧用：以前存過的 m1、m2 照舊讀，數字才不會變
 const lvOf=e=>e.t=='i'?0:e.a>=(cfg().m2||5000)?2:e.a>=(cfg().m1||2000)?1:0;
 /* 月底大魔王：每個月有記帳的每一天，自動扣牠血；2027 年 1 月起只有月底最後一天能決戰，每人一共 3 場，隔天（1 號）還能把沒打完的場數補打完 */
-// 2027 年 1 月起，兩個人一起養的大魔王血比較多：天天記完大約剩 300 格，一場大約打掉 50 格，打掉多少就少多少
-const MBH=80,MB2=420,mbNew=m=>m>='2027-01',mbBig=m=>m>='2027-01'&&!!(PL&&PT),PHS=['drift','swap','two','lag','rush','hide','fog','jaw','roll','shrink','stop','dark'];let mbl=0;
+// 2027 年 1 月起，兩個人一起養的大魔王血比較多：天天記完大約剩 280 格，一場大約打掉 50 格，打掉多少就少多少
+const MBH=80,MB2=400,mbNew=m=>m>='2027-01',mbBig=m=>m>='2027-01'&&!!(PL&&PT),PHS=['drift','swap','two','lag','rush','hide','fog','jaw','roll','shrink','stop','dark'];let mbl=0;
 // 12/17 才開張：開張前那幾天，兩個人都當作有記，第一個月才公平
 const OPEN='2026-12-17';
 function mbOf(){const t=today(),dd=+t.slice(8),lm=shiftM(t.slice(0,7),-1),has=[...logged()],n=m=>has.filter(d=>d.startsWith(m)).length,w={...(PT?.mb||{}),...(cfg().mb||{})};let m=t.slice(0,7),open=0;
