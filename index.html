@@ -1670,10 +1670,10 @@ document.addEventListener('visibilitychange',()=>{acP=null;if(!document.hidden)a
 ['pointerup','touchend','click','keydown'].forEach(k=>addEventListener(k,wake,{capture:true,passive:true}));
 // 現在放得出聲音嗎；卡住的時候不要一直排隊，不然醒來會一次全部響
 const acOk=()=>AC&&(AC.state=='running'||performance.now()-acT<700);
-function snd(k,after,ch=0){const L=SND[k],H=sCH[ch];if(!L||sv=='0'||document.hidden||!acOk())return;
+function snd(k,after,ch=0,sk=0){const L=SND[k],H=sCH[ch];if(!L||sv=='0'||document.hidden||!acOk())return;
  const c=AC.currentTime+.005,soft=k=='tap'||k=='num'||k=='step'||k=='mot';if(soft&&c<H.e)return;
  if(!after)H.n.forEach(o=>{try{o.stop()}catch(e){}}),H.n=[];let t=after?Math.max(c,H.e+.04):c;const v=(sv=='2'?.16:.06)*(soft?.6:1);
- for(const[f,ms,f2]of L){const d=ms/1000;if(f){const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);const q=v*(f<300?1.5:f>1500?.7:1);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(q,t+.003);g.gain.setValueAtTime(q,t+Math.max(.004,d-.006));g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.01);H.n.push(o);o.onended=()=>{H.n=H.n.filter(x=>x!=o)}}t+=d}H.e=t}
+ for(const[f,ms,f2]of L){let d=ms/1000;if(sk>=d){sk-=d;continue}d-=sk;sk=0;if(f){const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);const q=v*(f<300?1.5:f>1500?.7:1);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(q,t+.003);g.gain.setValueAtTime(q,t+Math.max(.004,d-.006));g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.01);H.n.push(o);o.onended=()=>{H.n=H.n.filter(x=>x!=o)}}t+=d}H.e=t}
 // 撕紙：低取樣的雜音一陣一陣的，像紙的纖維一小段一小段斷掉
 function ripN(p,end){if(sv=='0'||document.hidden||!acOk())return;const R=AC.sampleRate,T=end?.2:.055,N=R*T|0,b=AC.createBuffer(1,N,R),d=b.getChannelData(0);let x=0,h=0,k=1,kn=0;
  for(let i=0;i<N;i++){const u=i/N;if(--h<=0){x=((Math.random()*16|0)-7.5)/7.5;h=R/(end?11000-6500*u:7000+3500*p)}if(--kn<=0){k=.35+Math.random()*.65;kn=R*(.003+Math.random()*.004)}d[i]=x*k*Math.min(1,i/(R*.002))*(end?(1-u)**1.4:1-u*.8)}
@@ -1704,6 +1704,7 @@ function start(u){if(live)return;live=true;$('#lg').classList.add('w8');if(me&&m
  const tm=setTimeout(()=>{late=true;$('#lgz').textContent='連不上雲端，檢查一下網路';render()},10000);let first=1;
  FB.on('users/'+me,d=>{clearTimeout(tm);late=false;base=d?.months||{};conf=d?.settings||{};mode='db';build();render();show();saveC();
   if(first){first=0;ready();for(const k in OQ)send(k,OQ[k]);mates();hello()}},()=>{clearTimeout(tm);late=true;render()});
+ FB.on('.info/serverTimeOffset',v=>{sOf=+v||0},()=>{});
  FB.on('.info/connected',ok=>{clearTimeout(start.c);if(ok){if(!first&&late){late=false;render()}}else start.c=setTimeout(()=>{late=true;render()},8000)},()=>{})}
 async function hello(){const c=inv();if(c&&!PL&&await invite(c))return;ask()}
 /* ---------- 一起養：只交換寵物、有沒有記帳、獎盃 ---------- */
@@ -1791,6 +1792,8 @@ const tnTag=(sp,k)=>{const c=SNC[k],t=TAS[sp];return!t||!tnOf(sp).has(c)?'':c==t
 const tnTx=sp=>{const t=TAS[sp]||'',z=tnOf(sp),l=[z.has(t[0])&&`最愛${SNT[t[0]][0]}`,z.has(t[1])&&`討厭${SNT[t[1]][0]}`].filter(Boolean);if(!z.has(t[0])){const p=[...z].filter(c=>c!=t[1]).map(c=>SNT[c][0]);if(p.length)l.push(`${p.join('、')}普通`)}return l.join('，')||'還不知道愛吃什麼'};
 const myAl=()=>Object.entries(cfg().pets||{}).filter(([,g])=>g).map(([id,g])=>({id,sp:spOf(g),hab:g.hab,name:g.name||'牠'}));
 const ptAl=()=>Object.values(PL&&PT?.al||{}).filter(g=>g.id&&g.sp).map(g=>({id:g.id,sp:g.sp,hab:g.hab,name:g.name||'牠'}));
+// 兩支手機共用的時鐘（跟伺服器對過時間）
+let sOf=0;const sNow=()=>Date.now()+sOf;
 const mhAll=()=>({...(PL&&PT?.mh||{}),...(cfg().mh||{})});
 const wedSet=()=>{const s=new Set();for(const v of Object.values(mhAll()))if(v.r=='wed'||v.r=='foe'){s.add(v.a);s.add(v.b)}return s};
 const pairK=(a,b)=>[a,b].sort().join('+');
@@ -2239,14 +2242,30 @@ pile:{s:12.2,p:([a,b,...k])=>[[39-cw_(a)/2,CF,0],[37+cw_(b)/2,CF,1],...k.map((o,
 // 站在頭上：頭頂離圖最上面幾格（耳朵、帽子不算太多）
 const hdOfK=o=>Math.min(5,hdAt(o.k).y+1);
 const CT0=1.25,CT1=1.1,ctBig=([a,b])=>cw_(a)*ch_(a)>=cw_(b)*ch_(b)?0:1,ctAt=o=>[o.x+wd(o.k)/2,o.y,o.dx<0?1:0];
-function ctNew(k,os){const w=R.a.filter(o=>!os.includes(o)&&!o.stay),n=w.length;return{k,X:CTA[k],os,t0:performance.now(),i:0,w,fr:new Map(R.a.map(o=>[o,ctAt(o)])),sx:w.map((o,i)=>i>3?[9,67][i%2]:n<2?12:n<3?[12,64][i]:76*(i+.5)/Math.min(4,n))}}
-function ctGo(k,ids){if(!R.a||R.pl||GMq)return;if(R.ct)return toast('等一下，還在表演');rWant(ids);const os=ids.map(i=>R.a.find(o=>o.id==i||o.pid==i)).filter(Boolean),X=CTA[k],fam=/^(rope|circle|pile)$/.test(k);if(!X||os.length<(fam?3:2))return toast('牠們要都在牧場上才能表演');
- R.bird=null;const c=R.ct=ctNew(k,os),ms=still?3200:(CT0+X.s+CT1)*1000;
- if(still)snd('win');else snd('ct_drum');setTimeout(()=>{if(R.ct==c)ctEnd()},ms);quick1(drawRanch,ms+80);return true}
+function ctNew(k,os,e=0){const w=R.a.filter(o=>!os.includes(o)&&!o.stay).sort((a,b)=>rKey(a)<rKey(b)?-1:1),n=w.length;return{k,X:CTA[k],os,t0:performance.now()-e,i:0,w,fr:new Map(R.a.map(o=>[o,ctAt(o)])),sx:w.map((o,i)=>i>3?[9,67][i%2]:n<2?12:n<3?[12,64][i]:76*(i+.5)/Math.min(4,n))}}
+/* 兩支手機演同一場：按的人把「哪一招~幾點開始~哪一家」傳過去，對方從同一個時間點接著演。
+   晚進牧場、中途離開再回來，也是從演到一半的地方接上。兩個人同時按，就演先按的那一場 */
+const ctFam=k=>/^(rope|circle|pile)$/.test(k),ctMs=k=>still?3200:(CT0+CTA[k].s+CT1)*1000;let ctL=null,ctP_=null,ctZ=0,ctJ=0;
+// 誰上場：雙人技是按的人那隻在前面；一家人是爸媽照編號排，兩邊才會一樣
+function ctWho(k,f,mine){if(!ctFam(k))return mine?['me','q']:['q','me'];const z=mrFam().find(z=>ctH(z.id)==f);return z?[z.a,z.b].sort().concat('bb'+z.id,'bc'+z.id):[]}
+// 家的編號很長，傳短的就好
+const ctH=id=>cHash(String(id)).toString(36),ctCast=ids=>ids.map(i=>R.a.find(o=>o.id==i||o.pid==i)).filter(Boolean);
+// 誰先按：時間一樣就看帳號，兩邊算出來才會一樣
+const ctBf=(a,b)=>a.T-b.T||(!a.mine==!b.mine?0:(a.mine?me:PL)<(b.mine?me:PL)?-1:1);
+function ctRead(e,mine){const[k,t,f]=String(e?.s||'').split('~'),T=parseInt(t,36);return e?.k=='ct'&&Object.hasOwn(CTA,k)&&T?{k,T,f:f||'',mine}:null}
+function ctGo(k,f){if(!R.a||R.pl||GMq)return;ctJoin();if(R.ct)return toast('等一下，還在表演');const c={k,f:f?ctH(f):'',T:sNow(),mine:1};if(!ctRun(c,0))return toast('牠們要都在牧場上才能表演');ctL=c;
+ gs({pz:{i:Date.now().toString(36)+Math.random().toString(36).slice(2,4),k:'ct',b:'m',f:null,s:[k,c.T.toString(36),c.f].join('~')}});return true}
+// e：已經演了幾毫秒；ctZ：上一場演完的時間，在那之前按的都不再演
+function ctRun(c,e){const{k}=c,ids=ctWho(k,c.f,c.mine);if(R.ct)ctEnd();ctJ=1;try{setRanch();rWant(ids)}finally{ctJ=0}const os=ctCast(ids);if(os.length<(ctFam(k)?3:2))return;
+ R.bird=null;const X=CTA[k],u=e/1000-CT0,ms=ctMs(k)-e,z=R.ct=ctNew(k,os,e);z.c=c;if(still)snd('win');else if(e<700)snd('ct_drum');
+ let say=ctFam(k)?`全家一起${FTR.find(x=>x[2]==k)[1]}！`:`${os[0].name}和${os[1].name}：${DTR.find(x=>x[2]==k)[1]}！`;if(!still)while(z.i<X.q.length&&X.q[z.i][0]<u-.3)say=X.q[z.i++][2]||say;rsay(say,0,1);
+ setTimeout(()=>{if(R.ct==z){ctZ=c.T+ctMs(k)-700;ctEnd()}},ms);quick1(drawRanch,ms+80);return true}
+function ctJoin(){if(ctJ||!R.a||R.pl||GMq||v0()!='ranch'||document.hidden)return;const g=ctRead(GG?.pz);if(g)ctP_=g;const n=sNow(),l=[ctL,ctP_].filter(c=>c&&c.T>ctZ&&n-c.T>-5e3&&n-c.T<ctMs(c.k)-700).sort(ctBf),c=l[0];
+ if(c&&!(R.ct&&ctBf(c,R.ct.c)>=0))ctRun(c,Math.max(0,n-c.T))}
 function ctEnd(){R.ct=null;for(const h of GMq?[sCH[1]]:sCH){h.n.forEach(o=>{try{o.stop()}catch(e){}});h.n=[];h.e=0}if(v0()=='ranch'&&!GMq&&R.a){rline();drawRanch(1)}}
 // 觀眾最多四隻在前排，多的站後面籬笆旁邊。drawRanch 先畫好牧場（沒有寵物），再接著畫這裡
 function ctDraw(){const c=R.ct,{L,W,H}=R,X=c.X,win=X.q.find(q=>/^(win|grad)$/.test(q[1]))[0],t=still?CT0+win+.5:(performance.now()-c.t0)/1000,u=t-CT0;if(!still&&(v0()!='ranch'||document.hidden))return ctEnd();
- if(!still){if(u>=0&&!c.m){c.m=1;snd(X.m,0,1)}while(c.i<X.q.length&&u>=X.q[c.i][0]){const[,s,x]=X.q[c.i++];if(s=='win'||s=='grad')for(const o of sCH[1].n.splice(0))try{o.stop()}catch(e){}if(s)snd(s);if(x)rsay(x,0,1)}if(u>X.s&&!c.e){c.e=1;snd('ct_clap')}}
+ if(!still){if(u>=0&&!c.m){c.m=1;snd(X.m,0,1,u>.25?u:0)}while(c.i<X.q.length&&u>=X.q[c.i][0]){const[,s,x]=X.q[c.i++];if(s=='win'||s=='grad')for(const o of sCH[1].n.splice(0))try{o.stop()}catch(e){}if(s)snd(s);if(x)rsay(x,0,1)}if(u>X.s&&!c.e){c.e=1;snd('ct_clap')}}
  const go=still?1:u<0?ezz(t/(CT0-.15)):1-ezz((u-X.s)/(CT1-.1)),dm=1-.55*go;for(let y=0;y<H;y++)for(let x=0;x<W;x++)L.dim(x,y,dm);
  const now=o=>{const q=R.a.find(z=>z.id==o.id);return q?ctAt(q):c.fr.get(o)},walk=(o,p,q,e)=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1]);return[o,p[0]+(q[0]-p[0])*e,p[1]+(q[1]-p[1])*e-(e>0&&e<1&&d>3?Math.abs(Math.sin(t*15))*2:0),e<=0?p[2]:e>=1?q[2]:Math.abs(q[0]-p[0])<2?q[2]:q[0]<p[0]?1:0]},
   sy=o=>H-1+ch_(o)-Math.min(11,ch_(o)),A=c.w.map((o,i)=>{const s=[c.sx[i],i>3?42:sy(o),c.sx[i]>38?1:0];return u<0?walk(o,c.fr.get(o),s,go):u>X.s?walk(o,s,now(o),1-go):[o,s[0],s[1]-(still?0:Math.abs(Math.sin(u*(u>win?9:5)+i*1.3))*(u>win?4:2)),s[2]]});
@@ -2412,9 +2431,9 @@ Object.assign(LATE,{scP(b){const n=b.dataset.n;F.sc=F.sc==n&&F.scC==F.c?'':n;F.s
 Object.assign(LATE,{homT(b){const s=hmSet(),id=b.dataset.id;s.has(id)?s.delete(id):s.add(id);putCfg({hm:{l:[...s,...rRaw().filter(x=>'+~'.includes(x[0]))].join(','),t:Date.now()}});hmPaint();setRanch()},homX(){$('#hmd').close()},
  rnmS(){const n=$('#rnin').value.trim().slice(0,8);putCfg({rn:{n,t:Date.now()}});$('#rnd').close();toast(n?`牧場改名叫「${n}牧場」了`:'牧場名字拿掉了');paintMr()},rnmX(){$('#rnd').close()},
  duoL(b){const k=b.dataset.k,C=cfg();if((C.dt||{})[k])return;if(ate()<TRICK.at(-1)[0])return toast('先把自己的 8 個把戲都學會');if(cook()<DT_C)return toast(`餅乾不夠，要 ${DT_C} 塊`);putCfg({dt:{...(C.dt||{}),[k]:1},pet:{...C.pet,cs:(C.pet?.cs||0)+DT_C}});toast(dtHas(k)?'學會了！':`你出好餅乾了，等${mate()}也出`);paintMr()},
- duoG(b){const k=DTR.find(x=>x[0]==b.dataset.k);rWant(['me','q']);const a=R.a?.find(o=>o.me),q=R.a?.find(o=>o.mt==1);if(!a||!q)return toast(`${mate()}的寵物要在牧場上`);scrollTo({top:0,behavior:'smooth'});if(ctGo(k[2],[a.id,q.id]))rsay(`${a.name}和${q.name}：${k[1]}！`,0,1)},
+ duoG(b){const k=DTR.find(x=>x[0]==b.dataset.k);rWant(['me','q']);const a=R.a?.find(o=>o.me),q=R.a?.find(o=>o.mt==1);if(!a||!q)return toast(`${mate()}的寵物要在牧場上`);scrollTo({top:0,behavior:'smooth'});ctGo(k[2])},
  famL(b){const id=b.dataset.id,C=cfg(),n=ftN(id);if(n>=FTR.length)return;if(cook()<FT_C)return toast(`餅乾不夠，要 ${FT_C} 塊`);if(!Object.keys(SNK).some(k=>(C.loot||{})['sn_'+k]||dOwn('sn_'+k)))return toast('還要一個點心，一起餵集點卡可以抽');putCfg({ft:{...(C.ft||{}),[id]:n+1},pet:{...C.pet,cs:(C.pet?.cs||0)+FT_C}});toast(`全家學會「${FTR[n][1]}」了！`);paintMr()},
- famG(b){const f=mrFam().find(z=>z.id==b.dataset.id),k=FTR[+b.dataset.n];if(!f||!k)return;if($('#absd').open)$('#absd').close();scrollTo({top:0,behavior:'smooth'});rWant([f.a,f.b]);if(ctGo(k[2],[f.a,f.b,'bb'+f.id,'bc'+f.id].filter(i=>R.a?.some(o=>o.id==i||o.pid==i))))rsay(`全家一起${k[1]}！`,0,1)}});
+ famG(b){const f=mrFam().find(z=>z.id==b.dataset.id),k=FTR[+b.dataset.n];if(!f||!k)return;if($('#absd').open)$('#absd').close();scrollTo({top:0,behavior:'smooth'});ctGo(k[2],f.id)}});
 let RKG='ball';
 // 戰績本：選一個遊戲，看兩個人的紀錄
 function paintRk(){const x=$('#rkL');if(!x)return;const c=cfg(),o=PL?(PT?.rk||{}):null,nr=PL&&!PT?.rk,me1=nick()||'我',ot=mate(),G={ball:'排球',race:'賽跑',egg:'接蛋',bkt:'籃球',pull:'拔蘿蔔'},ck=Object.keys(c.crk||{}).length,pn=Object.keys(PIT).length,
@@ -3116,7 +3135,7 @@ function rbtn(){const g=GMq,p=g?.ph;$('#rkh').textContent=g&&p!='end'&&(g.k=='ba
 const gs=o=>{if(PL&&live)return FB.update(Object.fromEntries(Object.entries(o).map(([k,v])=>[`poke/${PL}/g/${k}`,v]))).catch(()=>{})};
 function beat(){if(v0()!='ranch'||document.hidden||!PL||!live)return;lastB=performance.now();R.in=1;gs({on:Date.now()})}
 function leave(){if(R.in){R.in=0;gs({bye:Date.now()})}}
-setInterval(()=>{if(v0()=='ranch'&&!document.hidden){if(performance.now()-lastB>4800)beat();rxAuto();const o=mateOn();if(o!=R.on){R.on=o;rbtn()}}else leave()},1000);document.addEventListener('visibilitychange',()=>{if(document.hidden){leave();gs({dn:Date.now()});lastU=-9e9}});
+setInterval(()=>{if(v0()=='ranch'&&!document.hidden){if(performance.now()-lastB>4800)beat();ctJoin();rxAuto();const o=mateOn();if(o!=R.on){R.on=o;rbtn()}}else leave()},1000);document.addEventListener('visibilitychange',()=>{if(document.hidden){leave();gs({dn:Date.now()});lastU=-9e9}});
 function onG(g){const o=GG;GG=g||{};if(!o||!g)return;const nw=k=>g[k]&&JSON.stringify(g[k])!=JSON.stringify(o[k]),s=x=>String(x||'').slice(0,10);if(nw('pz'))rxSee(g.pz);
  rdOn(g,nw);cOn(g,nw);
  if(nw('on')){const was=mateOn();seenq=performance.now();if(!was){if(v0()=='ranch'){if(!GMq&&!R.pl&&!INV)rsay(`${mate()}也來牧場了！`);beat();snd('call');rbtn()}else if(performance.now()-hiT>6e5&&!RD&&!(B&&!B.done)){hiT=performance.now();toast(`${mate()}在牧場，去找牠玩吧`)}}}
@@ -3479,7 +3498,7 @@ function setRanch(){const p=petState(),me={id:'me',mk:p.P.none?'':wear('m'),k:lo
  if(performance.now()-lastB>4000)beat();if(R.pl||GMq)return drawRanch(1);R.a=pk.map(g=>({...(old[g.id]||{x:0,y:0,dx:1,w:0,j:0}),...g}));
  const A=rAim();R.a.forEach(o=>{if(!old[o.id]){const a=A.get(o);o.x=a.x;o.y=a.y;o.dx=a.dx;o.w=a.w}o.x=Math.max(rL(o),Math.min(o.x,W-1-wd(o.k)));o.y=Math.min(Math.max(o.y,rTop(o)),H-3)});
  $('#rn').textContent=`${all.length} 隻`;$('#rc').innerHTML=n<all.length?`<button data-a="roO">誰出來玩</button><button data-a="rtrn">換一批</button>`:'';
- if(!R.say)rline();else rbtn();drawRanch()}
+ if(!R.say)rline();else rbtn();drawRanch();ctJoin()}
 /* 點牧場的寵物：每次反應不一樣，一直點還會怕癢、頭暈、跑走、大家一起跳 */
 const RXM={hop:1300,spin:1000,dash:1300,dance:1700,high:1100,love:1500,sq:900,ask:1100,gift:1700,tick:1100,dizzy:1900,flee:1200,all:1700},
 RXS={spin:'turn',dash:'step',dance:'call',high:'jump',love:'pat',sq:'duck',gift:'find',dizzy:'drw',flee:'bad',all:'full'},
@@ -3493,7 +3512,7 @@ function rxTell(b,say){if(!mateOn()||!b.rx)return;const k=b.rx.k,f=b.rx.fid!=nul
 // 點了裝飾，對方的牧場也演一次（s 是「哪個裝飾~這次的亂數」）
 const dcTell=(d,r)=>{if(mateOn())gs({pz:{i:Date.now().toString(36)+Math.random().toString(36).slice(2,4),k:'dc',b:'m',f:null,s:d.k+'~'+r}})};
 function dcSee(e){const[k,r]=String(e.s||'').split('~'),d=rdLay(rdNow(),R.W,R.H).find(d=>d.k==k),q=R.a.find(o=>o.mt==1);if(!d||!q||!(+r>=0&&+r<1))return;if(k=='rd_bird'){if(!R.bird)birdGo(d,q)}else if(Object.hasOwn(DCX,k)&&!R.dc?.[k]&&!(R.dcR&&DCX[k].r))dcDo(d,+r)}
-function rxSee(e){if(GMq||R.pl||R.ct||INV||v0()!='ranch'||document.hidden||!R.a)return;if(e.k=='dc')return dcSee(e);const b=rxUn(e.b),f=e.f?rxUn(e.f):null,k=e.k,now=performance.now();if(!b||!Object.hasOwn(RXM,k)||rxOn(b,now)&&XD[b.rx?.k]||/^(nuz|smk|sec|nap|chs)$/.test(k)&&(!f||f==b))return;
+function rxSee(e){if(e.k=='ct')return ctJoin();if(GMq||R.pl||R.ct||INV||v0()!='ranch'||document.hidden||!R.a)return;if(e.k=='dc')return dcSee(e);const b=rxUn(e.b),f=e.f?rxUn(e.f):null,k=e.k,now=performance.now();if(!b||!Object.hasOwn(RXM,k)||rxOn(b,now)&&XD[b.rx?.k]||/^(nuz|smk|sec|nap|chs)$/.test(k)&&(!f||f==b))return;
  R.a.forEach(o=>o.go=0);b.w=6;b.tj=now;rxA=now+12e3;const say=String(e.s||'').slice(0,40);if(RXN[k])rxSet(b,k,f);else{b.rx={k,t:now,x:b.x,d:b.dx};if(k=='flee')b.rx.to=b.x+wd(b.k)/2>R.W/2?2:R.W-wd(b.k)-3;if(k=='all')for(const o of R.a)if(o!=b){o.rx=null;o.w=6;o.tj=now+Math.random()*260}}
  b.rx.say=say;if(RXS[k])snd(RXS[k],0,1);rsay(say);quick1(drawRanch,(b.rx.ms||RXM[k])+350)}
 let rxL='';function rxGo(b){const now=performance.now();{const l=b.rx?.k=='w'&&b.rx.t==b.tj?R.a.find(o=>o.id==b.rx.ld):b,q=l?.rx;if(q&&XD[q.k]&&q.t==l.tj&&now-q.t<xT(q.n)+XD[q.k]){b.tl=now;return{c:cry(b.k),n:2,k:q.k,near:1,old:1,say:q.say||$('#rs').textContent,ms:q.ms-(now-q.t)+350}}}b.tc=now-(b.tl||-9e9)<1900?(b.tc||0)+1:1;b.tl=now;const n=b.tc,eg=b.stay;let k=n==4?'tick':n==8?'dizzy':n==12&&!eg?'flee':n==16?'all':'';
