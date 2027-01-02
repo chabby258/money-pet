@@ -4798,6 +4798,8 @@ const MCN=2,MCH=5,mcDue=()=>live&&!late&&mode=='db'&&!!cfg().pet&&(cfg().mc||'')
 var mcT=0;function mornCk(){try{if(mcT||!mcDue())return;mcT=setTimeout(async()=>{await isReady;mcT=0;if(document.hidden||!mcDue())return;if(mcBusy()){mcT=setTimeout(()=>{mcT=0;mornCk()},1500);return}
  const P=cfg().pet,c0=cook(),ad=Math.max(0,Math.min(MCN,CKM-c0)),full=c0+ad>=CKM;putCfg({mc:today(),pet:{...P,cw:(P.cw||0)+ad}});snd('loot');okBox({t:new Date().getHours()<12?'早安！':'你來了！',n:ad?`送你 ${ad} 塊餅乾`:'餅乾已經滿了！',b:ad?`現在有 ${cook()} 塊${full?'，滿了！':''}`:'今天的放不進去',s:full?`餅乾最多放 ${CKM} 塊，先拿去餵${cfg().name}，明天才放得下。`:'明天打開還有。'})},1200)}catch(_){}}
 /* 之前兩個人抽到一樣的，等於白抽，補恩恩重抽一次 */
+// 買過的加碼結局後來被換掉：一種退 EN_C 塊。退完就從看過的紀錄拿掉，所以不會退兩次；放不下就等有位子再退
+var enRT=0;function enRf(){try{if(enRT||!live||late||mode!='db'||!cfg().pet||mcBusy())return;const f=()=>{const en={...(cfg().en||{})};let n=0;for(const k in en){const l=ctCE(k),o=String(en[k]||''),v=[...o].filter(x=>!l[x-1]?.old).join('');if(v!=o){n+=o.length-v.length;en[k]=v}}return[n*EN_C,en]};if(!f()[0])return;enRT=setTimeout(()=>{enRT=0;const[n,en]=f(),P=cfg().pet;if(!n||!P||document.hidden||mcBusy()||cook()+n>CKM)return;putCfg({en,pet:{...P,cw:(P.cw||0)+n}});snd('loot');okBox({t:'餅乾退給你',n:`退你 ${n} 塊餅乾`,b:`現在有 ${cook()} 塊`,s:'你買過的加碼結局換新的了，那次不算。'})},2500)}catch(_){}}
 var djG=0;function djFix(){try{if(djG||!live||mode!='db'||document.body.dataset.v!='day'||!PL||!PT?.n||cfg().djf||!oldP())return;if(!/恩/.test(nick())||/恩/.test(mate()))return;const n=Object.keys(cfg().loot||{}).some(k=>'sd'.includes(LOOT[k]?.[1])&&dPt(k));if(!n)return;djG=1;setTimeout(()=>{if(cfg().djf)return;putCfg({djf:1,jd:(cfg().jd||0)+1,jcq:[...String(cfg().jcq||'').split(',').filter(Boolean),'djfix'].join(',')});snd('loot');toast('之前抽到重複的，補你重抽一次！到牧場的集點卡抽')},5200)}catch(_){}}
 /* 以前先記帳才領蛋的人，那天沒算到，補回來 */
 function eggFix(){const P=cfg().pet;if(!live||!P?.start)return;const l=Object.values(cfg().pets||{}).map(x=>x?.end||'').sort().at(-1);if(l&&P.start==shift(l,1)&&l<=today()&&logged().has(l))putCfg({pet:{...P,start:l}})}
@@ -4820,7 +4822,7 @@ function pnSync(){if(!PUSH_URL||!live||mode!='db'||late||!cfg().pnk||pnQ)return;
 // 預設要開：手機第一次打開時問一次，按「好」就開（iPhone 規定要本人按過才能傳）。說過不用就不再問，設定裡還是能開
 let pnA=0;function pnAsk(){if(pnA||!PUSH_URL||!live||mode!='db'||late||!/iPhone|iPad|Android/.test(navigator.userAgent)||!pnSW()||pnIOS()||jget('mp-pn',null)!=null||Notification.permission=='denied'||!cfg().pet)return;pnA=1;
  const go=()=>{if(jget('mp-pn',null)!=null)return;if(v0()!='day'||$('dialog[open]')||RD||B&&!B.done||document.hidden)return setTimeout(go,4e3);$('#pnd').showModal()};setTimeout(go,3e3)}
-function render(){sorry();pnSync();paintPn();pnAsk();evo();djFix();cmpGift();ck15();ck100();mornCk();ckCap();
+function render(){sorry();pnSync();paintPn();pnAsk();evo();djFix();cmpGift();ck15();ck100();mornCk();enRf();ckCap();
  const v=document.body.dataset.v,t=today(),C=cfg(),wait=mode=='wait'||mode=='load',p=petState();
  /* 首頁 */
  const nm=C.name;$('#nm').textContent=nm;$('#nd').textContent=p.any?p.kind:EGG[p.P.egg];$('#n2').textContent=p.any?`第 ${p.n} 天`:'';
