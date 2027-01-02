@@ -3031,10 +3031,11 @@ const ornW=()=>{const r=wear('r');return r&&RFL.has(r)&&SP['rr_'+r]?wd('rr_'+r)+
 const bodyC=(k,p)=>{const w=wd(k);if(!k.includes('+'))return w/2;const B=SP[p.spr],R=SP[k],bw=wd(p.spr),H=B.length;let best=-1,bx=0;for(let x=0;x<=w-bw;x++){let n=0;for(let j=0;j<H;j++){const a=B[j],b=R[R.length-H+j]||'';for(let i=0;i<a.length;i++)if(a[i]=='K'&&b[x+i]=='K')n++}if(n>best){best=n;bx=x}}return bx+bw/2},turnL=(L,k,p)=>{const d=Math.round(bodyC(k,p)*2-wd(k));return d?{...L,sp:(n,x,y,o)=>L.sp(n,n==k&&o?.flip?x+d:x,y,o)}:L};
 // 睡覺閉眼睛：在牠身上找到兩隻眼睛，換成短短一條線。戴墨鏡、眼罩看不到眼睛的不用換
 const EYZ={n_x13:[2,6,4],n_x14:[2,6,3],n_dot:[2,6,4],n_stripe:[2,6,5],n_bolt:[2,6,5],n_capy:[2,6,4],n_x1:[3,5,3],n_x2:[2,6,5],n_x3:[2,6,4],n_x4:[3,5,3],n_x7:[5,9,2],n_x8:[4,8,3],c_dot:[3,7,4],c_x7:[6,12,3],c_x8:[5,9,3],big_bolt:[14,18,3],big_x7:[5,13,4],big_x8:[8,16,5]},
- shutE=k=>{const m=/^(n|c|big)_([a-z0-9]+)/.exec(k);if(!m)return k;const n=k+'~z';if(SP[n])return n;const b0=m[0],b1=SP[m[1]=='big'?b0+'_brave':b0],b=b1&&/_sec/.test(k)?secHd(m[2],b1).slice(0,(EYZ[b0]||EYE['a_'+m[2]]||EYE.n)[2]+2):b1;if(!b)return k;
- const[l,q,y]=EYZ[b0]||EYE[(m[1]=='big'?'a':m[1])+'_'+m[2]]||EYE.n,R=SP[k],W=wd(k),bw=Math.max(...b.map(x=>x.length));let best=-1,X=0,Y=0;
+ secE={},/* 祕密款的眼睛：沒戴東西時的位置 */
+ shutE=k=>{const m=/^(n|c|big)_([a-z0-9]+)/.exec(k);if(!m)return k;const n=k+'~z';if(SP[n])return n;const b0=m[0],sb=(/^big_[a-z0-9]+_sec\d?(?=\+)/.exec(k)||[])[0];if(sb&&SP[sb])shutE(sb);const se=sb&&secE[sb],b1=SP[m[1]=='big'?b0+'_brave':b0],b=se?SP[sb]:b1&&/_sec/.test(k)?secHd(m[2],b1).slice(0,(EYZ[b0]||EYE['a_'+m[2]]||EYE.n)[2]+2):b1;if(!b)return k;
+ const[l,q,y]=se||EYZ[b0]||EYE[(m[1]=='big'?'a':m[1])+'_'+m[2]]||EYE.n,R=SP[k],W=wd(k),bw=Math.max(...b.map(x=>x.length));let best=-1,X=0,Y=0;
  for(let dy=0;dy<=R.length-b.length;dy++)for(let dx=0;dx<=W-bw;dx++){let c=0;for(let j=0;j<b.length;j++)for(let i=0;i<b[j].length;i++)if(b[j][i]=='K'&&R[j+dy][i+dx]=='K')c++;if(c>=best){best=c;X=dx;Y=dy}}
- const G=R.map(x=>[...x.padEnd(W,'.')]),g=(a,c)=>G[c]?.[a]=='K',pd=b0=='big_x5',E=[[l+X,-1],[q+X,1]],yy=y+Y;
+ if(/_sec\d?$/.test(k))secE[k]=[l+X,q+X,y+Y];const G=R.map(x=>[...x.padEnd(W,'.')]),g=(a,c)=>G[c]?.[a]=='K',pd=b0=='big_x5',E=[[l+X,-1],[q+X,1]],yy=y+Y;
  if(pd){for(const[x,d]of E)if(G[yy]?.[x]=='.'&&g(x-1,yy)&&g(x+1,yy)&&g(x,yy-1)&&g(x,yy+1))G[yy][x+d]='.'}
  else if(E.every(([x])=>g(x,yy)&&!(g(x-1,yy)&&g(x+1,yy)))){for(const[x]of E)G[yy][x]='.';
   const bad=P=>P.some(([a,c])=>!G[c]||G[c][a]==null||g(a,c)||g(a-1,c)||g(a+1,c)||g(a,c-1)||g(a,c+1)),dg=P=>P.reduce((z,[a,c])=>z+g(a-1,c-1)+g(a+1,c-1)+g(a-1,c+1)+g(a+1,c+1),0);
@@ -3044,11 +3045,15 @@ const EYZ={n_x13:[2,6,4],n_x14:[2,6,3],n_dot:[2,6,4],n_stripe:[2,6,5],n_bolt:[2,
 // 睡覺：躺在棉被裡只露出頭，棉被跟著呼吸上下動。夜貓子醒著就半瞇眼，睡著時換回一般的臉再閉眼，才分得出來
 /* 雪貓頭鷹的頭不一樣，睡覺用自己的頭（切掉兩邊放翅膀的空白） */SP.big_x9_secb=secHd('x9').map(r=>r.join(''));SEC0.big_x9_secb={c:SP.big_x9_secb.join('/'),e:[],h:SP.big_x9_secb.length,x:[]};
 const BEDY={big_capy:7,big_x5:6,big_x12:6},
- bedP=p=>p.sp=='x9'&&p.hab=='sec'&&p.s>2?{...p,spr:'big_x9_secb'}:/^(night|sec)$/.test(p.hab)&&p.s>2?{...p,hab:'brave',spr:p.spr.replace(/_(night|sec)$/,'_brave')}:p,
- drawBed=(L,p,flip,nz)=>{const q=bedP(p),k0=look(q),k=shutE(k0),b0=q.spr,B=SP[b0],R=SP[k],W=wd(k),bw=wd(b0),HH=R.length,id=(/^(n|c|big)_[a-z0-9]+/.exec(b0)||[''])[0],E=EYZ[id]||EYE[id.replace('big_','a_')]||EYE.n,gp=BEDY[id]||(p.s>2?5:4);
+ bedP=p=>p.sp=='x9'&&p.hab=='sec'&&p.s>2?{...p,spr:'big_x9_secb'}:p.hab=='night'&&p.s>2?{...p,hab:'brave',spr:p.spr.replace(/_night$/,'_brave')}:p,
+ // 祕密款的眼睛在第幾列：閉眼睛時有改到的那一列
+ secEy=k=>{const a=SP[k],b=SP[shutE(k)],i=a.findIndex((r,j)=>r.replace(/\.+$/,'')!=b[j]);return i<0?null:i},
+ // 棉被上面只露出一兩點的毛，看起來像灰塵，拿掉。n：露出幾列
+ bedCut=(k,n,W)=>{const id=k+'~b'+n;if(SP[id])return id;const G=SP[k].map(r=>[...r.padEnd(W,'.')]),S=new Set,Z=[];for(let y=0;y<n;y++)for(let x=0;x<(G[y]||[]).length;x++){if(G[y][x]=='.'||S.has(y+','+x))continue;const q=[[y,x]];S.add(y+','+x);for(const[a,b]of q)for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const Y=a+i,X=b+j,t=Y+','+X;if(Y>=0&&Y<n&&G[Y]?.[X]&&G[Y][X]!='.'&&!S.has(t)){S.add(t);q.push([Y,X])}}Z.push(q)}const h=Z.reduce((a,q)=>q.length>a.length?q:a,[]).map(q=>q[1]),lo=Math.min(...h),hi=Math.max(...h);for(const q of Z)if(q.length<4&&q.every(([a,b])=>a>=n-3&&(b<lo||b>hi)))q.forEach(([a,b])=>G[a][b]='.');SP[id]=G.map(r=>r.join(''));return id},
+ drawBed=(L,p,flip,nz)=>{const q=bedP(p),k0=look(q),k=shutE(k0),b0=q.spr,B=SP[b0],R=SP[k],bw=wd(b0),W=Math.max(wd(k),bw),HH=R.length,id=(/^(n|c|big)_[a-z0-9]+/.exec(b0)||[''])[0],E=EYZ[id]||EYE[id.replace('big_','a_')]||EYE.n,gp=BEDY[id]||(p.s>2?5:4);
  let bx=0,dy=0,bs=-1;for(let j0=0;j0<=HH-B.length;j0++)for(let i0=0;i0<=W-bw;i0++){let n=0;B.forEach((r,j)=>[...r].forEach((c,i)=>{if(c=='K'&&SP[k0][j+j0]?.[i+i0]=='K')n++}));if(n>=bs){bs=n;bx=i0;dy=j0}}
- const ey=dy+E[2]+(id.startsWith('big')&&b0!='big_x9_secb'?B.length-SP[id+'_brave'].length:0),up=Math.max(0,8-(HH-ey-gp)),y=29-HH-up,by=y+ey+gp-(still?0:T%2),bl=flip?W-bx-bw:bx,x=Math.max(0,4-bx)+bx-bl,X=Math.max(0,x+bl-3),WW=Math.min(bw+6,41-X);
- if(L.bg&&!flip)halo(k,x,y);L1.sp(k,x,y,{mask:1,flip});
+ const ey=/_sec$/.test(b0)&&secEy(b0)!=null?dy+secEy(b0):dy+E[2]+(id.startsWith('big')&&b0!='big_x9_secb'?B.length-SP[id+'_brave'].length:0),up=Math.max(0,8-(HH-ey-gp)),y=29-HH-up,by=y+ey+gp-(still?0:T%2),bl=flip?W-bx-bw:bx,x=Math.max(0,4-bx)+bx-bl,X=Math.max(0,x+bl-3),WW=Math.min(bw+6,41-X);
+ const kb=/_sec$/.test(b0)?bedCut(k,ey+gp,W):k;if(L.bg&&!flip)halo(kb,x,y);L1.sp(kb,x,y,{mask:1,flip});
  L1.box(X-1,by-1,WW+2,30-by,0);L1.line(X+1,by,X+WW-2,by);L1.line(X,by+1,X,28);L1.line(X+WW-1,by+1,X+WW-1,28);L1.line(X+1,by+2,X+WW-2,by+2);L1.line(X,28,X+WW-1,28);
  for(let j=by+4;j<27;j++)for(let i=X+2;i<X+WW-2;i++){const a=(i-X)%6,b=(j-by)%4;if(a==3&&b==1||a==0&&b==3)L1.dot(i,j,.8)}
  const f=still?0:T%2;L1.sp('zz',Math.min(41,X+WW+1),15-f);if(!nz||X+WW<30)L1.sp('zz',Math.min(45,X+WW+5),10+f,{v:.6})/* 太寬的不要碰到月亮 */};
