@@ -5,6 +5,7 @@
 const CTF=({SND,SP,CTA,ctMel,ctU,ezz,ctP,ctQk,ctSh,ctSq,ctIt,ctDiz,ctCirc,ctStar,ctFin,ctNote,ctHe,ctBig,ctAl,arc,wd,CF,cw_,ch_,hdOfK,hdAt,R})=>{
 Object.assign(SND,{en_fart:[[150,60,90],[190,50,110],[130,70,80],[170,60,95],[110,220,60]],en_slurp:[[300,420,1500],[1500,60,2100]],en_zap:[...Array(12)].map((_,i)=>[700+i*977%2300,16]),en_quack:[[620,70,420],[0,50],[640,120,380]],en_hic:[[500,50,1300],[0,40],[900,30,500]],en_chomp:[[900,30,300],[0,30],[700,40,200],[0,30],[500,30,180]],en_bell:[[2093,70],[1568,70],[2093,70],[1568,70],[2093,200]],en_grow:[[120,500,520]],
  ctm_e1:ctMel('E5 - E5 F5 G5 - E5 - C5 D5 E5 C5 G4 - G4 - E5 - E5 F5 G5 - C6 - B5 A5 G5 F5 E5 D5 C5 - A5 - A5 B5 C6 - A5 - F5 G5 A5 F5 C5 - C5 - G5 F5 E5 D5 C5 D5 E5 F5 G5 - B5 - C6 - - -',96),
+ ctm_e0:[...ctMel('G5 - G5 - C6 - G5 - E5 G5 C6 E6 D6 - - - F5 A5 C6 F6 E6 - C6 - D6 B5 G5 B5 C6 - - -',110),...ctMel('G5 G5 - G5 A5 G5 E5 - C5 D5 E5 - D5 - G4 - G5 G5 - G5 A5 B5 C6 - B5 A5 G5 - C6 - - - E6 E6 - E6 D6 C6 A5 - G5 A5 C6 - A5 - G5 -',125)],
  ctm_e2:ctMel('C4 - D#4 - F#4 - D#4 - C4 - D#4 - F#4 G4 F#4 - C4 - D#4 - F#4 - A4 - G#4 - F#4 - D#4 - - - C4 - D#4 - F#4 - D#4 - C5 - A4 - F#4 D#4 C4 -',150),
  ctm_e3:ctMel('C5 G5 E5 C6 G5 E6 C6 G5 D5 A5 F#5 D6 A5 F#6 D6 A5 C5 G5 E5 C6 G5 E6 C6 G5 B4 F#5 D#5 B5 F#5 D#6 B5 F#5',190),
  ctm_e4:ctMel('G5 G5 - G5 A5 G5 E5 - C5 D5 E5 - D5 - G4 - G5 G5 - G5 A5 B5 C6 - B5 A5 G5 - C6 - - - E6 E6 - E6 D6 C6 A5 - G5 A5 C6 - A5 - G5 -',125)});
@@ -64,7 +65,7 @@ X.dance=[
   const p=mv(v,38,CF,[2.9,3.3,38,CF,14],[3.3,3.6,30,CF,3],[4.1,4.45,48,CF,8],[5.1,5.5,18,hd(b)+hdOfK(b)+1,18]),h=v>6?J(v,5.3,4):0;
   if(v>5.5)for(let i=0;i<9;i++){const g=i*.698+v*1.5;for(let r=13;r<32;r+=2)L.dot(Math.round(p.x+Math.cos(g)*r),Math.round(p.y-h-9+Math.sin(g)*r),.6)}
   I(L,'baby',p.x,p.y-h-(v<5.1?J(v,9,1.5):0),{f:v<4.1||v>5.1&&v<5.5?1:0,sx:.9,sy:.9});if(at(v,3.5,5.1))for(let i=0;i<2;i++)hrt(L,v,p.x,p.y-20,i);ctFin(L,v-6)}},
-{c:4,s:7.6,e:()=>[[62,CF,1],[14,CF,0]],q:[[.9,'jump','看我的！'],[1.5,'ct_thump','劈腿——！'],[2,'ct_snap','嘶————！'],[2.4,'no','褲子破了？！'],[3.3,0,'……可是你沒有穿褲子啊'],[4.2,'ct_creak','是地板破了！！'],[4.9,'ct_dn'],[5.9,'ct_boing'],[6.4,'win','劈得太用力了']],
+{old:1,c:4,s:7.6,e:()=>[[62,CF,1],[14,CF,0]],q:[[.9,'jump','看我的！'],[1.5,'ct_thump','劈腿——！'],[2,'ct_snap','嘶————！'],[2.4,'no','褲子破了？！'],[3.3,0,'……可是你沒有穿褲子啊'],[4.2,'ct_creak','是地板破了！！'],[4.9,'ct_dn'],[5.9,'ct_boing'],[6.4,'win','劈得太用力了']],
  au:(v,i)=>at(v,2,3.2)?{dy:-J(v,14,2)}:0,
  g(L0,v,[a,b]){const L=sh(L0,v,1.5,4.2);if(v<4.2){rays(L,v);}ball(L,v<.9?v:0,38,12);
   const o=ctU(v,4.2,4.9),W=o*25;if(o>0&&v<6.9){const z=v>6.4?1-ctU(v,6.4,6.9):1;for(let j=-4;j<=5;j++){const w=Math.sqrt(1-(j/5.5)**2)*W*z;B(L,38-w,CF+j,w*2,1,1)}for(let i=0;i<9;i++)B(L,38-W*z+i*W*z/4,CF-5+(i%2)*2,2,2,1)}
@@ -81,7 +82,19 @@ X.dance=[
   else if(v<4.3){const q=v-2.1,t=Math.min(3.6,v)-2.1,l=(t*3.3|0)%2;ctP(L,b,20-t*4,CF-(l?2:0),{f:0,sy:1.1,sx:.92,r:l?.08:-.08,z:v<3.6});const f=ctU(v,3.5,3.65);ctP(L,a,56+t*4,CF-(l?0:2)*(1-f),{f:1,sy:1.1-f*.65,sx:.92+f*.5,z:v<3.6});puff(L,v,3.6,62);if(v<3.5)L.sp('note',36,36-(q*6|0)%4,{v:.5})}
   else if(v<5.9){const d=Math.sin(v*40);ctP(L,b,13+d,CF,{f:0,sy:.9});ctP(L,a,63+d,CF,{f:1,sy:.9});swt(L,v,13,hd(b));swt(L,v,63,hd(a))}
   else{const m=Math.sin(v*5.3),h=J(v,5.3,4);ctP(L,b,13+m*3,CF-h,{f:m>0?0:1});ctP(L,a,63+m*3,CF-h,{f:m>0?0:1})}
-  if(v>4.3){const D=v>5.9,m=Math.sin(v*5.3),U=cl(L,(x,y)=>y<CF);I(U,'doll',38+(D?m*5:0),CF+32*(1-e)-(D?J(v,5.3,7):0),{sx:2+(D?.15*m:0),sy:2.1-(D?.25*(1-Math.abs(m)):0),f:D&&m>0?1:0,r:D?m*.12:0});if(!D){for(let i=0;i<8;i++)B(L,20+i*5,CF-1-(i*3+(v*12|0))%4,2,2);if(v>5)for(const[x,y]of[[20,26],[56,26]]){L.line(x-2,y-2,x+2,y+2);L.line(x+2,y-2,x-2,y+2)}}else for(let i=0;i<4;i++)ctNote(L,v,[26,50,8,68][i],[28,26,34,32][i],i)}ctFin(L,v-6.6)}}];
+  if(v>4.3){const D=v>5.9,m=Math.sin(v*5.3),U=cl(L,(x,y)=>y<CF);I(U,'doll',38+(D?m*5:0),CF+32*(1-e)-(D?J(v,5.3,7):0),{sx:2+(D?.15*m:0),sy:2.1-(D?.25*(1-Math.abs(m)):0),f:D&&m>0?1:0,r:D?m*.12:0});if(!D){for(let i=0;i<8;i++)B(L,20+i*5,CF-1-(i*3+(v*12|0))%4,2,2);if(v>5)for(const[x,y]of[[20,26],[56,26]]){L.line(x-2,y-2,x+2,y+2);L.line(x+2,y-2,x-2,y+2)}}else for(let i=0;i<4;i++)ctNote(L,v,[26,50,8,68][i],[28,26,34,32][i],i)}ctFin(L,v-6.6)}},
+{c:4,s:8,e:()=>[[60,CF,1],[16,CF,0]],q:[[.4,'ct_creak','奇怪，停不下來…'],[1.4,'ask','……身上怎麼有線？'],[2.2,'ct_up','是誰在上面拉！！'],[3.1,'v_boo','小豬：嘿嘿，跳快一點～'],[4.2,'turn','我們拉回去！'],[4.7,'ct_dn'],[5.05,'ct_bam'],[5.5,'ctm_e4','換你跳！！'],[6.6,'win','小豬跳得比較好']],
+ g(L1,v,[a,b]){const cam=Math.round(48*ezz((v-2.2)/.5)*(1-ezz((v-4.25)/.4)));if(cam)L1.down(cam);const L=sh(cam?ctSh(L1,cam):L1,v,5.05),on=ctU(v,.3,.8),pl=at(v,4.2,5),k=v*7,ja=v<4.2?Math.max(0,Math.sin(k))*9:v<5?J(v,16,2):J(v,5.3,4),jb=v<4.2?Math.max(0,Math.sin(k+1.9))*9:v<5?J(v+.1,16,2):J(v+.2,5.3,4),ra=v<4.2?Math.sin(k)*.35*on:0,ya=CF-ja*on-(1-on)*J(v,5.3,4),yb=CF-jb*on-(1-on)*J(v,5.3,4),A=56+4*ezz((v-5)/.4),C=20-4*ezz((v-5)/.4);
+  if(v<2.2){rays(L,v);ball(L,v,38,12)}
+  ctP(L,b,C,yb,{f:0,r:-ra});ctP(L,a,A,ya,{f:1,r:ra});
+  if(v<5){const T=-5,sw=Math.sin(k)*5;[[C,yb,b,-1],[A,ya,a,1]].forEach(([x,y,o,s])=>{for(const d of[-1,1]){const y0=y-ch_(o)*(d<0?.45:.9),t=T+d*s*sw*.5;if(on<1&&v<.3)continue;L.line(x+d*cw_(o)*.35,y0,x+d*6,y0+(t-y0)*on,1)}if(on>=1){B(L,x-8,T-1,17,2);B(L,x-1,T-5,2,9)}});
+   if(v>1.4&&v<2.2){qu(L,C,hd(b)-12);qu(L,A,hd(a)-12)}}
+  // 上面的小豬
+  const P=mv(v,38,-8,[4.7,5.05,38,CF,0,0,2]),m=Math.sin(v*5.3),up=v<5.5?(at(v,2.2,4.2)?J(v,7,2):0):J(v,5.3,7),S=2.1;if(v<4.7&&v>2)for(let i=0;i<5;i++)ctCirc(L,18+i*10,-6,5,1,0),B(L,14+i*10,-6,9,5,0);
+  if(v>2)I(L,'pig2',P.x+(pl&&v<4.7?Math.sin(v*40)*1.5:0)+(v>5.5?m*4:0),P.y-up,{sx:S*(v>5.5?1-.12*m:1),sy:S*ctSq(v,.5,5.05)*(v>5.5?1+.12*m:1),f:v>5.5&&m>0?1:0,r:v>5.5?m*.16:0});
+  if(v<4.7&&v>2)for(const[x,s]of[[C,-1],[A,1]])L.line(38+s*9,-16,x-s*5,-6);
+  if(v>5.5)for(const[x,o,y,s]of[[C,b,yb,-1],[A,a,ya,1]])for(const d of[4,12])L.line(x-s*cw_(o)*.4,y-ch_(o)*.5,38+m*4+s*9,CF-up-d,.8);
+  puff(L,v,5.05,38,CF,1.3);if(v>5.5)for(let i=0;i<3;i++)ctNote(L,v,[30,46,38][i],[30,28,22][i],i);ctFin(L,v-6.6)}}];
 
 /* ---------- 疊羅漢：第 1.6 秒大隻 g 在中間 38，小隻 p 站在牠頭上 ---------- */
 const GP=o=>{const i=ctBig(o);return[o[i],o[1-i]]},top=g=>CF-ch_(g)+2,
@@ -95,7 +108,7 @@ X.stack=[
   if(v<1.5||G.y>-5)pt(L,g,G,{f:at(v,3.6,4.5)?(v*3|0)%2:v>1.5&&v<2.1?1:0,sy:ctSq(v,.3,3.3),sx:1});
   if(at(v,2.3,3.3)){const r=3+(v-2.3)*11;for(let i=0;i<36;i++)L.dot(Math.round(38+Math.cos(i*.175)*r),Math.round(CF+2+Math.sin(i*.175)*2.5))}puff(L,v,3.3,38,CF,1.4);
   if(at(v,3.9,4.5))qu(L,38,hd(g)-3);if(at(v,6.2,6.6))for(let i=0;i<4;i++)L.line(26+i*4,CF-5-i%2*4,30+i*4,CF-5-i%2*4);ctFin(L,v-6.7)}},
-{c:1.6,s:7.9,e:ends(12,42),q:[[.5,'land','再疊！'],[1,'land'],[1.5,'land'],[2,'land','疊得好穩！'],[2.7,'step','大隻的：我看看多高了'],[3.7,0,'……'],[4.3,'ask','……咦？'],[4.9,0,'！！！'],[5.4,'ct_dn'],[5.75,'ct_bam'],[6.1,'ct_bonk'],[6.4,'ct_bonk'],[6.9,'win','你是最下面那個，不能走！']],
+{old:1,c:1.6,s:7.9,e:ends(12,42),q:[[.5,'land','再疊！'],[1,'land'],[1.5,'land'],[2,'land','疊得好穩！'],[2.7,'step','大隻的：我看看多高了'],[3.7,0,'……'],[4.3,'ask','……咦？'],[4.9,0,'！！！'],[5.4,'ct_dn'],[5.75,'ct_bam'],[6.1,'ct_bonk'],[6.4,'ct_bonk'],[6.9,'win','你是最下面那個，不能走！']],
  g(L1,v,o){const[g,p]=GP(o),K=['ct_gift','pb','ct_cake','l_tv'],T=[.5,1,1.5,2],H0=top(g)-ch_(p)+2,hi=H0-K.reduce((n,k,i)=>n+SP[k].length*ezz((v-T[i]+.4)/.5),0),cam=Math.round(Math.max(0,10-hi)*(1-ezz((v-5.4)/.3)));if(cam)L1.down(cam);const L0=cam?ctSh(L1,cam):L1,L=sh(L0,v,5.75),f=ctU(v,5.4,5.75),G=mv(v,38,CF,[2.7,3.5,12,CF,2]);
   const wb=v<2.7?Math.sin(v*5)*.6:at(v,4.9,5.4)?Math.sin(v*50)*1.2:0;
   pt(L,g,{...G,y:G.y-(v>2.7&&v<3.5?J(v,14,2):0)},{f:v>3.5?0:v>2.7?1:0,sy:ctSq(v,.12,...T)});
@@ -121,13 +134,45 @@ X.stack=[
    if(v>2.9&&of<0){const ey=Math.round(T+ch_(g)*.45);B(C,X-5,ey-2,11,6,1);if((v*1.2%1)<.85)for(const s of[-3,2])B(C,X+s,ey-1,2,4,0)}
    if(v>.9||of>0)ctIt(C,'l_cowboy',X+dx+wk*1.5+ar,T-ch_(p)+hdOfK(p)+3)}
   if(at(v,5.25,6))ex(L,X,T-ch_(p)-3+6);if(v>6.2)for(const i of[0,1]){const q=ctU(v,6.25+i*.2,6.7+i*.2),x=60-(i?14:30)*q,y=44+(hd(i?p:g)-5-44)*q-Math.sin(q*3.14)*8;if(q>0){B(L,x-5,y-5,11,7,1);B(L,x-4,y-4,9,5,0);ctStar(L,x,y-2,1)}}ctFin(L,v-6.5)}},
-{c:1.6,s:8.2,e:ends(20,56),q:[[.6,'ct_thump','地板怎麼在動？'],[1,'ct_thump'],[1.5,'en_grow','！！！'],[2.9,'ct_bam','原來一直站在牠頭上！！'],[4,0,'牠：頭上癢癢的…'],[4.7,'ct_sn','牠：哈…哈…'],[5.45,'ct_bam','哈啾！！！'],[6.5,'land'],[6.9,'win','牠又回去睡了']],
+{old:1,c:1.6,s:8.2,e:ends(20,56),q:[[.6,'ct_thump','地板怎麼在動？'],[1,'ct_thump'],[1.5,'en_grow','！！！'],[2.9,'ct_bam','原來一直站在牠頭上！！'],[4,0,'牠：頭上癢癢的…'],[4.7,'ct_sn','牠：哈…哈…'],[5.45,'ct_bam','哈啾！！！'],[6.5,'land'],[6.9,'win','牠又回去睡了']],
  au:(v)=>at(v,1.5,5.4)?{sy:.85}:at(v,5.45,6.4)?{r:(v-5.45)*9,dy:-Math.sin(ctU(v,5.45,6.4)*3.14)*14}:0,
  g(L0,v,o){const[g,p]=GP(o),L=sh(L0,v,.6,1,1.5,1.8,2.1,2.9,5.45),e=ezz((v-1.5)/1.3),dn=ezz((v-5.9)/.9),z=1-.45*e,S=Math.min(2.6,62/cw_(g),58/ch_(g)),H=ch_(g)*S,top0=CF+2+(34-CF-2)*e+50*dn,sw=at(v,4,4.7)?Math.sin(v*22)*2:0,hz=v>4.7&&v<5.45?ctU(v,4.7,5.45)*5:0;
   if(v>1.5)ctP(cl(L,(x,y)=>y<66),g,38+sw,top0+H+hdOfK(g)*-S+hz,{sx:S,sy:S,z:v<2.9||v>4.7||(v*.9%1)>.9});
   if(v>1.5&&dn<1)for(let i=0;i<14;i++)B(L,3+i*5.3,CF+3-(i*7+(v*16|0))%6*(e<1||dn>0?1:.2),3,3,1);
   if(v<5.45){const y=Math.min(CF,top0+hz+1)-(at(v,.6,1.5)?J(v-.6,7.8,4):0),hg=ch_(g)*z;ctP(L,g,38+sw,y,{sx:z,sy:z});ctP(L,p,38+sw,y-hg+2*z,{sx:z,sy:z,f:v>1.5?(v*3|0)%2:0});if(at(v,2.9,4))ex(L,38+14,y-hg-4)}
-  else{const q=ctU(v,5.45,6.5),G=mv(v,38,34,[5.45,6.5,20,CF,26,-2]),P=mv(v,38,18,[5.45,6.5,56,CF,26,2]),k=.55+.45*q,h=v>6.9?J(v,6,3):0;pt(L,g,{...G,y:G.y-h},{sx:k,sy:k});pt(L,p,{...P,y:P.y-h},{sx:k,sy:k,f:1});if(v<5.9)for(let i=0;i<20;i++){const r=(v-5.45)*(60+i%5*25);B(L,38+Math.cos(i*.7)*r,40+Math.sin(i*.7)*r*.5,2,1)}for(let i=0;i<2;i++)if(v>6.9)L.sp('zz',Math.round(34+i*7),Math.round(CF-14-i*6-(v*2|0)%2))}ctFin(L0,v-6.9)}}];
+  else{const q=ctU(v,5.45,6.5),G=mv(v,38,34,[5.45,6.5,20,CF,26,-2]),P=mv(v,38,18,[5.45,6.5,56,CF,26,2]),k=.55+.45*q,h=v>6.9?J(v,6,3):0;pt(L,g,{...G,y:G.y-h},{sx:k,sy:k});pt(L,p,{...P,y:P.y-h},{sx:k,sy:k,f:1});if(v<5.9)for(let i=0;i<20;i++){const r=(v-5.45)*(60+i%5*25);B(L,38+Math.cos(i*.7)*r,40+Math.sin(i*.7)*r*.5,2,1)}for(let i=0;i<2;i++)if(v>6.9)L.sp('zz',Math.round(34+i*7),Math.round(CF-14-i*6-(v*2|0)%2))}ctFin(L0,v-6.9)}},
+{c:1.6,s:8.6,e:ends(20,56),q:[[.4,'ct_ding','叮！電梯來了？！'],[1.2,'ct_up','上樓囉～'],[1.9,'ct_ding','三樓：海底'],[2.9,'ct_up'],[3.6,'ct_ding','九樓：外太空'],[4.5,'ct_up'],[5.2,'ct_ding','頂樓：……'],[5.55,'no','廁所：有人啦！！！'],[6.1,'ct_dn','快關門快關門！'],[7,'ct_thump'],[7.3,'win','牠怎麼跟下來了']],
+ au:(v)=>at(v,1.2,7)?{hide:1}:0,
+ g(L0,v,o){const[g,p]=GP(o),L=sh(L0,v,7),P=ezz((v-1.2)/.7)+ezz((v-2.9)/.7)+ezz((v-4.5)/.7)-3*ezz((v-6.15)/.8),F=ezz((v-.1)/.5)*(1-ezz((v-7.05)/.25)),K=Math.min(1,34/Math.max(cw_(g),cw_(p)),50/(ch_(g)+ch_(p))),x=38-18*ezz((v-.1)/.6),y=CF,mo=at(v,1.2,1.9)||at(v,2.9,3.6)||at(v,4.5,5.2)||at(v,6.15,6.95),z=at(v,5.55,6.2);
+  // 右邊：每一層樓
+  if(F>.95||at(v,.6,7.1)){const X0=40,U=cl(L,(i,j)=>i>=X0&&i<75&&j>3&&j<CF);if(v>.7&&v<7.05){B(L,X0,4,36,CF-4,0);const fl=(n,d)=>{const Y=Math.round((P-n)*76);if(Math.abs(Y)>72)return;const C=ctSh(U,Y);const V=wr(U,(i,j)=>[i,j+Y]);d(V);B(V,X0,CF-2,36,2)};
+     fl(0,C=>{I(C,'l_rd_mill',57,CF-2)});
+     fl(1,C=>{for(let i=X0;i<76;i++){const q=Math.round(14+Math.sin(i*.4+v*5)*1.5);C.dot(i,q)}shk(C,57+Math.sin(v*3)*4,36,{f:Math.cos(v*3)>0?0:1});I(C,'l_squid',66,56);I(C,'dc_fish',47,50+Math.sin(v*6)*2);for(let i=0;i<4;i++)ctCirc(C,44+i*8,52-(v*12+i*9|0)%34,1)});
+     fl(2,C=>{B(C,X0,0,36,CF,1);for(let i=0;i<14;i++)C.dot(X0+i*17%35,6+i*13%48,0);I(C,'mt_ufo',57+Math.sin(v*3)*5,22);I(C,'slime',57+Math.sin(v*3)*5,17,{sx:.7,sy:.7});I(C,'mt_m7moon',58,54,{sx:.9,sy:.9})});
+     fl(3,C=>{for(let i=X0;i<76;i+=7)C.line(i,0,i,CF,.35);for(let j=6;j<CF;j+=7)C.line(X0,j,76,j,.35);I(C,'mt_m6toilet',57,CF-2);I(C,'poo',56+(z?Math.sin(v*50)*1.5:0),CF-12-(z?J(v,16,4):0),{sx:1.7,sy:1.7});if(z){for(const[i,j]of[[43,20],[57,14],[71,20]])C.line(57+(i-57)*.5,30+(j-30)*.5,i,j)}});
+     if(mo)for(let i=0;i<5;i++)B(U,43+i*7,(i*23+(v*190|0)*(v>6.1?-1:1)%60+120)%56+4,1,8,.6)}}
+  // 左邊：電梯
+  const E=Math.round(-70*(1-F)),W=ctSh(L,E);if(F>0){B(W,0,2,40,2);B(W,0,CF-1,40,2);B(W,0,2,2,CF-2);B(W,38,2,2,CF-2);const op=at(v,1.9,2.9)||at(v,3.6,4.5)||at(v,5.2,6.1);if(!op)B(W,37,12,3,CF-12);L.line(20,0,20,Math.max(0,E+2));for(let i=0;i<4;i++)B(W,8+i*7,6,4,3,(op?[0,1,2,3][Math.round(P)]==i:(v*9|0)%4==i)?1:.35)}
+  const sq=at(v,1.2,1.5)?.86:at(v,6.15,6.9)?1.08:ctSq(v,.25,7),b=mo?Math.sin(v*40)*.6:0,Q=K+(1-K)*(1-F),sp=ezz((v-7.1)/.3);
+  ctP(L,g,x+b,y-(v>7.3?J(v,6,3):0),{sx:Q,sy:Q*sq,f:0});ctP(L,p,x+b+(56-x)*sp,y-(ch_(g)*Q*sq-2)*(1-sp)-Math.sin(sp*3.14)*8-(v>7.3?J(v+.2,6,3):0)-(z?J(v,15,2):0),{sx:Q,sy:Q*sq,f:sp>0?1:0});
+  if(z)ex(L,x+12,14);if(v>6.9)I(L,'poo',38,CF-(v>7.3?J(v,6,6):0),{sx:1.7,sy:1.7});puff(L,v,7.05,38,CF,1.3);ctFin(L0,v-7.3)}},
+{c:1.6,s:8.6,e:o=>{const i=ctBig(o);return o.map((_,j)=>j==i?[24,CF,0]:[52,CF,1])},q:[[.4,'turn','合體——！！'],[.9,'ct_snap'],[1.15,'ct_snap'],[1.4,'ct_snap'],[1.7,'ct_ding','變身成機器人了！！'],[1.75,'ctm_e1'],[2.7,'mb_low','便便大怪獸來了！！'],[3.6,'ct_up','火箭拳！！！'],[4.1,'ct_bam','打飛了——！'],[5.1,'ct_dn','嗶…嗶…嗶…'],[5.7,0,'……沒電了'],[6.3,'ct_bonk','充電中'],[7,'win','打三秒，充三天']],
+ au:(v)=>at(v,2.7,4.1)?{dx:Math.sin(v*34),sy:.9}:at(v,4.1,5)?{dy:-J(v,9,5)}:0,
+ g(L0,v,o){const[g,p]=GP(o),L=sh(L0,v,1.4,3,4.1),X=38-14*ezz((v-2.2)/.5),K=Math.min(1,26/cw_(g),22/ch_(g)),k2=Math.min(1,20/ch_(p)),on=ctU(v,.4,1),hh=Math.round(ch_(g)*K),ww=Math.round(cw_(g)*K),LG=10*on,of=at(v,5.7,7)||v>=7,dr=ezz((v-5.1)/.6)*3,
+   part=(t,dx,dy)=>{const e=1-ezz((v-t+.35)/.35);return[dx*e,dy*e]},bo=v>2.2&&v<2.9||at(v,1.7,2.2)?J(v,8,2):0,y=CF-LG-bo+(of?0:0),ty=y-hh-3;
+  const bx=(x,y,w,h,c=0)=>{B(L,x,y,w,h,1);B(L,x+1,y+1,w-2,h-2,c)};
+  // 腳、手
+  if(v>.55){const[a,b]=part(.9,-50,0);for(const s of[-1,1]){bx(X+s*8-4+a*s,CF-LG-bo*.4+1,8,LG+bo*.4,.35);bx(X+s*9-5+a*s,CF-4,10,5)}}
+  const fx=ctU(v,3.6,4.1),back=ezz((v-4.3)/.5);if(v>.8){const[a]=part(1.15,50,0);for(const s of[-1,1]){const H=s>0,ax=X+s*(ww/2+5)+s*a,ay=ty+8+dr*1.5,ps=H&&at(v,3.3,4.9),sw=at(v,1.7,2.7)?Math.sin(v*9)*3:0;if(ps){bx(ax-3,ay-3,9,7,.35);const d=fx*(1-back)*36;ctCirc(L,Math.round(ax+10+d),Math.round(ay),5,1,0);B(L,ax+9+d,ay-3,1,6);B(L,ax+12+d,ay-3,1,6);if(d>3)for(let i=0;i<5;i++)B(L,ax+4+d-i*5,ay-1+Math.sin(v*40+i)*2,3,2)}else{bx(ax-4,ay-2,8,13+(at(v,1.7,2.7)?-sw:0),.35);ctCirc(L,Math.round(ax),Math.round(ay+13-(at(v,1.7,2.7)?sw:0)),4,1,0)}}}
+  // 身體：大隻坐在裡面
+  if(v>1.05){const[,b]=part(1.4,0,-60);bx(X-ww/2-3,ty+b,ww+7,hh+5);if(v>1.7)for(let i=0;i<3;i++)B(L,X-ww/2-1+i*3,ty+2,2,2,!of&&(v*8+i|0)%3==0?1:.35)}
+  ctP(L,g,X,y,{sx:K+(1-K)*(1-on),sy:K+(1-K)*(1-on),z:of,f:0});
+  // 頭：小隻戴天線
+  const py=(ty+1)*on+(top(g))*(1-on)+dr;ctP(L,p,X,py,{sx:k2,sy:k2,z:of,f:0,r:of?.12:0});if(v>1.4&&v<7.9){const q=py-ch_(p)*k2+hdOfK(p)*k2;for(const s of[-1,1]){L.line(X+s*3,q+1,X+s*6,q-5+dr);ctStar(L,X+s*6,q-5+dr,of?0:(v*6+s|0)%2)}}
+  // 怪獸
+  if(v>2.5&&v<5){const m=mv(v,100,CF,[2.6,3.2,62,CF,6],[4.1,4.9,120,-30,0,2,3]);pt(L,{k:'poo'},m,{sx:3,sy:3*(1+.06*Math.sin(v*14))});if(v<4.1&&v>3){for(const s of[-1,1]){L.line(m.x+s*7,CF-17,m.x+s*2,CF-14);}}if(at(v,4.1,4.4))for(let i=0;i<4;i++)ctStar(L,56+i*4,CF-24+i*6%15,2)}
+  if(at(v,5.1,5.7)&&(v*6|0)%2)ex(L,X+ww/2+9,ty-6);
+  if(v>5.9){const q=ezz((v-5.9)/.4),sx=62+30*(1-q);bx(sx-6,CF-16,12,16);B(L,sx-2,CF-12,1,4);B(L,sx+2,CF-12,1,4);if(q>=1){for(let i=X+ww/2+3;i<sx-6;i++)B(L,i,CF-5+Math.sin(i*.7)*1.5,1,1);bx(sx-9,24,18,10);B(L,sx+9,27,2,4);B(L,sx-7,26,1+(v*2%3|0)*(v<7?1:2),6)}for(let i=0;i<3;i++)L.sp('zz',Math.round(X+10+i*6),Math.round(py-12-i*6-(v*2|0)%2))}ctFin(L0,v-7)}}];
 
 /* ---------- 手牽手轉圈：第 4.2 秒轉得很快，角度 TH ---------- */
 const fus=(L,t,b,x,y,z={})=>{const cy=Math.round(y-ch_(b)*.45);ctP(cl(L,(_,j)=>j>=cy),b,x,y,z);ctP(cl(L,(_,j)=>j<cy),t,x,cy+ch_(t)*.45,z)},
@@ -154,7 +199,7 @@ X.spin=[
   if(v<3.5){const pn=v>2.3?J(v,13,5):0,x=v>2.3?Math.sin((v-2.3)*8)*9:0,w=v<1.5?Math.sin(v*14)*.1:0;fus(L,b,a,20+x,CF-pn,{f:at(v,1.6,2.3)?(v*4|0)%2:x<0?1:0});fus(L,a,b,56-x,CF-pn,{f:at(v,1.6,2.3)?(v*4|0)%2:x<0?0:1});if(v<1.5){ctDiz(L,20,CF-ch_(b)-3,v);ctDiz(L,56,CF-ch_(a)-3,v)}else if(v<2.3){qu(L,20,CF-ch_(b)-5);qu(L,56,CF-ch_(a)-5)}else{swt(L,v,20+x,30);swt(L,v,56-x,30)}return}
   if(v<5.7){ctP(L,a,20,CF,{r:Math.PI+Math.sin(v*9)*.08});ctP(L,b,56,CF,{r:Math.PI-Math.sin(v*9)*.08,f:1});if(v>5)for(let i=0;i<=(v*4|0)%3;i++)B(L,33+i*5,30,2,2);return}
   const h=v>6.8?J(v-6.8,6,5):0;ctP(L,a,20,CF-h);ctP(L,b,56,CF-h,{f:1});ctFin(L,v-6.8)}},
-{c:4.2,s:8,e:()=>[[24,CF,0],[58,CF,1]],q:[[.45,'ct_snap','手滑！！'],[.6,'ct_up'],[1.2,0,'……飛去哪裡了？'],[1.9,'ctm_e3','正在繞地球…'],[3.7,'ct_bam','繞一圈回來了！！'],[4.4,'ct_whirl','換牠去繞了'],[5.5,'ct_up','這次我會閃！'],[6.3,'land'],[6.7,'win','還帶了伴手禮！']],
+{old:1,c:4.2,s:8,e:()=>[[24,CF,0],[58,CF,1]],q:[[.45,'ct_snap','手滑！！'],[.6,'ct_up'],[1.2,0,'……飛去哪裡了？'],[1.9,'ctm_e3','正在繞地球…'],[3.7,'ct_bam','繞一圈回來了！！'],[4.4,'ct_whirl','換牠去繞了'],[5.5,'ct_up','這次我會閃！'],[6.3,'land'],[6.7,'win','還帶了伴手禮！']],
  au:(v,i)=>at(v,1.9,3.3)?{hide:1}:0,
  g(L0,v,[a,b]){const L=sh(L0,v,3.7);if(v<.45){tw(L,a,b,TH+v*12,11);return swl(L,v)}
   if(at(v,1.9,3.3)){fill(L,1);star(L,v,26,0);ctCirc(L,38,34,17,0,0);for(const[x,y,q]of[[30,27,5],[32,35,3],[44,28,4],[46,38,4],[37,46,3]])ctCirc(L,x,y,q,.5,.5);ctCirc(L,38,34,17,1);const g=(v-1.9)*9-2;for(let j=1;j<9;j++)B(L,38+Math.cos(g-j*.13)*25,34+Math.sin(g-j*.13)*25,1+(j<4),1+(j<4),0);const k=12/ch_(a);ctP(L,a,38+Math.cos(g)*25,34+Math.sin(g)*25+6,{sx:k,sy:k,r:g+1.57});return}
@@ -168,7 +213,17 @@ X.spin=[
   const q=v-4;if(q<.4)for(let i=0;i<7;i++)ctCirc(L,14+i*8,Math.round(44+i%3*6-q*14),Math.max(1,Math.round(7-q*16)),1,0);
   const k=v<5.9?.36:.36+(1.3-.36)*ezz((v-5.9)/.5)-.3*ezz((v-6.45)/.25),h=v>6.8?J(v,6,4):v<5?J(v,11,1):0;ctP(L,a,24,CF-h,{sx:k,sy:k,f:at(v,4.3,5)?(v*3|0)%2:0});ctP(L,b,52,CF-h,{sx:k,sy:k,f:at(v,4.3,5)?(v*3+1|0)%2:1});
   if(at(v,5,6)){const X=38;ctIt(L,'ct_cl1',X,18);ctIt(L,'ct_cl1',X-18,14);ctIt(L,'ct_cl1',X+18,15);for(let i=0;i<22;i++)B(L,12+i*13%54,18+(v*60+i*17)%40,1,3)}
-  if(v>6.8)for(let i=0;i<5;i++)ctCirc(L,10+i*14,Math.round(50-(v*14+i*11)%36),1+i%2);ctFin(L,v-6.8)}}];
+  if(v>6.8)for(let i=0;i<5;i++)ctCirc(L,10+i*14,Math.round(50-(v*14+i*11)%36),1+i%2);ctFin(L,v-6.8)}},
+{c:4.2,s:8,e:()=>two,q:[[.4,'ct_whirl','從上面看下去…'],[1,'ct_ding','是一張唱片！！'],[1.5,'ctm_e4','小雞 DJ：大家好～'],[2.9,'en_zap','刷、刷刷！'],[3.3,'en_zap'],[3.7,'en_zap'],[4.2,'ct_snap','糟糕，跳針了'],[4.5,'ct_ding','好、'],[4.85,'ct_ding','好、好、'],[5.2,'ct_ding','好、好、好、'],[5.55,'ct_ding','好、好、好、好聽'],[6.2,'ct_bonk','……拍一下就好了'],[6.9,'win','下次聽 B 面']],
+ au:(v)=>at(v,.6,6.5)?{hide:1}:0,
+ g(L0,v,[a,b]){if(v<.6){tw(L0,a,b,TH+v*12,11);return swl(L0,v)}
+  if(v>=6.5){const h=v>6.9?J(v,6,4):0;ctP(L0,a,20,CF-h);ctP(L0,b,56,CF-h,{f:1});ctDiz(L0,20,hd(a)-3,v);ctDiz(L0,56,hd(b)-3,v+1);I(L0,'baby',38,CF-J(v,6,v>6.9?5:0),{sx:.9,sy:.9});ctIt(L0,'l_phones',38,CF-12-(v>6.9?J(v,6,5):0));return ctFin(L0,v-6.9)}
+  const L=sh(L0,v,6.2),sc=at(v,2.9,4.2),jp=at(v,4.2,6.2),t0=(v-.6)*3.2,g=sc?7.4+Math.sin((v-2.9)*14)*1.1:jp?8+((v-4.2)%.35)*3.2:v<2.9?t0:8+(v-6.2)*3,cx=32,cy=36,R=31;fill(L,0);B(L,0,0,76,72,.35);B(L,1,1,74,70,0);B(L,1,1,74,1);B(L,1,70,74,1);B(L,1,1,1,70);B(L,74,1,1,70);
+  ctCirc(L,cx,cy,R,1,1);for(const q of[28,25,11])for(let i=0;i<90;i++)if((i+(g*14.3|0))%15<11)L.dot(Math.round(cx+Math.cos(i*.0698)*q),Math.round(cy+Math.sin(i*.0698)*q),.5);
+  [a,b].forEach((o,i)=>{const q=g+i*3.14,k=Math.min(.95,17/Math.max(ch_(o),cw_(o))),x=cx+Math.cos(q)*18,y=cy+Math.sin(q)*18;ctCirc(L,Math.round(x),Math.round(y),10,0,0);ctP(L,o,x,y+ch_(o)*k/2,{sx:k,sy:k,r:q+1.57,z:sc})});ctCirc(L,cx,cy,7,1,0);I(L,'heart',cx,cy+3,{r:g});
+  // 唱針、DJ
+  const nx=54+(jp?((v-4.2)%.35<.08?3:0):Math.sin(v*2)),ny=24-(jp&&(v-4.2)%.35<.08?3:0);ctCirc(L,69,8,4,1,0);for(const d of[0,1])L.line(69+d,12,66+d,22),L.line(66+d,22,nx+d,ny+6);B(L,nx-2,ny+5,5,5);
+  const hx=v>6.05?60:65+(sc?Math.sin((v-2.9)*14)*3:0),dj=J(v,sc?14:5.3,2);I(L,'baby',hx+1,70-dj,{sx:.95,sy:.95,f:1});ctIt(L,'l_phones',hx+1,58-dj);if(!jp)for(let i=0;i<3;i++)ctNote(L,v,[6,70,12][i],[16,46,68][i],i);if(sc)for(const s of[-1,1])L.line(cx+s*33,cy-8,cx+s*33,cy+8);if(jp&&v>4.4)qu(L,70,48)}}];
 
 /* ---------- 一起比心：第 5.6 秒中間畫好一顆愛心，a 在 14、b 在 62 ---------- */
 const HT=(L,cx,cy,S,z={})=>{const{r=0,fl=1,cut}=z,c=Math.cos(r),s=Math.sin(r),H=[...Array(81)].map((_,i)=>{const q=i/40,[x,y]=ctHe(q>1?2-q:q,S),X=q>1?-x:x;return[X*c-y*s,X*s+y*c]}),D=(x,y,v)=>{if(!cut||cut(x,y))L.dot(Math.round(x),Math.round(y),v)};
@@ -262,13 +317,24 @@ X.wave=[
   K(b,55,4.1,v>1.6?0:0);K(a,21,4.6,0);sea(L,v,B0,1.5,v<7?wb:()=>0);
   if(v<7&&v>.5){const y=Math.round(B0+Math.sin(wx*.13+v*4)*1.5-6*big);if(wx<74){B(L,wx-2,y+3,1,2);B(L,wx+1,y+3,1,2);if(at(v,3.3,5.6)){L.line(wx-4,y,wx-2,y+2);L.line(wx+3,y,wx+1,y+2)}}if(at(v,2.9,3.5))for(let i=0;i<=(v*5|0)%3;i++)B(L,62+i*4,y-7,2,2);if(v>6.1)ctIt(L,'l_troph',38,y-J(v,7,4))}
   for(const[t,x]of[[4.1,55],[4.6,21]])if(at(v,t,t+.5))for(let i=0;i<9;i++)B(L,x+(i-4)*(v-t)*30,B0-4-Math.sin((v-t)*6)*16+i%3*3,2,2);ctFin(L0,v-6.3)}},
-{c:4.9,s:8,e:()=>[[14,CF,0],[40,CF,0]],q:[[.55,'ct_spl','哇啊啊啊！！'],[1.3,0,'……沖來好多東西'],[2.2,'mb_low','還有鯊魚！！！'],[3,'ctm_e2','鯊魚拿出了鍋子…'],[3.9,0,'要被煮掉了！！'],[4.8,'h_fire','呼——！'],[5.5,'ct_ding','鯊魚：上菜囉！'],[6.1,'win','鯊魚：今天我請客'],[6.9,0,'鯊魚：可以給五顆星嗎？']],
+{old:1,c:4.9,s:8,e:()=>[[14,CF,0],[40,CF,0]],q:[[.55,'ct_spl','哇啊啊啊！！'],[1.3,0,'……沖來好多東西'],[2.2,'mb_low','還有鯊魚！！！'],[3,'ctm_e2','鯊魚拿出了鍋子…'],[3.9,0,'要被煮掉了！！'],[4.8,'h_fire','呼——！'],[5.5,'ct_ding','鯊魚：上菜囉！'],[6.1,'win','鯊魚：今天我請客'],[6.9,0,'鯊魚：可以給五顆星嗎？']],
  g(L0,v,o){const[a,b]=o,L=sh(L0,v,4.8);if(v<.55)return WV(L,4.9+v,o);if(v<1){for(let i=0;i<50;i++)B(L,(i*17+(v*60|0)*3)%76,(i*29+(v*50|0)*5)%64+6,1+i%3,1+i%2);ctP(L,a,30,40,{r:v*9});ctP(L,b,48,46,{r:-v*9});return sea(L,v,20,3)}
   const lv=46+40*ezz((v-1)/.9);const sc=at(v,2.3,5.4),d=sc?Math.sin(v*42):0,ea=v>5.9?J(v,10,2):0;
   ctP(L,a,14+d,CF-ea,{f:0,sy:at(v,1,1.3)?.6:1});ctP(L,b,40+d-6*ezz((v-2.3)/.3)+6*ezz((v-5.4)/.4),CF-ea,{f:v>2.2&&v<2.5?1:0});if(v<5.4){ctIt(L,'l_squid',14+d,hd(a)+hdOfK(a)+4);ctIt(L,'dc_sock',40+d-6*ezz((v-2.3)/.3),hd(b)+hdOfK(b)+3)}
   if(v>2.2){const q=ezz((v-2.2)/.7),X=64+34*(1-q),h=v>5.4?J(v,6,2):q<1?J(v,12,2):0;shk(L,X+(v>4.8&&v<5?-3:0),CF-h-1,{sx:1.15,sy:1.25,f:0});ctIt(L,'l_chef',X+1,CF-h-15);if(v>3){const px=47,py=CF-20-J(v,at(v,3.9,5.3)?12:3,3);if(v<5.4){L.line(px+5,py,X-6,CF-8);B(L,px-6,py-1,11,3);if(at(v,4.3,5.3))for(let i=0;i<4;i++)B(L,px-5+i*3,py-5-J(v*3+i,5,9+i%2*5),2,2)}if(at(v,4.75,5.3))for(let i=0;i<9;i++){const H=8+J(v*4+i,6,20);B(L,px-9+i*2,py-3-H,2,H,i%2?1:.5)}}}
   if(v>5.4)[['l_sn_sushi',14,a],['l_sn_ramen',40,b]].forEach(([k,x,p],i)=>{const q=ctU(v,5.4+i*.15,5.8+i*.15),X=47+(x+10-47)*q;ctIt(L,k,X,CF-18+18*q-Math.sin(q*3.14)*16);if(q>=1)for(let j=0;j<2;j++)L.dot(Math.round(x+7+j*5),Math.round(CF-14-(v*6+j*3)%5),.6)});
-  if(v>6.9)for(let i=0;i<5;i++)if(v>6.9+i*.13)ctStar(L,18+i*10,16,2);if(v<2.2)sea(L,v,lv,1.5);ctFin(L0,v-6.1)}}];
+  if(v>6.9)for(let i=0;i<5;i++)if(v>6.9+i*.13)ctStar(L,18+i*10,16,2);if(v<2.2)sea(L,v,lv,1.5);ctFin(L0,v-6.1)}},
+{c:4.9,s:8.4,e:shore,q:[[.35,'ct_snap','咔！'],[.9,'ask','……浪結冰了？！'],[1.9,'ctm_e1','變成溜滑梯了！！'],[4.2,'en_chomp','等等，這個可以吃欸'],[4.6,'en_chomp'],[4.95,'en_chomp'],[5.3,'en_chomp','喀滋喀滋喀滋'],[5.6,'en_chomp'],[5.9,'ct_ding','剩下的做成剉冰！'],[6.7,'ouch','頭好痛！！'],[7.2,'win','可是好好吃']],
+ au:(v)=>at(v,.35,1.8)?{sy:.94}:0,
+ g(L0,v,o){const[a,b]=o;if(v<.35)return WV(L0,4.9+v,o);const L=sh(L0,v,.35),n=[4.2,4.6,4.95,5.3,5.6].filter(t=>v>t).length,mt=n/5+(ctU(v,5.9,6.2)),F0=x=>52+Math.sin(x*.13+21)*1.5-Math.max(0,30*(1.25-(76-x)/76*1.05)),F=x=>{let y=F0(x)+mt*(CF+13-F0(x))*.8;return y+(n?J(x*.21+n,1,4):0)};
+  for(let x=0;x<76;x++){const y=Math.round(F(x));for(let j=Math.max(0,y);j<72;j++){const d=j-y;L.dot(x,j,d<1?1:d<2?0:(x*2+j*3)%23==0||(x-j*2+200)%31==0&&d>4?.5:0)}}
+  if(v<4.2)for(let i=0;i<7;i++){const x=6+i*11,y=F(x);L.line(x,y+1,x+1,y+6+i%3*3,.6);L.line(x+3,y+1,x+1,y+6+i%3*3,.6)}
+  if(v<6)for(let i=0;i<5;i++)ctStar(L,[20,60,40,8,70][i],F([20,60,40,8,70][i])+8+i%2*5,(v*3+i|0)%3);
+  const P=(p,i)=>{let x=i?56:22,y,z={f:i};if(v<1.9){x=i?55:21;y=F(x);if(v<.9)z.sy=1;else if(v<1.9)z.f=(v*3+i|0)%2}
+   else if(v<4.1){const q=((v-1.9)*.75+(i?.45:0))%1;if(q<.72){const e=(q/.72)**1.6;x=70-60*e;y=F(x);z.r=-.38*(1-e*.5);z.f=1;for(let j=1;j<5;j++)B(L,x+6+j*4,F(x+6+j*4)-2-j%2*2,2,1)}else{const e=(q-.72)/.28;x=10+60*e;y=F(x)-Math.sin(e*3.14)*22;z.r=e*6.283;z.f=0}}
+   else{const e=ezz((v-4.1)/.25);x=(i?60:16);y=Math.min(CF,F(x))-(v<5.9?J(v+i*.1,15,2):v>7.2?J(v+i*.2,6,3):0);z.f=i;if(at(v,6.7,7.2)){x+=Math.sin(v*50)*1.2;z.z=1}}
+   ctP(L,p,x,y,z);if(at(v,4.2,5.9))for(let j=0;j<4;j++){const q=(v*3+j*.25)%1;B(L,x+(j-1.5)*6*(1+q),y-6-Math.sin(q*3.14)*8,2,2)}if(at(v,.9,1.9))qu(L,x,y-ch_(p)-3);if(at(v,6.7,7.2))for(const s of[-1,0,1])L.line(x+s*5,y-ch_(p)-3,x+s*8,y-ch_(p)-9)};P(b,1);P(a,0);
+  if(v>5.9)for(const[x,t]of[[31,5.95],[46,6.15]]){const q=ctU(v,t,t+.3);if(q>0)ctIt(L,'l_sn_ice',x,-4+(CF+4)*q*q)}ctFin(L0,v-7.2)}}];
 
 /* ---------- 跳山羊：第 4.85 秒 a 在 20 起跳飛上天，b 在 38 ---------- */
 const UP=(L,v,a)=>{const q=ctU(v,0,.5);if(v<.5)ctP(L,a,20+18*q,CF-q*95,{sy:1.15,sx:.9})};
